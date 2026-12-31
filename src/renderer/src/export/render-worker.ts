@@ -14,6 +14,7 @@ import { CanvasSource, Mp4OutputFormat, Output, StreamTarget, type StreamTargetC
 import { api } from '../platform'
 import { checkRenderCancelled } from './cancel'
 import { ENCODER_FAULT, isEncoderFault } from './encoder'
+import { quantizerConfig, steered, steerFor } from './rate-steer'
 import { frameDrawer, picturesReady, preloadImagesForExport, probeHash } from './exporter'
 import type { RenderJob } from './parallel'
 import { frameTime } from '../timeline/rates'
@@ -51,7 +52,10 @@ export async function drawStretch(
   // Pieces of 8 MB: a few writes a second at the films' bitrate.
   const output = new Output({ format: new Mp4OutputFormat(), target: new StreamTarget(sink, { chunked: true, chunkSize: 8 * 1024 * 1024 }) })
   // The encoder the export asked for (encoder.ts), a key frame every 2 s.
-  const source = new CanvasSource(drawer.canvas, { codec: job.codec, bitrate: job.bitrate, keyFrameInterval: 2, ...(job.codecString ? { fullCodecString: job.codecString } : {}), ...(job.hw ? { hardwareAcceleration: job.hw } : {}) })
+  const steer = await steerFor({ codec: job.codec === 'vp9' ? 'vp9' : 'avc', width: job.outW, height: job.outH, fps, bitrate: job.bitrate }, job.hw)
+  const source = new CanvasSource(drawer.canvas, {
+    ...(steer ? { onEncoderConfig: (c: VideoEncoderConfig) => void quantizerConfig(c), onEncodedPacket: (p: { byteLength: number; type: string }) => steer.packet(p.byteLength, p.type === 'key') } : {}),
+    codec: job.codec, bitrate: job.bitrate, keyFrameInterval: 2, ...(job.codecString ? { fullCodecString: job.codecString } : {}), ...(job.hw ? { hardwareAcceleration: job.hw } : {}) })
   output.addVideoTrack(source, { frameRate: fps })
   // An error of the hardware encoder is marked for the editor (phase Ç3
   // patch, G-1): the export stops with its own sentence, no lane retry.
@@ -73,7 +77,8 @@ export async function drawStretch(
       const t = rangeStart + frameTime(i, fps)
       await drawer.draw(t)
       if (probe.has(i)) probes[i] = await probeHash(drawer.canvas, job.probePng)
-      await encode(source.add(frameTime(i, fps) - frameTime(i0, fps), frameTime(i + 1, fps) - frameTime(i, fps)))
+      await encode(source.add(frameTime(i, fps) - frameTime(i0, fps), frameTime(i + 1, fps) - frameTime(i, fps), steered(steer)))
+      if (steer) await steer.settled()
       if ((i - i0) % 10 === 9) onFrames?.(i - i0 + 1)
     }
     source.close()

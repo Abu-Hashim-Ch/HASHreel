@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A candidate project (SnippStudio phase 2A.4): a project other than the
+// A candidate project (HASHreel phase 2A.4): a project other than the
 // store's that the preview can show and play — picture and sound — while the
 // store's project, its undo history and its version stay exactly as they are.
 // Phase 4's drafts play through this ("before / after", live). No interface

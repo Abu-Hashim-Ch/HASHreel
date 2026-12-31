@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Checks a built package (SnippStudio phase 9a, decisions 5 and 7):
+// Checks a built package (HASHreel phase 9a, decisions 5 and 7):
 //   - the app's archive holds no module at all (no onnxruntime-node, no
 //     sharp / @img: the renderer bundles what it uses), and nothing of the
 //     embedded terminal that went (node-pty: TERMINAL-YOK-PLAN.md);

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The layouts and timings of the card-like templates: gallery, count, focus,
 // before/after, checklist, posts, poll, card deck, news, list, store chart,
-// domino, search. Moved out of templates/model.ts in SnippStudio phase 2B
+// domino, search. Moved out of templates/model.ts in HASHreel phase 2B
 // (no change).
 import { type TemplateBlock } from '../../types'
 import { templateSlots, glide } from './common'

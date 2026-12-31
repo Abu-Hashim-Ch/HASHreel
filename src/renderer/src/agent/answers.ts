@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// How the analyze and edit answers are worded (SnippStudio phase 4A), pure:
+// How the analyze and edit answers are worded (HASHreel phase 4A), pure:
 // the budget tests (src/test/agent-budget.test.ts) measure exactly these
 // lines on the test material.
 import type { CommandCall } from '../commands'

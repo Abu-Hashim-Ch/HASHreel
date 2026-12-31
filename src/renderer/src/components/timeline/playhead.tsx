@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The playhead (the line and its head on the ruler: the only parts that follow
 // the time every frame) and the ruler's ticks. Moved out of Timeline.tsx in
-// SnippStudio phase 2B (no change; still isolated from the rest).
+// HASHreel phase 2B (no change; still isolated from the rest).
 import { memo, useEffect, useRef } from 'react'
 import { useStore } from '../../state/store'
 import { useViewport } from '../../playback/viewport'

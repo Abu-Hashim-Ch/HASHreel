@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The agent's transcription job (SnippStudio phase 4A): the app's own
+// The agent's transcription job (HASHreel phase 4A): the app's own
 // subtitle run as a job of the table in jobs.ts.
 import { useStore } from '../state/store'
 import { exportBusy } from '../components/app/layout'

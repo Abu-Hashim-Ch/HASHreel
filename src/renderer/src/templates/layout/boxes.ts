@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // Box to box: its design, layout and link points. Moved out of
-// templates/model.ts in SnippStudio phase 2B (no change).
+// templates/model.ts in HASHreel phase 2B (no change).
 import { type TemplateBlock } from '../../types'
 import type { Rect } from './common'
 

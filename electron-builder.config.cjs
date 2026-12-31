@@ -1,4 +1,4 @@
-// The package configuration, the only one (SnippStudio phase 9a, decision 5:
+// The package configuration, the only one (HASHreel phase 9a, decision 5:
 // package.json's "build" and electron-builder.dist.json became this file).
 // The name and id come from src/shared/product.json (decision 1). The app is
 // built as the release copy first (scripts/package/dist.mjs sets
@@ -31,7 +31,7 @@ const macIdentity = (env) => (env.CSC_LINK || env.CSC_NAME ? undefined : '-')
 module.exports = {
   appId: product.appId,
   productName: product.name,
-  copyright: `Copyright (C) 2026 ${product.name} contributors`,
+  copyright: 'Copyright (C) 2026 SnippStudio contributors',
   directories: { output: 'release' },
   // The app carries no native module (TERMINAL-YOK-PLAN.md: the embedded
   // terminal and its native part went); nothing to rebuild.
@@ -109,7 +109,7 @@ module.exports = {
       { target: 'AppImage', arch: ['x64'] },
       { target: 'deb', arch: ['x64'] }
     ],
-    executableName: 'snippstudio',
+    executableName: product.name.toLowerCase(),
     category: 'AudioVideo',
     synopsis: 'A local video editor that works with the AI agent you already use',
     description: 'Timeline, on-device subtitles, code clips and export up to 4K, with an agent server for the AI agent you already use.',
@@ -133,10 +133,10 @@ module.exports = {
   appImage: {
     artifactName: '${productName}-${version}-${arch}.${ext}'
   },
-  // Decision 2: the project file stays .snipp.
+  // New projects are .hashreel; the old .snipp ones open too.
   fileAssociations: [
     {
-      ext: product.projectExt,
+      ext: [product.projectExt, 'snipp'],
       name: `${product.name} Project`,
       description: `${product.name} project`,
       // (.ico on Windows; macOS reads build/snipp-file.icns by the same name.)
@@ -144,7 +144,7 @@ module.exports = {
       role: 'Editor',
       // Linux only: the .desktop file's MimeType and the shared-mime-info
       // glob electron-builder writes for the deb (Windows and macOS ignore it).
-      mimeType: 'application/x-snippstudio-project'
+      mimeType: 'application/x-hashreel-project'
     }
   ],
   nsis: {

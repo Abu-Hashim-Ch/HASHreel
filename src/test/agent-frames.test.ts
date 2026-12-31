@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.9 (FAZ4A-YENIDEN.md A0–A3): an agent's seconds mean
+// HASHreel phase 4A.9 (FAZ4A-YENIDEN.md A0–A3): an agent's seconds mean
 // something only in the version it read. Every op is read there as content
 // and applied where that content is now; what cannot be found is dropped
 // with its reason, never applied "as it is". These tests look at WHICH

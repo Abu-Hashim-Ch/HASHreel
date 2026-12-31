@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// What the building blocks decide, as plain functions (SnippStudio phase 3a.2):
+// What the building blocks decide, as plain functions (HASHreel phase 3a.2):
 // a number's next value for a key, reading and writing a number with its unit,
 // moving through a row of items with the arrow keys, where a popover goes, the
 // toast stack. The components only wire these to the DOM, so the decisions are

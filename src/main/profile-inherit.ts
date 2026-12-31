@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The first start of a new profile folder (SnippStudio phase 9a, decision 3).
+// The first start of a new profile folder (HASHreel phase 9a, decision 3).
 //
 // The app's profile folder is named after the product (shared/product.ts), so
 // a renamed app starts with an empty one. When that folder is new and an older

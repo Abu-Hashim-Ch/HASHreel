@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The test material's talks (testdata\ham) as projects, for the agent tests
-// (SnippStudio phase 4A): the video on V1, its sound on A1 (linked), the
+// (HASHreel phase 4A): the video on V1, its sound on A1 (linked), the
 // subtitles one per .srt line with the truth's word times (or with the words
 // Whisper wrote, testdata\ham\<name>.whisper.json, phase 4A.8).
 import { existsSync, readFileSync } from 'node:fs'

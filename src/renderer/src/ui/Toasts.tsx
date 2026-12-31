@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Toasts (SnippStudio phase 3a.2; TASARIM.md "Bildirim"): bottom centre,
+// Toasts (HASHreel phase 3a.2; TASARIM.md "Bildirim"): bottom centre,
 // stacked, newest at the bottom, each with an optional action ("Undo") and a
 // close button. notify() from anywhere; <ToastStack /> is mounted once (App).
 // Since phase 3c.4b it is the only toast: the shell's own single toast and

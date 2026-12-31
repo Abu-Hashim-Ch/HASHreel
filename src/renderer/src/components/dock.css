@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyright (C) 2026 SnippStudio contributors */
-/* The left dock and its pages (SnippStudio phase 3c.1): the dock's tabs, the
+/* The left dock and its pages (HASHreel phase 3c.1): the dock's tabs, the
    media bin, the template gallery, the sound effects. Moved out of styles.css;
    design values only (src/test/ui-tokens.test.ts). The controls are the
    building blocks (ui/kit.css); this sheet only places them. */

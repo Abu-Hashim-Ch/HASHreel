@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The speech models' folders and their IPC (read, write, append, commit,
-// count). Moved out of src/main/index.ts in SnippStudio phase 2B (no change).
+// count). Moved out of src/main/index.ts in HASHreel phase 2B (no change).
 import { app } from 'electron'
 import { promises as fs } from 'node:fs'
 import { freemem, totalmem } from 'node:os'

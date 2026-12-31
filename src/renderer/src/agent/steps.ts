@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// "Back to here" for each step of the Agent tab's list (SnippStudio phase
+// "Back to here" for each step of the Agent tab's list (HASHreel phase
 // 4B.3, ANA-PLAN.md §3): undo is linear, so one step cannot be pulled out
 // from the middle; instead the live project goes back to how it was right
 // after that step — as ONE undo step (Ctrl+Z brings the rest back). The

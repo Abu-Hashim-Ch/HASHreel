@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The connection wizard's rules (SnippStudio SIHIRBAZ-PLAN.md, 2 and 4),
+// The connection wizard's rules (HASHreel SIHIRBAZ-PLAN.md, 2 and 4),
 // pure: from what is known now (access, the program's registration as its
 // own program reads it, Codex's key compared in the user's PowerShell, the
 // sessions the server heard and the requests it refused) to the four check

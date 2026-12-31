@@ -3,7 +3,7 @@
 // The store's one-clip actions: its look (crop, chroma, LUT, blur, grade,
 // blend, effects), animation, framing, speed, sound (volume, fades, keyframes,
 // cleaning, extracting, ducking) and pasted attributes. Moved out of
-// state/store.ts in SnippStudio phase 2B (no change).
+// state/store.ts in HASHreel phase 2B (no change).
 import { planDuckingKeyframes } from '../../audio/ducking'
 import { automationGainAt } from '../../audio/envelope'
 import type { Asset, Clip, FxKey } from '../../types'

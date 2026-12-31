@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The Renders panel's folder, its watch and its IPC. Moved out of
-// src/main/index.ts in SnippStudio phase 2B (no change).
+// src/main/index.ts in HASHreel phase 2B (no change).
 import { app, BrowserWindow, shell } from 'electron'
 import { mkdirSync, promises as fs, watch } from 'node:fs'
 import path from 'node:path'

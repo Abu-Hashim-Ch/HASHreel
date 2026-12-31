@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The undo history: how many steps, the snapshot of a project and its
 // restore, and what undo / redo / open reset in the editor's own state.
-// Moved out of state/store.ts in SnippStudio phase 2B (no change).
+// Moved out of state/store.ts in HASHreel phase 2B (no change).
 //
 // Phase Ç2a.1 (report D1, measured in FAZC2A-PLAN.md step 5): a snapshot is
 // the project ITSELF, by reference. The store's projects never change once

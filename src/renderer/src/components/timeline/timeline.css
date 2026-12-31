@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyright (C) 2026 SnippStudio contributors */
-/* The timeline (SnippStudio phase 3c.2): its toolbar, ruler, lanes, clips,
+/* The timeline (HASHreel phase 3c.2): its toolbar, ruler, lanes, clips,
    transitions and every mark drawn over them. Moved out of styles.css into this
    one sheet; design values only (ui/tokens.css; src/test/ui-tokens.test.ts
    lists it). The note lane is in notes/notes.css, the agent's layer in

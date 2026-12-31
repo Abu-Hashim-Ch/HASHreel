@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Batches and the undo traps (SnippStudio phase 2A.2): several commands are
+// Batches and the undo traps (HASHreel phase 2A.2): several commands are
 // one undo step; a failing one applies nothing; windows nest; an edit that
 // changes nothing makes no step; a slow batch is not split by the idle timer;
 // a batch during a drag does not mix with the drag's step.

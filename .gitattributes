@@ -1,4 +1,4 @@
-# Line endings (SnippStudio phase 10a, S10): text is stored and checked out
+# Line endings (HASHreel phase 10a, S10): text is stored and checked out
 # with LF on every system; PowerShell scripts keep CRLF; binaries are never
 # converted.
 * text=auto eol=lf

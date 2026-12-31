@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The editor window's small state outside the store: a toast, the panels'
 // sizes (remembered), what an export is called and whether one runs. Moved out
-// of App.tsx in SnippStudio phase 2B (no change).
+// of App.tsx in HASHreel phase 2B (no change).
 import { type ExportSettings } from '../../export/exporter'
 import { formatOf } from '../../export/formats'
 import { qualityName } from '../../export/quality'

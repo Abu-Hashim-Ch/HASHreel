@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The agent in the top bar (SnippStudio phase 4B; D22, worker C): the switch
+// The agent in the top bar (HASHreel phase 4B; D22, worker C): the switch
 // "Agent access", and ONE small chip — the agent program's name and a dot
 // that says how it stands (working: it pulses; quiet: still; waiting for the
 // user: a ring; a draft waits: full). A press opens the Agent tab. The bar

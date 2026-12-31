@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 7 audit patch (tarifler\FAZ7-YAMA.md), M7: the OpenCode help names its file.
+// HASHreel phase 7 audit patch (tarifler\FAZ7-YAMA.md), M7: the OpenCode help names its file.
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { STRINGS } from '../renderer/src/ui/strings'

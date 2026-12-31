@@ -9,7 +9,7 @@
 import './dom-stub'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { overMemory, PAGE_MEMORY_LIMIT_KB, pageMayAsk, pageWindowSize, pageWindowUrl } from '../main/film-window-rules'
+import { overMemory, PAGE_MEMORY_LIMIT_KB, pageMayAsk, pagePictureSize, pageWindowSize, pageWindowUrl } from '../main/film-window-rules'
 import { HOST_HTML } from '../main/codefilm-host'
 import { markerOf, pagePicture } from '../renderer/src/media/codefilm-limits'
 
@@ -94,6 +94,13 @@ test("the film's picture is the window's picture without its marker rows", () =>
   assert.deepEqual(pagePicture(960, 541, undefined), { width: 960, height: 540, row: 540 })
   assert.equal(pagePicture(1920, 1, 1), null)
   assert.equal(pagePicture(0, 100, 1), null)
+  // Display scaling rounded the window up: the marker is not the last row.
+  const size = pagePictureSize(pageWindowSize(1920, 1080))
+  assert.deepEqual(size, { width: 1920, height: 1081 })
+  assert.deepEqual(pagePicture(1920, 1082, 1, size), { width: 1920, height: 1080, row: 1080 })
+  assert.deepEqual(pagePicture(1922, 1081, 1, size), { width: 1920, height: 1080, row: 1080 })
+  assert.equal(pagePicture(1920, 1080, 1, size), null, 'smaller than the film and its marker')
+  assert.deepEqual(pagePictureSize(pageWindowSize(1920, 1080, 2)), { width: 3840, height: 2162 })
 })
 
 test('the host page can be the whole document of a drawing window', () => {

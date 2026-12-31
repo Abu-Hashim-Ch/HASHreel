@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The renderer's scratch canvases (masks, effects, nested clips, looks) and
 // their pruning; a source's pixel size; a blurred copy. Moved out of
-// playback/render.ts in SnippStudio phase 2B (no change).
+// playback/render.ts in HASHreel phase 2B (no change).
 import { smoothing } from './quality'
 
 

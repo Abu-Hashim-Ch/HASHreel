@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The point before the agent, on disk (SnippStudio phase 4A; phase 4A.8,
+// The point before the agent, on disk (HASHreel phase 4A; phase 4A.8,
 // FAZ4A-DUZELTME.md C): the project file's text as it was before an agent's
 // change, in the profile's agent-restore folder. Written and read only here,
 // by names this file made (no path from the page is trusted); written

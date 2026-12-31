@@ -27,7 +27,7 @@
 import { app, BrowserWindow, session, sharedTexture, type Session, type WebContents } from 'electron'
 import { ipcMain } from './state'
 import { FILM_SCHEME, isFilmHost } from './codefilm'
-import { overMemory, PAGE_FRAME_TIMEOUT_MS, PAGE_MEMORY_CHECK_MS, PAGE_MEMORY_LIMIT_KB, PAGE_NUDGE_MS, pageMayAsk, pageWindowSize, pageWindowUrl } from './film-window-rules'
+import { overMemory, PAGE_FRAME_TIMEOUT_MS, PAGE_MEMORY_CHECK_MS, PAGE_MEMORY_LIMIT_KB, PAGE_NUDGE_MS, pageMayAsk, pagePictureSize, pageWindowSize, pageWindowUrl } from './film-window-rules'
 import { PRODUCT_NAME } from '../shared/product'
 
 export interface FilmWindowDeps {
@@ -191,7 +191,9 @@ function onPaint(p: Page, event: Electron.Event<Electron.WebContentsPaintEventPa
   p.inflight = true
   p.sentAt = Date.now()
   const seq = ++p.seq
-  const size = tex.textureInfo.codedSize
+  // (Not the texture's own size: Windows display scaling can round the window
+  // up a pixel, 1081 rows to 1082, and the rows past the marker are padding.)
+  const size = pagePictureSize(p)
   let released = false
   const release = (): void => {
     if (released) return

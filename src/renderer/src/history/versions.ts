@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The project's version number and what changed between two versions
-// (SnippStudio phase 2A.3, ANA-PLAN.md §2 rules 4–5).
+// (HASHreel phase 2A.3, ANA-PLAN.md §2 rules 4–5).
 //
 // Every edit of the film gets the next number (the session's own count: it
 // is not saved and never goes back, undo included). A note's text or status,

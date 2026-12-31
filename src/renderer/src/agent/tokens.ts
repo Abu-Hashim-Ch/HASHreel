@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// What an agent pays for the app's answers, estimated (SnippStudio phase 4A,
+// What an agent pays for the app's answers, estimated (HASHreel phase 4A,
 // ANA-PLAN.md §2 "A. Uygulamanın payı"). Text: characters / 3.6; a picture:
 // width × height / 750 (the providers' published rule of thumb for image
 // input). The agent's own thinking and writing are not in it: only what the

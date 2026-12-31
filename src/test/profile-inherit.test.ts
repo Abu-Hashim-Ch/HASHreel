@@ -50,7 +50,7 @@ test('a new profile gets the setup of the older app; the older folder is not wri
   try {
     const old = oldProfile(appData, 'Snipp Dev')
     const before = snapshot(old)
-    const target = path.join(appData, 'SnippStudio Dev')
+    const target = path.join(appData, 'HASHreel Dev')
     assert.equal(profileIsNew(target), true)
     const r = inheritProfile(target, appData, INHERIT_FROM)
     assert.deepEqual(r, { from: 'Snipp Dev', copied: ['recents.json', 'Local Storage'] })
@@ -78,7 +78,7 @@ test('a profile in use is never written over, and with no older folder nothing h
   try {
     oldProfile(appData, 'Snipp')
     // In use: it has its own recents (no marker: made before this phase).
-    const used = path.join(appData, 'SnippStudio')
+    const used = path.join(appData, 'HASHreel')
     mkdirSync(used, { recursive: true })
     writeFileSync(path.join(used, 'recents.json'), '[]')
     assert.equal(profileIsNew(used), false)
@@ -87,7 +87,7 @@ test('a profile in use is never written over, and with no older folder nothing h
     // Nothing older beside it: no copy, but the marker (it is not asked again).
     const lone = mkdtempSync(path.join(tmpdir(), 'inherit-lone-'))
     try {
-      const target = path.join(lone, 'SnippStudio')
+      const target = path.join(lone, 'HASHreel')
       assert.equal(inheritProfile(target, lone, INHERIT_FROM), null)
       assert.ok(existsSync(path.join(target, MARKER)))
       assert.equal(profileIsNew(target), false)
@@ -110,14 +110,14 @@ test('of two older folders, the one used last; never the new folder itself', () 
       utimesSync(path.join(dev, i), old, old)
       utimesSync(path.join(rel, i), recent, recent)
     }
-    assert.equal(pickSource(appData, INHERIT_FROM, path.join(appData, 'SnippStudio')), 'Snipp')
+    assert.equal(pickSource(appData, INHERIT_FROM, path.join(appData, 'HASHreel')), 'Snipp')
     for (const i of INHERITED_ITEMS) utimesSync(path.join(dev, i), recent, recent)
     // A tie: the first named ("Snipp Dev", the daily copy of the last weeks).
-    assert.equal(pickSource(appData, INHERIT_FROM, path.join(appData, 'SnippStudio')), 'Snipp Dev')
+    assert.equal(pickSource(appData, INHERIT_FROM, path.join(appData, 'HASHreel')), 'Snipp Dev')
     assert.equal(pickSource(appData, ['Snipp Dev'], dev), null)
-    const r = inheritProfile(path.join(appData, 'SnippStudio'), appData, INHERIT_FROM)
+    const r = inheritProfile(path.join(appData, 'HASHreel'), appData, INHERIT_FROM)
     assert.equal(r?.from, 'Snipp Dev')
-    assert.equal(readFileSync(path.join(appData, 'SnippStudio', 'recents.json'), 'utf8'), '["dev"]')
+    assert.equal(readFileSync(path.join(appData, 'HASHreel', 'recents.json'), 'utf8'), '["dev"]')
   } finally {
     rmSync(appData, { recursive: true, force: true })
   }

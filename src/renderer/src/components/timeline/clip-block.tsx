@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // A clip on the timeline (ClipBlock: its drag, trim, menu, fades, keyframes and
 // motion button) and a track's visible clips (TrackClips). Moved out of
-// Timeline.tsx in SnippStudio phase 2B (no change; the same subscriptions).
+// Timeline.tsx in HASHreel phase 2B (no change; the same subscriptions).
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { hasLook, LOOK_PRESETS, lookName } from '../../effects/look'

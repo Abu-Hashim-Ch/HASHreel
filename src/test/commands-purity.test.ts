@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The command layer is pure (SnippStudio phase 2A): no module it loads, at any
+// The command layer is pure (HASHreel phase 2A): no module it loads, at any
 // depth, is the store, a component, the drawing module, or touches the DOM,
 // window, or localStorage; and the commands themselves never read the clock,
 // Math.random or the UI state. Read from the sources, so it holds for code
@@ -49,7 +49,7 @@ const DOM_OK: Record<string, string> = {
   // measure(): a text measure for the cutout title's layout, OffscreenCanvas
   // first and `document` only as a guarded fallback, made on first use. The
   // drawing and the selection box reach it; createTemplate does not.
-  // (In templates/model.ts until SnippStudio phase 2B moved the layouts out.)
+  // (In templates/model.ts until HASHreel phase 2B moved the layouts out.)
   'templates/layout/cutout.ts': 'guarded, lazy text measure for drawing'
 }
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Cila K, "code values" (SnippStudio CILA-K-PLAN.md, tarifler\CILA.md K
+// Cila K, "code values" (HASHreel CILA-K-PLAN.md, tarifler\CILA.md K
 // "Bitti"): the constants of a code clip's page changed by hand, in the side
 // panel the Inspector's code clip part opens.
 //   A. an HTML page that says nothing of parameters: its colour and its text

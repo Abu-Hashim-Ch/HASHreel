@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The project's invariants in one pure function (SnippStudio phase Ã‡2a.1,
+// The project's invariants in one pure function (HASHreel phase Ã‡2a.1,
 // report D4). Every command keeps them by itself; this says, after the fact,
 // whether it did. Tests run it after every command and every random sequence
 // step; a development build runs it after every edit (state/store.ts).

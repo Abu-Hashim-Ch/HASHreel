@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The frame renderer's ground: the drawing context type, the frame source,
 // the world transform, easing, which clip is on at a time, nested clips,
-// trackers. Moved out of playback/render.ts in SnippStudio phase 2B (no change).
+// trackers. Moved out of playback/render.ts in HASHreel phase 2B (no change).
 import type { Asset, Clip, Project } from '../../types'
 import { evalKeys, smoothstep } from '../keys'
 

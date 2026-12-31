@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.6 and 4A.3: the activity events and the token
+// HASHreel phase 4A.6 and 4A.3: the activity events and the token
 // estimate (agent/store.ts, agent/tokens.ts), the restore points on disk
 // (main/agent-restore.ts), and the image plan's even groups.
 import assert from 'node:assert/strict'

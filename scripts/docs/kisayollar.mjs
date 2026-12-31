@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // node scripts/docs/kisayollar.mjs [--print en|tr]: the guides' shortcut
-// tables are the app's own (SnippStudio phase 9b, FAZ9.md 9b "kılavuzdaki
+// tables are the app's own (HASHreel phase 9b, FAZ9.md 9b "kılavuzdaki
 // kısayollar = shortcuts.ts"). The table is made from src/renderer/src/
 // shortcuts.ts (every action, its default key) and the interface's words
 // (each action's labelKey, the key names: what the Keyboard shortcuts window
@@ -63,7 +63,9 @@ function keyLabel(binding, words, lang) {
 export function table(lang) {
   const words = strings()
   const head = lang === 'tr' ? '| Eylem | Tuş |\n|---|---|' : '| Action | Key |\n|---|---|'
-  const rows = actions().map((a) => `| ${words.get(a.labelKey)?.[lang] ?? a.label} | \`${keyLabel(a.key, words, lang)}\` |`)
+  // (A ` key needs a longer fence: `` ` ``.)
+  const code = (k) => (k.includes('`') ? `\`\` ${k} \`\`` : `\`${k}\``)
+  const rows = actions().map((a) => `| ${words.get(a.labelKey)?.[lang] ?? a.label} | ${code(keyLabel(a.key, words, lang))} |`)
   return [head, ...rows].join('\n')
 }
 

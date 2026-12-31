@@ -7,7 +7,7 @@
  * each key can still be changed and "Reset to defaults" still works.
  *
  * Only keys read on the program's own public documentation are written here,
- * each with its page (read 20 Nov 2026). An action SnippStudio has no
+ * each with its page (read 20 Nov 2026). An action HASHreel has no
  * counterpart for, or whose key could not be verified, keeps its default.
  * Where a set's key lands on the default key of another action, that action
  * takes the key the set freed (`moved`): two actions never share a key
@@ -25,7 +25,7 @@ import { ACTIONS, defaultBindings, type ActionId, type Bindings } from './shortc
 import type { StringKey } from './ui/strings'
 import type { UiPlatform } from './os-platform'
 
-export type PresetId = 'snippstudio' | 'premiere' | 'davinci' | 'capcut'
+export type PresetId = 'hashreel' | 'premiere' | 'davinci' | 'capcut'
 
 export interface PresetKey {
   action: ActionId
@@ -55,7 +55,7 @@ const CAPCUT_IN_OUT = 'https://www.capcut.com/help/export-clip-of-video'
 export const RESERVED_KEYS: readonly string[] = ['delete', 'shift+delete', 'ctrl+c', 'ctrl+v', 'ctrl+shift+v', 'ctrl+d', 'ctrl+y', 'm', 'escape', 'ctrl+f', 'ctrl+space', 'f11']
 
 export const PRESETS: ShortcutPreset[] = [
-  { id: 'snippstudio', nameKey: 'keys.preset.snippstudio', verified: true, keys: [], moved: {} },
+  { id: 'hashreel', nameKey: 'keys.preset.hashreel', verified: true, keys: [], moved: {} },
   {
     id: 'premiere',
     nameKey: 'keys.preset.premiere',
@@ -70,7 +70,7 @@ export const PRESETS: ShortcutPreset[] = [
       // Timeline panel: Nudge Clip Selection Left / Right One Frame (Cmd+Left / Right on a Mac).
       { action: 'nudgeLeft', key: 'alt+arrowleft', mac: 'ctrl+arrowleft', source: PREMIERE_KEYS },
       { action: 'nudgeRight', key: 'alt+arrowright', mac: 'ctrl+arrowright', source: PREMIERE_KEYS },
-      // The same as SnippStudio's own (read there, kept): Undo, Redo, Save,
+      // The same as HASHreel's own (read there, kept): Undo, Redo, Save,
       // Select All, Mark In / Out, Go to Next / Previous Marker.
       { action: 'undo', key: 'ctrl+z', source: PREMIERE_KEYS },
       { action: 'redo', key: 'ctrl+shift+z', source: PREMIERE_KEYS },
@@ -81,7 +81,7 @@ export const PRESETS: ShortcutPreset[] = [
       { action: 'nextMarker', key: 'shift+m', source: PREMIERE_KEYS },
       { action: 'prevMarker', key: 'ctrl+shift+m', source: PREMIERE_KEYS }
     ],
-    // SnippStudio's cutter (no Premiere counterpart) lived on C: it takes B,
+    // HASHreel's cutter (no Premiere counterpart) lived on C: it takes B,
     // which the split tool left.
     moved: { cutter: 'b' }
   },

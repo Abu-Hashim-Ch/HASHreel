@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The user's list, item 1 (SnippStudio KLISTE-PLAN.md): "a WAV plays behind
+// The user's list, item 1 (HASHreel KLISTE-PLAN.md): "a WAV plays behind
 // the picture, an MP3 does not". Measured, not listened to: the same clicks
 // (a 5 ms burst on every whole second of the file) as WAV 44.1 / 48 kHz,
 // 16-bit, 24-bit and float, MP3 44.1 / 48 kHz, AAC (.m4a) and the sound of
@@ -13,7 +13,7 @@
 // somewhere else (a scrub), a jump while it rolls, and a jump with a long
 // frame right after it (the page kept busy 110 ms, as a heavy project's
 // redraw after a click does). The last one is what left the sound 0.05-0.12 s
-// behind the playhead until the next stop (SnippStudio WAV-PLAN.md): the
+// behind the playhead until the next stop (HASHreel WAV-PLAN.md): the
 // clock counted the long frame, the element had not been told to play yet.
 // Offset > 0: the sound comes after the playhead.
 import { spawnSync } from 'node:child_process'

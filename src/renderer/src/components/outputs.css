@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyright (C) 2026 SnippStudio contributors */
 /* What leaves the editor: the renders panel under the top bar (RendersPanel)
-   and the Shorts strip under the preview (ShortsPanel). SnippStudio phase
+   and the Shorts strip under the preview (ShortsPanel). HASHreel phase
    3c.4a moved their rules out of styles.css, where phase 3c.1 had left them
    (K12). Design values only (src/test/ui-tokens.test.ts); the controls are
    the building blocks. */

@@ -1,8 +1,8 @@
-# SnippStudio kullanım kılavuzu
+# HASHreel kullanım kılavuzu
 
 [English](guide.md) · [Ajanla çalışmak](ajanlar.md)
 
-SnippStudio, Windows için bir video düzenleyicisidir; zaten kullandığın bir yapay zekâ ajanının projende çalışmasına da izin verir. Her şey bilgisayarında çalışır: medyan hiçbir yere yüklenmez, uygulamanın kendisi internete çıkmaz.
+HASHreel, Windows için bir video düzenleyicisidir; zaten kullandığın bir yapay zekâ ajanının projende çalışmasına da izin verir. Her şey bilgisayarında çalışır: medyan hiçbir yere yüklenmez, uygulamanın kendisi internete çıkmaz.
 
 Arayüz varsayılan olarak İngilizcedir. **File → Language → Türkçe** (Türkçede **Dosya → Dil**) arayüzü Türkçeye çevirir; seçim saklanır.
 
@@ -15,7 +15,7 @@ Kendi görüntün olmadan her şeyi denemek için **Dosya → Yardım → Örnek
 1. **Medyanı getir.** Medya panelinde (solda) **İçe aktar**'a bas ya da dosyaları ve bütün klasörleri pencereye bırak. Video, resim ve ses kabul edilir. Bırakılan bir klasör, açabileceğin tek bir öğe olarak durur.
 2. **Çizelge.** Bir dosyadaki **+** onu çizelgenin sonuna ekler; ya da istediğin yere sürükle. **S** oynatma çizgisinde böler, klibin kenarını sürüklemek kırpar, klibi sürüklemek taşır. **Ctrl+Z** geri alır.
 3. **Önizleme** çizelgeyi dışa aktarılacağı gibi oynatır. **Boşluk** oynatır ve durdurur.
-4. **Ajan erişimi** (üst çubuktaki anahtar) zaten kullandığın bir yapay zekâ ajanının projede çalışmasını sağlar. Ajanı bir kez **Ayarlar → Ajan bağlantısı**'nda ekle (üst çubuktaki dişli): Claude Code için komutu bir kez kendi terminalinde çalıştır; sonra her Claude Code sohbeti, SnippStudio açık ve erişim açıkken araçları görür (bkz. [Ajanla çalışmak](ajanlar.md)). Ajana iş, onun kendi sohbetinden verilir ya da buradan gönderilir: Inspector'ın altındaki **komut kutusu**na yazıp **Gönder**, Notlar'da **Ajana gönder**; ajan `wait` ile beklerken gönderdiğin anda sohbetine gelir. Kutu programın kendi hazır işlerini (sessizlikleri kes, altyazı, ses eşitleme…) burada yapar.
+4. **Ajan erişimi** (üst çubuktaki anahtar) zaten kullandığın bir yapay zekâ ajanının projede çalışmasını sağlar. Ajanı bir kez **Ayarlar → Ajan bağlantısı**'nda ekle (üst çubuktaki dişli): Claude Code için komutu bir kez kendi terminalinde çalıştır; sonra her Claude Code sohbeti, HASHreel açık ve erişim açıkken araçları görür (bkz. [Ajanla çalışmak](ajanlar.md)). Ajana iş, onun kendi sohbetinden verilir ya da buradan gönderilir: Inspector'ın altındaki **komut kutusu**na yazıp **Gönder**, Notlar'da **Ajana gönder**; ajan `wait` ile beklerken gönderdiğin anda sohbetine gelir. Kutu programın kendi hazır işlerini (sessizlikleri kes, altyazı, ses eşitleme…) burada yapar.
 5. **Dışa aktar** (sağ üstte) videoyu yazar.
 
 ## Çalışma akışı
@@ -38,6 +38,7 @@ Kendi görüntün olmadan her şeyi denemek için **Dosya → Yardım → Örnek
 
 ### Metinle kurgu, sessizlikler ve dolgular
 - **Proje → Metin** söylenenleri gösterir. Kelimeleri seçip kesmek çizelgeyi aynı anlarda keser.
+- **Görünüm** (önizlemenin üstündeki göz) **platform güvenli bölgelerini** gösterir: karenin biçimine göre (9:16, 4:5, 1:1, 16:9, 1.91:1, 4:3) Instagram, Facebook, TikTok, YouTube, Snapchat, LinkedIn, X ve Reddit. Kırmızıyı uygulamanın düğmeleri örtebilir, turuncu paydır; projenin çözünürlüğünü izler, dışa aktarılmaz.
 - Önizlemenin araç çubuğundaki **Sessizliği kes** duraksamaları bulur; hangilerinin gideceğini sen seçersin.
 
 ### Şablonlar ve kod klipleri
@@ -49,7 +50,7 @@ Kendi görüntün olmadan her şeyi denemek için **Dosya → Yardım → Örnek
 - Bir ajan bağlıyken **Ajana gönder** açık notları ona verir; cevapları onaylaman için notlara geri gelir.
 
 ### Kaydetme
-- **Ctrl+S** kaydeder; yeni bir proje bir kez ad sorar. Projeler `.snipp` dosyalarıdır; medya dosyaları yerinde kalır ve yollarıyla bulunur.
+- **Ctrl+S** kaydeder; yeni bir proje bir kez ad sorar. Projeler `.hashreel` dosyalarıdır (eski `.snipp` projeler olduğu gibi açılır ve kaydedilir); medya dosyaları yerinde kalır ve yollarıyla bulunur.
 - Kaydedilmemiş değişiklik varken uygulama bir kurtarma kopyası tutar ve bir çökmeden sonra onu önerir.
 - **Dosya → Önceki sürümler…** dosyanın, bir kaydetme üstüne yazmadan önceki son beş hâlini saklar.
 - **Dosya → Projeyi arşivle…** projeyi bütün medyasıyla tek bir klasöre kopyalar.
@@ -59,6 +60,7 @@ Kendi görüntün olmadan her şeyi denemek için **Dosya → Yardım → Örnek
 
 **Dışa aktar** (ya da **Dosya → Video ya da ses…**) dışa aktarma penceresini açar.
 
+- **Her dışa aktarmayı numarala** (baştan açık): her dışa aktarma yeni bir dosyadır, `ad_v1`, `ad_v2`, `ad_v3`…; önceki dosyanın yerine hiç yazılmaz. Numara klasördeki en yüksek numaradan devam eder; aynı seferin sesi ve kapağı aynı numarayı alır. Düz ad için işareti kaldır (o zaman klasörde aynı adda dosya varsa sorulur). Tek kare ve Shorts bölümleri kendi adlarını korur.
 - **Hazır ayarlar**: YouTube 1080p, YouTube 4K, Shorts / Reels (dikey bir proje), Özel.
 - **Biçim**: MP4 (H.264), WebM (VP9) ya da yalnız ses: MP3, M4A (AAC), WAV.
 - **Boyut**: projenin boyutu, hız için daha küçük ya da 4K'ya kadar daha büyük. **Kare hızı** ve **Kalite**.
@@ -129,6 +131,7 @@ Her eylemin tuşu, uygulama kurulduğundaki hâliyle. **Ayarlar → Klavye kısa
 | Turda: onayla | `Y` |
 | Önizlemeye not: tıkla, iğnele, yaz | `Shift + N` |
 | İzle ve not ver kipi | `Shift + R` |
+| Oynatıcıyı büyüt / eski haline getir | `` ` `` |
 <!-- shortcuts:end -->
 
 ## Bilinen sınırlar
@@ -140,3 +143,5 @@ Her eylemin tuşu, uygulama kurulduğundaki hâliyle. **Ayarlar → Klavye kısa
 - HDR görüntü standart aralıkta (SDR) dışa aktarılır.
 - Bir kod klibinin sayfası ağ erişimi olmadan çalışır.
 - Türkçe arayüzü henüz bir çevirmen gözden geçirmedi.
+
+HASHreel, SnippStudio 1.1.0 programının değiştirilmiş bir sürümüdür (31 Aralık 2026), Copyright (C) 2026 SnippStudio contributors, GPL-3.0-or-later (programın yanındaki LICENSE.txt). Aslı: https://github.com/TensaikunYT/SnippStudio

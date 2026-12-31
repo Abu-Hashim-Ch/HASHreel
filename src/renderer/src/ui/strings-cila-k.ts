@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The words of cila K (SnippStudio CILA-K-PLAN.md): "code values", the panel
+// The words of cila K (HASHreel CILA-K-PLAN.md): "code values", the panel
 // where the constants the app found in a code clip's page (colours, texts,
 // fonts, times) are changed by hand (components/codevalues/), and its one
 // button in the Inspector's code clip part. Each key in both languages

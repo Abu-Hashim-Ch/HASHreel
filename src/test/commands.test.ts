@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The command layer (SnippStudio phase 2A.1): every command is there, checks
+// The command layer (HASHreel phase 2A.1): every command is there, checks
 // its parameters, edits only through its draft, and gives what the store's
 // buttons give (the store's actions are now wrappers around the commands).
 import { fixture, hash, resetWorld } from './undo-fixture'

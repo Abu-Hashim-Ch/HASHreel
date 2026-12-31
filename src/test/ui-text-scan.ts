@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// What ui-text.test.ts looks for (SnippStudio phase 3a.3), with TypeScript's own
+// What ui-text.test.ts looks for (HASHreel phase 3a.3), with TypeScript's own
 // parser (comments are not nodes, so a comment is never caught):
 //  - plain text: words a person reads written straight into the interface
 //    instead of coming from ui/strings.ts through t();

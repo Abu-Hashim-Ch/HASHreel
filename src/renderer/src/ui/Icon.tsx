@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// One icon of the set (Lucide, ui/icons/lucide.ts; SnippStudio phase 3a.4).
+// One icon of the set (Lucide, ui/icons/lucide.ts; HASHreel phase 3a.4).
 // Drawn in the text colour around it; a stroke of 2, 1.75 below 16 px
 // (TASARIM.md, "Simgeler"). Decorative unless it has a label: an icon that is
 // the only content of a control gets its name from the control (IconButton's

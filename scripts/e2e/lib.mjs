@@ -27,11 +27,13 @@ export async function editorAlone(c) {
  *  left), an autosave offer discarded, an empty project. The first-run tour
  *  counts as seen (phase 9b; its own scenario shows it again), the Projects
  *  window at launch is off and no export folder is remembered (REF-AB, P2:
- *  the first export of a scenario asks the save dialog, as before). */
+ *  the first export of a scenario asks the save dialog, as before). The
+ *  exports get no version numbers: the scenarios name their files
+ *  (export-version.mjs turns the numbers on and tests them). */
 export async function reset(c) {
   // What the app asked before this scenario is not this scenario's.
   c.scenarioStart = Date.now()
-  await c.ev(`(() => { try { const s = window.__store.getState(); s.setPlaying(false); s.setDirty(false) } catch {} ; try { localStorage.removeItem('snipp-toolbar-layout') } catch {} ; try { localStorage.removeItem('snipp-agent-box-open') } catch {} ; try { localStorage.setItem('snipp-tour-seen', '1') } catch {} ; try { localStorage.setItem('snipp-home-at-launch', '0') } catch {} ; try { localStorage.removeItem('snipp-export-dir') } catch {} ; try { localStorage.removeItem('snipp-export-cover') } catch {} ; try { localStorage.removeItem('snipp-picks') } catch {} ; try { localStorage.removeItem('snipp-bin-sort') } catch {} ; try { localStorage.removeItem('snipp-dock-open') } catch {} ; try { localStorage.removeItem('snipp-dock-text-sub') } catch {} ; try { localStorage.setItem('snipp-track-scale', 'medium') } catch {} ; return true })()`).catch(() => undefined)
+  await c.ev(`(() => { try { const s = window.__store.getState(); s.setPlaying(false); s.setDirty(false) } catch {} ; try { localStorage.setItem('snipp-export-number', '0'); localStorage.removeItem('snipp-toolbar-layout') } catch {} ; try { localStorage.removeItem('snipp-agent-box-open') } catch {} ; try { localStorage.setItem('snipp-tour-seen', '1') } catch {} ; try { localStorage.setItem('snipp-home-at-launch', '0') } catch {} ; try { localStorage.removeItem('snipp-export-dir') } catch {} ; try { localStorage.removeItem('snipp-export-cover') } catch {} ; try { localStorage.removeItem('snipp-picks') } catch {} ; try { localStorage.removeItem('snipp-bin-sort') } catch {} ; try { localStorage.removeItem('snipp-dock-open') } catch {} ; try { localStorage.removeItem('snipp-dock-text-sub') } catch {} ; try { localStorage.setItem('snipp-track-scale', 'medium') } catch {} ; return true })()`).catch(() => undefined)
   // A scenario that turned the agent server off gets it back (phase 4B).
   // (The app starts no agent session since the terminal went, 215afc21:
   // agentSession has no stop() any more. Calling it threw, the catch ate

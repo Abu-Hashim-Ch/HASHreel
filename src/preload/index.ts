@@ -299,6 +299,8 @@ const api = {
   exportPlace: {
     known: (dir: string): Promise<string | null> => ipcRenderer.invoke('export:place-known', dir),
     chooseFolder: (at?: string): Promise<string | null> => ipcRenderer.invoke('dialog:choose-export-folder', at),
+    /** The next version's number of a name there (film_v1, film_v2…). */
+    nextVersion: (dir: string, stem: string): Promise<number | null> => ipcRenderer.invoke('export:next-version', { dir, stem }),
     approve: (dir: string, files: string[], replace = false): Promise<{ ok: boolean; paths?: string[]; exists?: string[]; error?: string }> =>
       ipcRenderer.invoke('export:approve', { dir, files, replace })
   },

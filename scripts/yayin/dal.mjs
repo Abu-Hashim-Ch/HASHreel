@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The branch to publish (SnippStudio phase 9c, decision 5). The working
+// The branch to publish (HASHreel phase 9c, decision 5). The working
 // history is not published (it holds the personal files phase 1b took out);
 // this makes a branch of ONE commit from a cleaned copy of a tree, without
 // switching branches and without touching the working tree or the index:
@@ -75,7 +75,7 @@ function main() {
     if (out.length) git(['update-index', '--force-remove', '-z', '--stdin'], out.join('\0') + '\0')
     const tree = git(['write-tree'])
     const source = git(['rev-parse', '--short', rev])
-    const commit = git(['commit-tree', tree, '-m', `SnippStudio source\n\nOne commit made from a cleaned tree (scripts/yayin/dal.mjs); the working history is not published.`])
+    const commit = git(['commit-tree', tree, '-m', `HASHreel source\n\nOne commit made from a cleaned tree (scripts/yayin/dal.mjs); the working history is not published.`])
     console.log(`${all.length} files in ${rev} (${source}); ${out.length} left out; tree ${tree.slice(0, 10)}; commit ${commit.slice(0, 10)}`)
     for (const p of out.slice(0, 30)) console.log(`  out: ${p}`)
     if (args.dry) return

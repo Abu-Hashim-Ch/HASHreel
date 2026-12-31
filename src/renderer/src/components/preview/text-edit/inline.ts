@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Typing a title where it stands (SnippStudio YAZI2-PLAN.md, 2.5, D5): the
+// Typing a title where it stands (HASHreel YAZI2-PLAN.md, 2.5, D5): the
 // session's state. The words being typed are a draft: the preview draws them,
 // the project gets them once, when the session ends (one undo step however
 // long the typing took). A real, unseen text field takes the keys; what it

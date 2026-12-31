@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// What a command called by name checks before it runs (SnippStudio phase
+// What a command called by name checks before it runs (HASHreel phase
 // 2A.5 C): the things it names exist, a clip it edits is not on a locked
 // track, an id it is given for a new thing is free. The store's own buttons
 // call the commands' apply directly and keep their silent behaviour.

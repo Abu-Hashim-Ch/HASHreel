@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The command box's ready commands (SnippStudio phase 4B.2): done here, by
+// The command box's ready commands (HASHreel phase 4B.2): done here, by
 // the app's own local analyses and commands (phase 4A), with no agent and no
 // tool call: zero tokens. Their result comes as a DRAFT, the same card and
 // the same accept as the agent's (one undo step). Making subtitles writes the

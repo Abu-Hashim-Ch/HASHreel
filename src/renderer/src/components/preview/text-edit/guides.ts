@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The lines a dragged thing catches on in the preview (SnippStudio
+// The lines a dragged thing catches on in the preview (HASHreel
 // YAZI2-PLAN.md, 2.4): the frame's middle and edges, the safe areas, and the
 // sides and middles of the other things on screen. One sum for a title, a
 // shape and a picture (the clip's and the text's own copies of it were two).

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Every strings file of the interface in one test (SnippStudio phase 3c.4b):
+// Every strings file of the interface in one test (HASHreel phase 3c.4b):
 // ui/strings.ts and each ui/strings-*.ts it spreads into STRINGS. Every key in
 // both languages with the same parameters, no key twice in a file, and a key
 // written in two files says the same thing in both (a later spread silently

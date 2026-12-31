@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.11, Bölüm B (tarifler/FAZ4A-YAMA.md): the round-2
+// HASHreel phase 4A.11, Bölüm B (tarifler/FAZ4A-YAMA.md): the round-2
 // reviewers' probes on the analyses (R1–R17 retakes, F1–F16 fillers, S1–S4
 // silences) as tests, each with its new behaviour: what a PLAIN apply
 // (analyze → edit {"op":"apply"}) cuts, and why an item is only listed.

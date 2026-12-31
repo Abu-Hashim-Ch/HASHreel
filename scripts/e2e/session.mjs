@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Steps shared by the agent scenarios (SnippStudio phase 4B.5; since
+// Steps shared by the agent scenarios (HASHreel phase 4B.5; since
 // TERMINAL-YOK-PLAN.md the app starts no agent: a scripted agent connects
 // from outside over real HTTP, agent-client.mjs): agent access turned on
 // with the app's own switch, the connection's state, and small helpers.

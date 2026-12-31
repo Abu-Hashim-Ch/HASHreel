@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Where a title's letters are (SnippStudio YAZI2-PLAN.md, D1 and D6): the
+// Where a title's letters are (HASHreel YAZI2-PLAN.md, D1 and D6): the
 // static layout of the drawing engine (playback/draw/captions.ts: paragraphs
 // at line breaks, each wrapped by `maxLineChars`, lines centred on the block
 // or set to its left or right, the whole shrunk to `fitWidth`) worked out

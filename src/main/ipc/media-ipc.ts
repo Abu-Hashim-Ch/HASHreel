@@ -3,7 +3,7 @@
 // IPC for media: the sound-effect library, dropped files and folders, code
 // films, the open dialogs for media, pictures and picture folders, and the
 // dev-only test hooks. Moved out of registerIpc (src/main/index.ts) in
-// SnippStudio phase 2B; registerIpc calls it where these stood.
+// HASHreel phase 2B; registerIpc calls it where these stood.
 import { createHash } from 'crypto'
 import { app, dialog } from 'electron'
 import { promises as fs } from 'node:fs'
@@ -324,12 +324,12 @@ export function registerMediaIpc(): void {
     })
   }
 
-  // Dev/test-only: the building blocks page (#ui-kit, SnippStudio phase 3a)
+  // Dev/test-only: the building blocks page (#ui-kit, HASHreel phase 3a)
   // opens only where this answers. NOT registered when packaged.
   if (!app.isPackaged) ipcMain.handle('test:ui-kit', () => true)
   // Dev/test-only: an end-to-end test window (--e2e and its own profile):
   // the page installs its agent test hook (window.__agent) only where this
-  // answers true (SnippStudio phase 4A.8). NOT registered when packaged (but in a package the e2e run marked: e2e-hooks.ts testBuild).
+  // answers true (HASHreel phase 4A.8). NOT registered when packaged (but in a package the e2e run marked: e2e-hooks.ts testBuild).
   if (testBuild()) ipcMain.handle('test:e2e', () => e2eMode())
   // Test runs only: the code films' frames, the window's sound, the requests
   // the app's schemes saw (phase 5a). NOT registered when packaged (but in a package the e2e run marked: e2e-hooks.ts testBuild).

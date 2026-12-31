@@ -256,7 +256,7 @@ function createWindow(initialProjectPath: string | null = null): BrowserWindow {
     // the toolbars fold into their ⋯ menus instead of squeezing.
     minWidth: 1200,
     minHeight: 700,
-    backgroundColor: '#101014',
+    backgroundColor: '#0F172A',
     title: windowTitleFor(CHANNEL, BRANCH),
     webPreferences: {
       preload: path.join(import.meta.dirname, '../preload/index.js'),
@@ -536,7 +536,7 @@ function projectPathFromArgv(argv: string[]): string | null {
   // are never file names.
   for (const arg of argv) {
     if (!arg || arg.startsWith('-')) continue
-    if (!/\.(snipp|autocut)$/i.test(arg)) continue
+    if (!/\.(hashreel|snipp|autocut)$/i.test(arg)) continue
     if (!isLocalFilePath(arg)) continue
     const p = path.normalize(arg)
     if (existsSync(p)) return p

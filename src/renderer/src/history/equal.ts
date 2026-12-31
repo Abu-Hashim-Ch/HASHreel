@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Is this edit an edit? (SnippStudio phase 2A.2–2A.3.) The store's projects
+// Is this edit an edit? (HASHreel phase 2A.2–2A.3.) The store's projects
 // are copy-on-write: an edit shares every part it did not touch with the
 // project before it, so comparing two of them only walks the parts that were
 // written to — and a part written with the same value it had compares equal.

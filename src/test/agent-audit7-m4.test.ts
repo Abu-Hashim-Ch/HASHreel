@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 7 audit patch (tarifler\FAZ7-YAMA.md), M4: the subscription note tells the tools apart.
+// HASHreel phase 7 audit patch (tarifler\FAZ7-YAMA.md), M4: the subscription note tells the tools apart.
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { STRINGS } from '../renderer/src/ui/strings'

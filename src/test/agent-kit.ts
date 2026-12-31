@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// What the agent tests share (SnippStudio phase 4A.9): a small talk, an edit
+// What the agent tests share (HASHreel phase 4A.9): a small talk, an edit
 // context, and command calls put into the draft as an agent that just read
 // the project would send them.
 import { useStore } from '../renderer/src/state/store'

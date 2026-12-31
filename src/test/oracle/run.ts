@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // One sequence of agent and user steps over the draft core, judged by the
-// oracle after every step (SnippStudio phase 4A.9, A8). Steps are plain data
+// oracle after every step (HASHreel phase 4A.9, A8). Steps are plain data
 // (so a failing sequence can be printed, replayed and shrunk); `Run` executes
 // them through the driver and the store.
 //

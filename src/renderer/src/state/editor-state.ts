@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The editor store's shape: every field and action of useStore (state/store.ts),
 // a note being written, an automation's result. Moved out of state/store.ts in
-// SnippStudio phase 2B (no change).
+// HASHreel phase 2B (no change).
 import { type DuckingOptions } from '../audio/ducking'
 import type { Lang } from '../ui/strings'
 import type { TrimBase } from '../commands/clips'
@@ -150,7 +150,7 @@ export interface EditorState {
   past: Project[]
   future: Project[]
 
-  // -- work notes (notes/model.ts; SnippStudio phase 1) --------------------
+  // -- work notes (notes/model.ts; HASHreel phase 1) --------------------
   /** The note picked on the N lane or in the Notes tab. */
   noteSel: string | null
   selectNote: (id: string | null) => void

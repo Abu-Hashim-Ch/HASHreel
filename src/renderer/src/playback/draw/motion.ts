@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // A clip's motion: entrance and exit animations, idle motion, and its visual
-// pose at a time. Moved out of playback/render.ts in SnippStudio phase 2B
+// pose at a time. Moved out of playback/render.ts in HASHreel phase 2B
 // (no change).
 import { mulberry32, sampleMotionFx } from '../../effects/cinematic'
 import { pictureMoveAt } from '../../motion/picture-moves'

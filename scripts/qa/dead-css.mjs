@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // node scripts/qa/dead-css.mjs [--json] [sheet …]
-// Dead rules in the renderer's stylesheets (SnippStudio phase 3c.4b). A
+// Dead rules in the renderer's stylesheets (HASHreel phase 3c.4b). A
 // selector is dead when one of its class names is written nowhere in the
 // renderer's code (.ts, .tsx, index.html): not as a word, and not as the
 // start of a built name (`ui-btn-${variant}` keeps every `ui-btn-…` alive).

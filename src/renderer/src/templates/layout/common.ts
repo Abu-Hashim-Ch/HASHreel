@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // What every template layout uses: a rectangle, the glide easing, and when each
 // item of a block comes in (its slots). Moved out of templates/model.ts in
-// SnippStudio phase 2B (no change).
+// HASHreel phase 2B (no change).
 import { type TemplateBlock } from '../../types'
 
 export type Rect = { x: number; y: number; w: number; h: number }

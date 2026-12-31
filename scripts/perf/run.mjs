@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// npm run perf [-- --baseline] [--no-build] [--only=fx]: the speed baseline (SnippStudio
+// npm run perf [-- --baseline] [--no-build] [--only=fx]: the speed baseline (HASHreel
 // phase 2B.4). Fixed projects made from testdata\ (scripts/testdata/make.mjs),
 // fixed moments, every number the median of 5 runs (after one warm-up):
 //

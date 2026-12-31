@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// How an agent outside the app connects to its agent server (SnippStudio
+// How an agent outside the app connects to its agent server (HASHreel
 // TERMINAL-YOK-PLAN.md; before it, phase 4B.1's embedded session, removed on
 // the user's decision of 21 Nov 2026): the agent programs installed, their
 // versions, and the lines the USER runs in a terminal of their own to add
@@ -31,7 +31,7 @@ const PROGRAM: Record<AgentId, string> = { claude: 'claude', codex: 'codex', ope
 
 /** The server's name in the parts the user merges by hand (OpenCode,
  *  Antigravity), and the variable OpenCode's part reads the key from. */
-const MANUAL_SERVER = 'snippstudio'
+const MANUAL_SERVER = 'hashreel'
 const TOKEN_ENV = 'SNIPP_MCP_TOKEN'
 
 export interface AgentFound {
@@ -214,7 +214,7 @@ export function agentQuery(agent: AgentFound, args: string[], cwd: string, owner
 
 /**
  * The line that adds this copy to Claude Code, once, for every project of
- * the user (SnippStudio DIS-MCP-PLAN.md). The USER runs it in a terminal of
+ * the user (HASHreel DIS-MCP-PLAN.md). The USER runs it in a terminal of
  * their own: the app never writes the agent's settings. As with
  * antigravityPrintLine, the key never reaches the page or the clipboard: the
  * user's own shell reads it from the profile's file.
@@ -498,7 +498,7 @@ export function killTree(pid: number | null | undefined): void {
 export function agentEnv(base: NodeJS.ProcessEnv, extra: Record<string, string>, platform: string = process.platform): Record<string, string> {
   const env: Record<string, string> = {}
   for (const [k, v] of Object.entries(base)) {
-    if (v === undefined || /^(?:ELECTRON_|CHROME_|NODE_OPTIONS$|SNIPP_MCP_TOKEN$|SNIPP_AGENT_|SNIPPSTUDIO(?:_DEV)?_TOKEN$)/i.test(k)) continue
+    if (v === undefined || /^(?:ELECTRON_|CHROME_|NODE_OPTIONS$|SNIPP_MCP_TOKEN$|SNIPP_AGENT_|HASHREEL(?:_DEV)?_TOKEN$)/i.test(k)) continue
     env[k] = v
   }
   const all = { ...env, ...extra }

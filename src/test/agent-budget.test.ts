@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.7: the budget an agent pays for the app's answers
+// HASHreel phase 4A.7: the budget an agent pays for the app's answers
 // (ANA-PLAN.md §2 "A"), measured on the test material's 10-minute talk
 // (testdata\ham\ham-10dk-tr: its truth words and subtitles). A change that
 // makes an answer bigger than its ceiling fails here. Phase 4A.8 (T14): the

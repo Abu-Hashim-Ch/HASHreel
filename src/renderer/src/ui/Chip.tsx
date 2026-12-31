@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A chip (SnippStudio phase 3a.2): a short state or tag, round ends (the
+// A chip (HASHreel phase 3a.2): a short state or tag, round ends (the
 // corner is half its height). Tones: neutral, accent ("live"), agent (amber:
 // only for what the agent does), note, danger. A chip can be pressed (a filter)
 // or removed.

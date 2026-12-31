@@ -40,7 +40,7 @@ function normalizeProject(project: Project, fixed: Repairs): void {
 import { computeFilmstrip, importMediaFiles } from './import'
 import { dropInput, getInput, getVideoSink, releaseAllMedia } from './sources'
 import { hdrOf } from './hdr'
-import { PRODUCT_NAME } from '../../../shared/product'
+import { PRODUCT_NAME, PROJECT_EXT } from '../../../shared/product'
 
 /** A file that cannot be opened as a project, and why (phase Ç2a.1, P8):
  *  `damaged` (not readable: cut short, not JSON), `not-project` (readable,
@@ -251,7 +251,7 @@ export async function archiveProject(
   }
   onProgress?.(assets.length, assets.length, '')
   const json = serializeProject(clean)
-  const write = await api.batchWrite(`${safeFileName(clean.name, 'project')}.snipp`, new TextEncoder().encode(json))
+  const write = await api.batchWrite(`${safeFileName(clean.name, 'project')}.${PROJECT_EXT}`, new TextEncoder().encode(json))
   if (!write.saved) return { ok: false, folder, copied, bytes, failed }
   return { ok: true, folder, copied, bytes, failed }
 }
@@ -386,7 +386,7 @@ export function noteNewerFile(path: string | null, format: number | undefined): 
 export async function saveProject(project: Project, opts: { quick?: boolean; force?: boolean; overNewer?: boolean; auto?: boolean } = {}): Promise<boolean> {
   const saveId = newSaveId()
   const json = serializeProject(project, { saveId })
-  const name = `${safeFileName(project.name, 'project')}.snipp`
+  const name = `${safeFileName(project.name, 'project')}.${PROJECT_EXT}`
   if (api) {
     // Quick save writes straight to the known file, no dialog.
     if (opts.quick && lastProjectPath) {
@@ -418,7 +418,7 @@ export async function saveProject(project: Project, opts: { quick?: boolean; for
     const result = await api.saveFile({
       defaultName: name,
       filterName: `${PRODUCT_NAME} project`,
-      extensions: ['snipp'],
+      extensions: [PROJECT_EXT, 'snipp'],
       data: json
     })
     if (result.error) throw new Error(result.error)
@@ -704,7 +704,7 @@ export async function openProject(): Promise<LoadedProject | null> {
   }
 
   // Browser fallback: pick the project file; media must be re-imported.
-  const files = await pickFilesBrowser('.snipp,.autocut,application/json', false)
+  const files = await pickFilesBrowser(`.${PROJECT_EXT},.snipp,.autocut,application/json`, false)
   if (files.length === 0) return null
   const { project, removed, repaired } = readProjectToOpen(await files[0].text())
   const missing: string[] = []

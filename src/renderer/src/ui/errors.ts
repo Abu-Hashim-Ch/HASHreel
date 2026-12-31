@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The engine's and the main process's English messages, in the interface's
-// language (SnippStudio phase 9b, decision 1; FAZ9-PLAN.md "9b").
+// language (HASHreel phase 9b, decision 1; FAZ9-PLAN.md "9b").
 //
 // The messages stay English where they are made: the main process and the
 // workers have no t(), and the agent reads many of the same messages (its

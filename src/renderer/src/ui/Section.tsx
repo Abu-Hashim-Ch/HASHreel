@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A section that folds (SnippStudio phase 3c.1, tarifler\FAZ3C.md decision 4:
+// A section that folds (HASHreel phase 3c.1, tarifler\FAZ3C.md decision 4:
 // the old components/Section.tsx moved into the building blocks). Its open or
 // closed state is remembered per section, under a stable id (not its shown
 // title, which now changes with the language); the ids are the old English

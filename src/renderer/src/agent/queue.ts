@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Analyses run one at a time, a few waiting (SnippStudio phase 4A.8, G6;
+// Analyses run one at a time, a few waiting (HASHreel phase 4A.8, G6;
 // reworked in 4A.9, V-limits-sessions-2 / -3). Pure: no store, no clock.
 //
 // - A waiting entry whose call was cancelled (its session ended, another

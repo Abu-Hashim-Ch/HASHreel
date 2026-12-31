@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // Sequences the random runs failed on while the core was being built
-// (SnippStudio phase 4A.9, A8), shrunk and kept: each must give no violation.
+// (HASHreel phase 4A.9, A8), shrunk and kept: each must give no violation.
 // What each one caught is in its `what`; plan 7.3 lists them.
 import type { Step } from './run'
 

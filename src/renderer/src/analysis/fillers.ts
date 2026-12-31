@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Filler sounds ("ee", "ıı", "um"): found two ways, both pure (SnippStudio
+// Filler sounds ("ee", "ıı", "um"): found two ways, both pure (HASHreel
 // phase 4A, ANA-PLAN.md 4.6).
 //
 // 1. In the text: words of a list (Turkish and English sounds; the transcript

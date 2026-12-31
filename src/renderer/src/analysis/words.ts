@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The words of the subtitles as one flat list, in time order: what the
 // transcript panel shows and what the local finders (fillers, repeats) read.
-// Pure (SnippStudio phase 4A; the flattening lived in TranscriptPanel.tsx).
+// Pure (HASHreel phase 4A; the flattening lived in TranscriptPanel.tsx).
 import type { Caption } from '../types'
 
 export interface FlatWord {

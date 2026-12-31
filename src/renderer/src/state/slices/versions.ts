@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The store's version and batch actions: the shift table, what changed, a
 // pinned version, adopting a candidate, a batch of commands as one step, undo
-// to a point. Moved out of state/store.ts in SnippStudio phase 2B (no change).
+// to a point. Moved out of state/store.ts in HASHreel phase 2B (no change).
 import { CommandError, seededIds, seededRandom } from '../../commands/core'
 import { applySequence, checkBatch, isNoteCommand } from '../../commands'
 import { mergeCutRanges } from '../../commands/timeline'

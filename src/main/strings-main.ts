@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The main process's own words (SnippStudio phase 9b, decision 2): the
+// The main process's own words (HASHreel phase 9b, decision 2): the
 // titles, buttons and filter names of the system dialogs and the crash and
 // quit boxes, in English and Turkish. The page says which language it shows
 // (app:set-lang, index.ts) whenever it starts or the person changes it; the
@@ -56,7 +56,7 @@ export const MAIN_STRINGS = {
 export type MainKey = keyof typeof MAIN_STRINGS
 
 /** The save dialog's filter name the page sends ("MP4 video", "SubRip
- *  subtitles", "SnippStudio project"), in the page's language: the format's
+ *  subtitles", "HASHreel project"), in the page's language: the format's
  *  name stays, the kind of file is said in Turkish. */
 const KINDS: Record<string, string> = { video: 'videosu', audio: 'sesi', image: 'resmi', subtitles: 'altyazısı', project: 'projesi' }
 export function filterName(name: unknown): string {

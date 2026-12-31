@@ -8,7 +8,7 @@ export { isLocalFilePath }
 
 const OUTPUT_EXTENSIONS = new Set([
   '.mp4', '.webm', '.mov', '.wav', '.mp3', '.m4a', '.aac', '.ogg', '.flac',
-  '.png', '.jpg', '.jpeg', '.webp', '.gif', '.srt', '.vtt', '.txt', '.json', '.snipp', '.autocut'
+  '.png', '.jpg', '.jpeg', '.webp', '.gif', '.srt', '.vtt', '.txt', '.json', '.hashreel', '.snipp', '.autocut'
 ])
 export function isSafeOutput(value: string): boolean {
   return isLocalFilePath(value) && OUTPUT_EXTENSIONS.has(pathApi().extname(value).toLowerCase())
@@ -22,6 +22,6 @@ export function filterRecentEntries(entries: unknown, allowed: (p: string) => bo
   if (!Array.isArray(entries) || entries.length > 10000) return null
   return entries.filter((entry) => {
     const p = entry?.path
-    return isLocalFilePath(p) && /\.(snipp|autocut|json)$/i.test(p) && allowed(pathApi().normalize(p))
+    return isLocalFilePath(p) && /\.(hashreel|snipp|autocut|json)$/i.test(p) && allowed(pathApi().normalize(p))
   })
 }

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio 1b.8 (a): the product has no narrator hands, no cut-out
+// HASHreel 1b.8 (a): the product has no narrator hands, no cut-out
 // characters, no Stage, none of the three hand templates, no hand transitions
 // or portals, and no edition switch — not in a file, an import or a word of
 // the source. The one place allowed to name them is the old-project reader

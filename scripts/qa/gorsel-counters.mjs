@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // node scripts/qa/gorsel-counters.mjs [--json]
-// The visual polish's counters in the sources ("az, çok": SnippStudio
+// The visual polish's counters in the sources ("az, çok": HASHreel
 // GORSEL-PLAN.md), measured before and after. Read-only.
 //   lines        border declarations that draw a line (border / border-top…left;
 //                not 0, none or transparent), every renderer stylesheet but tokens.css

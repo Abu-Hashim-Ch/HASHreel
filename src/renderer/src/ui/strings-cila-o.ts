@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The words of cila O and E (SnippStudio CILA-O-PLAN.md): "Fit to voice" in the
+// The words of cila O and E (HASHreel CILA-O-PLAN.md): "Fit to voice" in the
 // Media panel (components/FitVoiceDialog.tsx) and the encoder choice in the
 // export window (components/ExportWindow.tsx). Each key in both languages
 // (English is the default, Turkish is chosen in the settings); the type below

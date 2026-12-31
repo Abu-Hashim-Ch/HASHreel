@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
+import './rename-keys'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { ErrorBoundary, snapshotForRecovery } from './components/ErrorBoundary'
@@ -171,7 +172,7 @@ function startEditor(): void {
   )
 }
 
-/** The building blocks page (ui/kit/KitPage.tsx, SnippStudio phase 3a): only
+/** The building blocks page (ui/kit/KitPage.tsx, HASHreel phase 3a): only
  *  in a build that is not packaged (the main process answers test:ui-kit only
  *  then); anywhere else the address opens the editor. */
 async function openBuildingBlocks(): Promise<void> {

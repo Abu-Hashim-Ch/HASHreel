@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The template kinds: their names and hints, which are scenes, default styles
-// and palettes. Moved out of templates/model.ts in SnippStudio phase 2B (no change).
+// and palettes. Moved out of templates/model.ts in HASHreel phase 2B (no change).
 import { type TemplateKind, type TemplateStyle } from '../types'
 
 export const TEMPLATE_INFO: Record<

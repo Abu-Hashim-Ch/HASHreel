@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// "Code values" in the main process (cila K, SnippStudio CILA-K-PLAN.md):
+// "Code values" in the main process (cila K, HASHreel CILA-K-PLAN.md):
 // the constants of a code clip's page the user changes by hand.
 //
 //   scan    the film folder's pages, style sheets and scripts are read and

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The command box (SnippStudio phase 4B.2, ANA-PLAN.md §1 "Çalışma akışı";
+// The command box (HASHreel phase 4B.2, ANA-PLAN.md §1 "Çalışma akışı";
 // TERMINAL-YOK-PLAN.md, 3; GONDER-PLAN.md, 12): always there under the right
 // panel. What the user writes goes to the agent's inbox (its `wait` call
 // brings it into the agent's chat), with ONE selection line (ids only); a

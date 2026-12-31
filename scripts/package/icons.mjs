@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The Windows icons (SnippStudio phase 9a, decision 4): build/icon.ico and
+// The Windows icons (HASHreel phase 9a, decision 4): build/icon.ico and
 // build/snipp-file.ico keep every image they have, byte for byte; the sizes
 // Windows asks for that are missing are added, made from the largest image
 // (each .ico's 256 px one, which is also build/*.png). No new icon is drawn:

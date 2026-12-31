@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The building blocks (SnippStudio phase 3a). The whole interface is made of
+// The building blocks (HASHreel phase 3a). The whole interface is made of
 // these, its words come from t() (ui/strings.ts) and its icons from Icon. The
 // old controls (components/controls.tsx, Section, MenuButton) went in phase
 // 3c.4b; no file outside ui/ writes a <button> of its own (BareButton).

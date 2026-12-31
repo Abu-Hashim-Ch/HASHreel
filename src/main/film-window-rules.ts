@@ -61,6 +61,12 @@ export function pageWindowSize(width: unknown, height: unknown, scale?: unknown)
   return { width: side(width, 1920), height: side(height, 1080), scale: s, row, rows: Math.max(1, Math.round(row * s)) }
 }
 
+/** What a drawing window's picture holds, in device pixels: the film and the
+ *  marker rows under it. The texture may be a little bigger. */
+export function pagePictureSize(p: Pick<PageWindowSize, 'width' | 'height' | 'scale' | 'rows'>): { width: number; height: number } {
+  return { width: Math.round(p.width * p.scale), height: Math.round(p.height * p.scale) + p.rows }
+}
+
 /** The address a film's drawing window loads: the app's host page as the
  *  whole document, told it is one and how high its marker row is. */
 export function pageWindowUrl(id: string, row: number): string {

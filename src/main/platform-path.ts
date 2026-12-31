@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The path layer (SnippStudio phase 10a, step 1; haritalar\cekirdek-platform.md
+// The path layer (HASHreel phase 10a, step 1; haritalar\cekirdek-platform.md
 // P1–P6): what a local file path is, how two paths are compared, which path
 // rules apply, and whether one path is inside another, for Windows, macOS and
 // Linux. Every function takes the platform as a parameter (default: this

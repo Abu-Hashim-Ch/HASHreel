@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A title in the preview (SnippStudio YAZI2-PLAN.md): the quick bar over a
+// A title in the preview (HASHreel YAZI2-PLAN.md): the quick bar over a
 // selected title, the field a title is typed in, a style card being dragged
 // onto the preview or the timeline. English and Turkish, the same
 // parameters. Spread into STRINGS by ui/strings.ts.

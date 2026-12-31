@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Dalga 3, worker T (SnippStudio TOKEN-PLAN.md; YOL-HARITASI.md 1.3, 1.4):
+// Dalga 3, worker T (HASHreel TOKEN-PLAN.md; YOL-HARITASI.md 1.3, 1.4):
 // how much the app sent the agent and how far its job is, seen without
 // asking it. A scripted agent over real HTTP:
 //   - the bar's "≈ N tokens" opens a card: the definitions once, the

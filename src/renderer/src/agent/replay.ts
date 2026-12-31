@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Content-addressed replay (SnippStudio phase 4A.9, FAZ4A-YENIDEN.md A0–A2):
+// Content-addressed replay (HASHreel phase 4A.9, FAZ4A-YENIDEN.md A0–A2):
 // the one primitive of the agent's edits. Pure.
 //
 //   replay(project, entries) → the project, and for every op: applied, or

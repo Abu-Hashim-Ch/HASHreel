@@ -3,7 +3,7 @@
 // What a slice of the store's actions is made with (state/store.ts spreads the
 // slices into useStore): zustand's set and get, and the store's own `mutate`
 // (the one way an edit reaches the project: copy-on-write, undo step, version).
-// SnippStudio phase 2B.
+// HASHreel phase 2B.
 import type { StateCreator } from 'zustand'
 import type { Project } from '../../types'
 import type { EditorState } from '../editor-state'

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Content addressing (SnippStudio phase 4A.9, FAZ4A-YENIDEN.md A1), pure.
+// Content addressing (HASHreel phase 4A.9, FAZ4A-YENIDEN.md A1), pure.
 //
 // What lasts in an edit is not a second of the timeline but content: "second
 // 14.2 of this footage". An agent's seconds mean something only in the

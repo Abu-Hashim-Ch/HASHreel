@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The Settings window (SnippStudio TERMINAL-YOK-PLAN.md, 6–9): one window,
+// The Settings window (HASHreel TERMINAL-YOK-PLAN.md, 6–9): one window,
 // a menu on the left — General, Agent connection, Keyboard shortcuts, Help,
 // About. The agent connection lives here alone: since SIHIRBAZ-PLAN.md a
 // wizard (ConnectWizard.tsx), one program and five steps. No key is ever
@@ -202,9 +202,9 @@ function AgentPage(): JSX.Element {
 // ---- Keyboard shortcuts ---------------------------------------------------------
 
 /** The ready set last chosen (phase 10): two sets can give the same keys
- *  (CapCut's checked keys are SnippStudio's own), so the box shows the one
+ *  (CapCut's checked keys are HASHreel's own), so the box shows the one
  *  picked while the keys are still exactly it. A per-window convenience. */
-const PRESET_KEY = 'snippstudio-shortcut-preset'
+const PRESET_KEY = 'hashreel-shortcut-preset'
 const rememberedPreset = (): string | null => {
   try {
     return localStorage.getItem(PRESET_KEY)
@@ -292,7 +292,7 @@ function KeysPage({ bindings, onChange }: { bindings: Bindings; onChange: (b: Bi
         <Button
           testid="shortcuts.reset"
           onClick={() => {
-            rememberPreset('snippstudio')
+            rememberPreset('hashreel')
             onChange(defaultBindings())
           }}
         >

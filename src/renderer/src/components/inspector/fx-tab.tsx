@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The effects tab (the Look tab and the dock's Effects page): cuts, motion and
 // shapes for many clips, the camera look. Moved out of Inspector.tsx in
-// SnippStudio phase 2B (no change).
+// HASHreel phase 2B (no change).
 import { useMemo, useState, type ReactNode } from 'react'
 import { BareButton } from '../../ui/Button'
 import type { GentlePanDirection } from '../../effects/cinematic'

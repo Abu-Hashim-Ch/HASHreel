@@ -18,7 +18,7 @@ import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { foldKey } from './platform-path'
 
-export const PROJECT_FILE = /\.(snipp|autocut)$/i
+export const PROJECT_FILE = /\.(hashreel|snipp|autocut)$/i
 /** Crash-recovery snapshots are not projects. */
 const RECOVERY_FILE = /^recovery(?:-[\w-]*)?\.autocut$/i
 

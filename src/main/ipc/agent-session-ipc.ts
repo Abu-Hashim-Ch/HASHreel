@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// IPC for the agent connection (SnippStudio TERMINAL-YOK-PLAN.md; before it
+// IPC for the agent connection (HASHreel TERMINAL-YOK-PLAN.md; before it
 // phase 4B.1's embedded session, removed on 21 Nov 2026): agent access on or
 // off, how it stands (the server, the agents installed, an agent working from
 // outside), and the Settings window's "Agent connection" page: the lines the

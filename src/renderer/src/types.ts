@@ -292,7 +292,7 @@ export interface Clip {
   id: string
   assetId: string
   trackId: string
-  /** Which piece of content this is (SnippStudio phase 4A.9): a clip cut in
+  /** Which piece of content this is (HASHreel phase 4A.9): a clip cut in
    *  pieces (split, a ripple cut, a silence cut) gives every piece the id of
    *  the clip they came from; a clip made from an asset, pasted or
    *  duplicated has none and is its own (`instanceOf`). An agent's edit
@@ -1191,7 +1191,7 @@ export interface NoteShape {
 }
 
 /**
- * A work note (SnippStudio OZELLIKLER.md §0): a stretch of the timeline or one
+ * A work note (HASHreel OZELLIKLER.md §0): a stretch of the timeline or one
  * frame, what the user wants there, and where the work on it stands. An agent
  * reads the open ones, does them and answers; the user then goes through what
  * changed. Saved with the project.

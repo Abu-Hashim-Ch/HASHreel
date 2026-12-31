@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The end-to-end tests' own small media, made once with ffmpeg into
-// <SnippStudio>\testdata\e2e (outside the repository). All of it is synthetic
+// <HASHreel>\testdata\e2e (outside the repository). All of it is synthetic
 // (test patterns, tones, flat cards): what is in it is known exactly.
 //
 //   talk.mp4     12 s, 640×360 test pattern, a tone that sounds at 0–3, 4.5–8

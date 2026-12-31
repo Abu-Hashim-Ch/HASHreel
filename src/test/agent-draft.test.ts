@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.9: the pure parts of the agent's edits — word
+// HASHreel phase 4A.9: the pure parts of the agent's edits — word
 // addresses, content addressing (instances, anchors, locate), the families,
 // and replay: one op found again as content, checked against what it did
 // where it was read, dropped with a reason when that does not hold.

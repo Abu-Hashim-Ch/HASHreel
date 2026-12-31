@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Worker "kolay", item 3 (SnippStudio KOLAY-PLAN.md): a clip's coloured label.
+// Worker "kolay", item 3 (HASHreel KOLAY-PLAN.md): a clip's coloured label.
 //   - Right-click → Label opens a second menu: six colours (each with its
 //     swatch) and "No label"; the clip's colour is ticked.
 //   - A colour draws a thin line along the clip's top edge: above the name

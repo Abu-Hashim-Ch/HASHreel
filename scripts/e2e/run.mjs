@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// npm run e2e [-- options]: the end-to-end tests (SnippStudio phase 2B).
+// npm run e2e [-- options]: the end-to-end tests (HASHreel phase 2B).
 //
 // The built app is started off-screen with a profile of its own (app.mjs),
 // driven over CDP (cdp.mjs) and closed at the end, whatever happens. Each

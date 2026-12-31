@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The agent's draft in the app (SnippStudio phase 4A.9, FAZ4A-YENIDEN.md
+// The agent's draft in the app (HASHreel phase 4A.9, FAZ4A-YENIDEN.md
 // A3–A5): one session's edits waiting for the user. A draft is nothing but
 // its entries; the project it shows is always replay(live project, entries)
 // (replay.ts). There is no "base" it was built on and no stale state: when

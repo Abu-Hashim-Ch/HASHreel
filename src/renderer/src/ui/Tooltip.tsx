@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A tooltip (SnippStudio phase 3a.2; TASARIM.md "İpucu"): a small light bubble
+// A tooltip (HASHreel phase 3a.2; TASARIM.md "İpucu"): a small light bubble
 // that shows 400 ms after the pointer or the keyboard reaches its control, with
 // the control's shortcut. It replaces the native title attribute.
 import { cloneElement, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactElement, type SyntheticEvent } from 'react'

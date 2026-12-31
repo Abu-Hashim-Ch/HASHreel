@@ -841,7 +841,7 @@ export function Timeline(): JSX.Element {
             {agentOn && <ScopeRulerMark pxPerSec={pxPerSec} />}
           </div>
           <AgentTrail pxPerSec={pxPerSec} />
-          {/* Work notes (SnippStudio phase 1): under the ruler, while agent
+          {/* Work notes (HASHreel phase 1): under the ruler, while agent
               access is on (DENEME-2, the user's decision: notes are for the
               agent; off, the lane is not shown and the notes are kept). */}
           {agentOn && <NoteLane seek={(time, exact) => seekSnapped(time, exact)} scrubbingRef={scrubbing} />}

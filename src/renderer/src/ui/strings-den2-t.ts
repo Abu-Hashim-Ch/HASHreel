@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The user's second try-out, worker T (SnippStudio DENEME-2-PLAN-T.md): the
+// The user's second try-out, worker T (HASHreel DENEME-2-PLAN-T.md): the
 // timeline's blocks, the agent's draft on the timeline, the agent at work.
 // English and Turkish, the same parameters. Spread into STRINGS by ui/strings.ts.
 export const STRINGS_DEN2_T = {

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The sounds the product makes stay the same, sample for sample, when the
 // synthesizer's dead recipes (left from the parts removed in phase 1b:
-// nothing in the product asks for them) are taken out (SnippStudio phase 2B). fixtures/sfx-hashes.json holds
+// nothing in the product asks for them) are taken out (HASHreel phase 2B). fixtures/sfx-hashes.json holds
 // every kind's samples' hash as it was before (two seeds, with and without a
 // length); a kind still known must give the same, and the dead ones must be
 // gone. UPDATE_SFX_HASHES=1 rewrites the file.

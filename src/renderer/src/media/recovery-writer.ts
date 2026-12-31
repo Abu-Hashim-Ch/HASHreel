@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The crash-recovery snapshot's life (SnippStudio phase Ç2a.2, decision 5;
+// The crash-recovery snapshot's life (HASHreel phase Ç2a.2, decision 5;
 // report P3, P17). It used to be written every three minutes while there were
 // unsaved changes, only for a project with clips, and never removed by a save
 // or an open: a snapshot older than the saved file, or of a project the user

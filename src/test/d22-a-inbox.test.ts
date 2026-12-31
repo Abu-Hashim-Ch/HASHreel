@@ -136,11 +136,11 @@ test('a window\'s inbox: a send reaches the working agent\'s wait, not the one t
 })
 
 test('the words of a wait that is not the working agent\'s; it is not a step of work', () => {
-  const said = withOther('Claude Code', 'SnippStudio')
-  assert.equal(said, 'Nothing for you: this project is with another agent (Claude Code) now, and what the user sends from SnippStudio goes to it. The user can hand the project to you there (Agent tab); until then you can read it. Call wait again to wait for that.')
+  const said = withOther('Claude Code', 'HASHreel')
+  assert.equal(said, 'Nothing for you: this project is with another agent (Claude Code) now, and what the user sends from HASHreel goes to it. The user can hand the project to you there (Agent tab); until then you can read it. Call wait again to wait for that.')
   assert.ok(waitedForNothing(said))
   assert.ok(waitedForNothing(NOTHING_YET))
-  assert.ok(!waitedForNothing('From the user in SnippStudio ("x"):'))
+  assert.ok(!waitedForNothing('From the user in HASHreel ("x"):'))
   assert.ok(!waitedForNothing(undefined))
 })
 

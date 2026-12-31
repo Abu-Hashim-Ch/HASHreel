@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The user's list, item 2 (SnippStudio KLISTE-PLAN.md): saving, the recent
+// The user's list, item 2 (HASHreel KLISTE-PLAN.md): saving, the recent
 // projects, opening. What phase 11's K5 (20 save / close / open cycles),
 // 14, 40–45 (damaged file, backups, relink, moved folder, recovery, refused
 // open) and the recents unit tests (order, one entry per file whatever its

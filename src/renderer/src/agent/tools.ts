@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The agent tools, v2 (SnippStudio phase 4A, ANA-PLAN.md §2): eight tools, the
+// The agent tools, v2 (HASHreel phase 4A, ANA-PLAN.md §2): eight tools, the
 // edit tool's operations generated from the command schemas (commands/), the
 // way to use each tool written once, in its own description. Pure: the main
 // process serves this list (main/agent-protocol.ts), the editor page runs the

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // What a drag on the preview is doing (move, scale, rotate, crop, mask, text,
-// shape, tracker…). Moved out of PreviewCanvas.tsx in SnippStudio phase 2B
+// shape, tracker…). Moved out of PreviewCanvas.tsx in HASHreel phase 2B
 // (no change).
 import type { CaptionMotion } from '../../types'
 import type { ShapeHandle } from './geometry'

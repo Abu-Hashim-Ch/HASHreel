@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // node scripts/split/outline.mjs <file> [minLines]
 // The top-level statements of a TS/TSX file: kind, name(s), first line, line count.
-// A helper for the phase 2B file splits (SnippStudio FAZ2B-PLAN.md).
+// A helper for the phase 2B file splits (HASHreel FAZ2B-PLAN.md).
 import ts from 'typescript'
 import { readFileSync } from 'node:fs'
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The Clip tab's sound sections (loudness, audio) and a code clip's own section.
-// Moved out of Inspector.tsx in SnippStudio phase 2B (no change).
+// Moved out of Inspector.tsx in HASHreel phase 2B (no change).
 import { CleanVoice } from '../CleanVoice'
 import { useEffect, useState } from 'react'
 import { codeFilms } from '../../media/codefilm'

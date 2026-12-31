@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The sample project (SnippStudio phase 9b, decision 3; FAZ9.md 9b karar 3):
+// The sample project (HASHreel phase 9b, decision 3; FAZ9.md 9b karar 3):
 // made by the app itself, each time a new copy in a new folder under the
 // profile (main/ipc/sample-ipc.ts). No film or sound of anyone's: three
 // coloured test clips with a tone (encoded here, H.264 + AAC through

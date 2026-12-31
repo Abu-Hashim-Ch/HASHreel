@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Screenshots of the look (SnippStudio phase 3a.6): the building blocks page
+// Screenshots of the look (HASHreel phase 3a.6): the building blocks page
 // (#ui-kit, when the build has it) and four views of the editor: an empty
 // project, media and timeline, the Inspector on a selected clip, the Notes tab.
 // Written to SNIPP_SCREENS (a folder) or testdata\e2e-sonuc\ekranlar. The

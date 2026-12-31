@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The end-to-end test window's stand-ins for the operating system's own
-// windows (SnippStudio phase 2B, scripts/e2e). Only in a source build (or a
+// windows (HASHreel phase 2B, scripts/e2e). Only in a source build (or a
 // package the e2e run marked as a test copy: testBuild below, phase 9a)
 // started with --e2e AND its own --user-data-dir: then the open /
 // save / message dialogs never open. Each one takes the next answer the test

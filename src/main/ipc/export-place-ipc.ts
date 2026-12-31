@@ -16,7 +16,7 @@ import path from 'node:path'
 import { isLocalFilePath, isSafeOutput } from '../security'
 import { foldKey } from '../platform-path'
 import { ipcMain, editorState, ownerWindow, normalize } from '../state'
-import { exportFileList } from '../../shared/export-place'
+import { exportFileList, nextVersion, stemProblem } from '../../shared/export-place'
 
 const FILE = 'export-folders.json'
 const KEEP = 20
@@ -76,6 +76,15 @@ export function registerExportPlaceIpc(): void {
     if (!dir || !isLocalFilePath(dir)) return null
     await rememberExportFolder(dir)
     return normalize(dir)
+  })
+
+  /** The next version's number of a name in a chosen folder (only the number:
+   *  the page is not told what else is there). Null: not a folder chosen. */
+  ipcMain.handle('export:next-version', async (_e, raw: unknown) => {
+    const args = (raw ?? {}) as { dir?: unknown; stem?: unknown }
+    const dir = await known(args.dir)
+    if (!dir || typeof args.stem !== 'string' || stemProblem(args.stem) !== null) return null
+    return nextVersion(args.stem, await fs.readdir(dir).catch(() => []))
   })
 
   /** The window's files in a chosen folder: writable when all is well. */

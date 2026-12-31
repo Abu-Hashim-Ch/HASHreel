@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The Inspector's sliders and number fields (SnippStudio phase 3c.3): the
+// The Inspector's sliders and number fields (HASHreel phase 3c.3): the
 // building blocks' Slider and NumberField, wired the way the old controls
 // (components/controls.tsx) were, so that no field changes its value, range,
 // step or rounding with the move:

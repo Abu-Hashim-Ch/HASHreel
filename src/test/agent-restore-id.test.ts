@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.10, part II (FAZ4A-PLAN.md 9, E): the point before the
+// HASHreel phase 4A.10, part II (FAZ4A-PLAN.md 9, E): the point before the
 // agent belongs to the project's identity (kept in its file), not to a path;
 // a project's point before the agent is never deleted to make room; the
 // point moved to right before an accept is written, and waited for, before

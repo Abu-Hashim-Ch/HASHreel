@@ -57,6 +57,8 @@ export const STRINGS_REF_P = {
   'refp.export.place.choose': { en: 'Choose the folder', tr: 'Klasörü seç' },
   'refp.export.place.hint': { en: 'The last export folder.', tr: 'Son dışa aktarma klasörü.' },
   'refp.export.name.bad': { en: 'A file name cannot hold \\ / : * ? " < > | or end with a dot.', tr: 'Dosya adında \\ / : * ? " < > | olamaz ve ad noktayla bitemez.' },
+  'ver.export.number': { en: 'Number each export (_v1, _v2…)', tr: 'Her dışa aktarmayı numarala (_v1, _v2…)' },
+  'ver.export.number.hint': { en: 'Each export is a new file; an earlier version is never replaced', tr: 'Her dışa aktarma yeni bir dosyadır; önceki sürümün yerine hiç yazılmaz' },
   'refp.export.replace.title': { en: 'Replace the files?', tr: 'Dosyaların yerine yazılsın mı?' },
   'refp.export.replace.ask': { en: 'These files are already in the folder: {names}', tr: 'Bu dosyalar klasörde zaten var: {names}' },
   'refp.export.replace.ok': { en: 'Replace', tr: 'Yerine yaz' },

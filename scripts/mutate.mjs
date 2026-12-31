@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The mutation run (SnippStudio phase 4A.10, F10): the agent core is broken
+// The mutation run (HASHreel phase 4A.10, F10): the agent core is broken
 // in a temporary copy, one rule at a time, and every mutation must be
 // noticed — by `npm test` or by a short oracle run. A mutation nobody notices
 // (a survivor) is a failure: exit code 1.

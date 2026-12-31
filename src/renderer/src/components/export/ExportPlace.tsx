@@ -13,10 +13,11 @@ import { useStore } from '../../state/store'
 import { projectDuration } from '../../types'
 import { Button, Checkbox, Field, IconButton, Slider, TextField, useT } from '../../ui'
 import { fmtTime } from '../../ui/format'
-import { stemProblem } from '../../../../shared/export-place'
+import { stemProblem, versioned, versionOf } from '../../../../shared/export-place'
 
 const DIR_KEY = 'snipp-export-dir'
 const COVER_KEY = 'snipp-export-cover'
+const NUMBER_KEY = 'snipp-export-number'
 
 const read = (key: string): string | null => {
   try {
@@ -57,8 +58,37 @@ export function useExportPlace(): { place: string | null; choose: () => Promise<
   return { place, choose, set }
 }
 
+/** Whether every export gets its version number (film_v1, film_v2…):
+ *  remembered, on until unticked. */
+export function useNumbered(): [boolean, (on: boolean) => void] {
+  const [on, setOn] = useState(() => read(NUMBER_KEY) !== '0')
+  return [
+    on,
+    (v) => {
+      setOn(v)
+      write(NUMBER_KEY, v ? '1' : '0')
+    }
+  ]
+}
+
+/** The name the files get, shown as it is typed: `stem` itself, or with the
+ *  next version's number in this place (asked again when Export is pressed). */
+export function useVersionedStem(stem: string, place: string | null, on: boolean): string {
+  const [got, setGot] = useState<{ stem: string; place: string; n: number } | null>(null)
+  useEffect(() => {
+    if (!on || !place || !api?.exportPlace || stemProblem(stem) !== null) return
+    let live = true
+    void api.exportPlace.nextVersion(place, stem).then((n) => live && n !== null && setGot({ stem, place, n }))
+    return () => {
+      live = false
+    }
+  }, [stem, place, on])
+  if (!on) return stem
+  return versioned(stem, got && got.stem === stem && got.place === place ? got.n : versionOf(stem).from)
+}
+
 /** The name and place fields. */
-export function NamePlace({ stem, onStem, place, onChoose }: { stem: string; onStem: (s: string) => void; place: string | null; onChoose: () => void }): JSX.Element {
+export function NamePlace({ stem, onStem, place, onChoose, numbered, onNumbered }: { stem: string; onStem: (s: string) => void; place: string | null; onChoose: () => void; numbered: boolean; onNumbered: ((on: boolean) => void) | null }): JSX.Element {
   const t = useT()
   const bad = stemProblem(stem) !== null
   return (
@@ -72,6 +102,11 @@ export function NamePlace({ stem, onStem, place, onChoose }: { stem: string; onS
           {api && <IconButton size="sm" variant="secondary" icon="folder-open" label={t('refp.export.place.choose')} onClick={onChoose} testid="export.place.choose" />}
         </div>
       </Field>
+      {onNumbered && (
+        <div className="xw-number" title={t('ver.export.number.hint')}>
+          <Checkbox label={t('ver.export.number')} checked={numbered} onChange={onNumbered} testid="export.number" />
+        </div>
+      )}
     </div>
   )
 }

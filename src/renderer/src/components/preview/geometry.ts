@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The preview's geometry: frame ↔ screen, a clip's box and hit test, handles
 // and grips for masks, shapes, texts and templates, a manual text's box.
-// Moved out of PreviewCanvas.tsx in SnippStudio phase 2B (no change).
+// Moved out of PreviewCanvas.tsx in HASHreel phase 2B (no change).
 import { captionMotionAt, shortsWindowAt, trackerPosAt } from '../../playback/render'
 import { captionFont } from '../../playback/draw/captions'
 import { knobAt } from '../../ui/handles'

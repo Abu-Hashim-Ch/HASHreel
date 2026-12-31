@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyright (C) 2026 SnippStudio contributors */
-/* The editor's shell (SnippStudio phase 3c.1): the top bar, the left dock and
+/* The editor's shell (HASHreel phase 3c.1): the top bar, the left dock and
    their pop-up surfaces. Moved out of styles.css; design values only
    (src/test/ui-tokens.test.ts). The controls themselves are the building
    blocks (ui/kit.css); this sheet only places them. */
@@ -13,9 +13,11 @@
   background: var(--bg-app);
 }
 .topbar .logo {
+  display: inline-flex; align-items: center; gap: var(--space-2);
   margin: 0 var(--space-3) 0 var(--space-2); color: var(--text);
-  font-size: var(--fs-14); font-weight: var(--fw-semibold); letter-spacing: -0.01em; cursor: default;
+  font-family: var(--font-display); font-weight: var(--fw-regular); letter-spacing: 0.03em; cursor: default;
 }
+.topbar .logo img { width: 24px; height: 24px; }
 .topbar .spacer { flex: 1; }
 .topbar .status {
   max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -119,6 +121,13 @@
 /* The preview's place: the one preview is drawn into .preview-host. */
 .preview { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg-panel); }
 .preview-slot, .preview-host { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+
+/* The player over the whole window (the ` key): the picture and its transport.
+   The panels keep their place and scroll under it, unseen and out of reach. */
+.app.is-player-max > .topbar, .app.is-player-max > .timeline, .app.is-player-max > .splitter,
+.app.is-player-max > .main > :not(.preview) { visibility: hidden; }
+.app.is-player-max > .main > .preview { position: fixed; inset: 0; z-index: var(--z-pop); border-radius: 0; }
+.app.is-player-max .preview-toolbar, .app.is-player-max .shorts-panel, .app.is-player-max .mode-help { display: none; }
 
 /* Files dragged over the window. */
 .drop-overlay {

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Over the preview's canvas (SnippStudio YAZI2-PLAN.md, 2.5 and 2.6): the
+// Over the preview's canvas (HASHreel YAZI2-PLAN.md, 2.5 and 2.6): the
 // unseen field a title is typed through (the keys, the clipboard and the
 // input method are the system's own; the letters, the caret and the selection
 // are drawn on the canvas where the title stands), and the quick bar over the

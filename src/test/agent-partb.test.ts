@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.9 (FAZ4A-YENIDEN.md, part B: jobs, limits, sessions).
+// HASHreel phase 4A.9 (FAZ4A-YENIDEN.md, part B: jobs, limits, sessions).
 // Each test names the finding of haritalar/_faz4a-dogrulama.md it would fail
 // for if the bug came back.
 import './dom-stub'

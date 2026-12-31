@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The names the interface shows for the data modules' entries (SnippStudio
+// The names the interface shows for the data modules' entries (HASHreel
 // phase 9b, decision 3): backgrounds, their tints, picture moves and their
 // feel, voice presets, the G lane's templates, a recent project's "when".
 // The modules keep their English (the agent reads them: playback/backdrop.ts,

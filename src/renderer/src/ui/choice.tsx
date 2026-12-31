@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Choices (SnippStudio phase 3a.2; TASARIM.md "Aç/kapat", "Parçalı seçim",
+// Choices (HASHreel phase 3a.2; TASARIM.md "Aç/kapat", "Parçalı seçim",
 // "Sekmeler"): the switch for a setting that is on or off, the checkbox for
 // picking several in a list, the segmented control (one of a few), the tabs.
 import { useRef, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react'

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The Agent tab (SnippStudio phase 4B.3, ANA-PLAN.md §3; TERMINAL-YOK-PLAN.md
+// The Agent tab (HASHreel phase 4B.3, ANA-PLAN.md §3; TERMINAL-YOK-PLAN.md
 // 10): the connection and its switch ("Connected · from outside", or where to
 // connect one: Settings → Agent connection), which agent works on the
 // project, the list of

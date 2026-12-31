@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The Inspector's Project tab: Sound (ducking), Script (the transcript) and the
 // project's settings, render queue, archive and chapters. Moved out of
-// Inspector.tsx in SnippStudio phase 2B (no change).
+// Inspector.tsx in HASHreel phase 2B (no change).
 import { useEffect, useState } from 'react'
 import { api } from '../../platform'
 import { archiveProject } from '../../media/projectio'

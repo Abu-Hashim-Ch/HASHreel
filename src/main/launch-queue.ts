@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Launch requests that come before the app is ready (SnippStudio phase 10a,
+// Launch requests that come before the app is ready (HASHreel phase 10a,
 // step 3; haritalar\cekirdek-platform.md W2). A second launch on Windows
 // (argv), a Finder double-click or "Open With" on macOS (the open-file event,
 // which can come before ready) both wait here, in order, and are opened once

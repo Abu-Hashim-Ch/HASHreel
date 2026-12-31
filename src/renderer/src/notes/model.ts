@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Work notes: the model (SnippStudio OZELLIKLER.md §0, FAZ1-PLAN.md).
+// Work notes: the model (HASHreel OZELLIKLER.md §0, FAZ1-PLAN.md).
 //
 // A note is a stretch of the timeline (or one frame), what the user wants
 // there, and where the work on it stands. It is VideoHub's review note

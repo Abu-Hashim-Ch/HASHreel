@@ -135,11 +135,15 @@ export function markerOf(px: ArrayLike<number>, bgr: boolean, at = 0): number {
 }
 
 /** The part of a drawing window's picture that is the film (the rows above
- *  its marker row), or null when the picture is too small to hold both. */
-export function pagePicture(codedWidth: number, codedHeight: number, rows: unknown): { width: number; height: number; row: number } | null {
+ *  its marker row), or null when the picture is too small to hold both.
+ *  `size`: the film with its marker rows, when the texture may be padded
+ *  past it (display scaling rounds a window up); else the whole texture. */
+export function pagePicture(codedWidth: number, codedHeight: number, rows: unknown, size?: { width: number; height: number }): { width: number; height: number; row: number } | null {
   const r = Math.max(1, Math.min(8, Math.round(+(rows as number)) || 1))
-  if (!(codedWidth > 0) || !(codedHeight > r)) return null
-  return { width: codedWidth, height: codedHeight - r, row: codedHeight - 1 }
+  const w = size?.width ?? codedWidth
+  const h = size?.height ?? codedHeight
+  if (!(w > 0) || !(h > r) || w > codedWidth || h > codedHeight) return null
+  return { width: w, height: h - r, row: h - 1 }
 }
 
 /** A live page, as the release rules see it. */

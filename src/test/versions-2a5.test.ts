@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // Versions, the shift table and "what changed" after the 2A.5 review
-// (SnippStudio phase 2A.5 D).
+// (HASHreel phase 2A.5 D).
 import { fixture, resetWorld } from './undo-fixture'
 import assert from 'node:assert/strict'
 import test from 'node:test'

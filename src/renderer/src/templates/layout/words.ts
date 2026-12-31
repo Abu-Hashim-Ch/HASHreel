@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // Big words: the subtitles under the block, word by word, as phrases.
-// Moved out of templates/model.ts in SnippStudio phase 2B (no change).
+// Moved out of templates/model.ts in HASHreel phase 2B (no change).
 import { type Caption, type Project, type TemplateBlock } from '../../types'
 
 // -- big words ------------------------------------------------------------------------

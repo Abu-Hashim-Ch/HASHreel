@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio, phase 0: the dev copy's own name and profile, and the agent
+// HASHreel, phase 0: the dev copy's own name and profile, and the agent
 // server (its protocol, its door, the text its tools give). Phase 9a: the
 // name comes from shared/product.ts (src/test/product-name.test.ts).
 import assert from 'node:assert/strict'
@@ -12,7 +12,7 @@ import { agentNameFor, agentPortFor, appNameFor, profileDirFor, windowTitleFor }
 import { AGENT_TOOLS, cleanToolResult, handleRpc, MAX_RESULT_BYTES, PROTOCOL_VERSIONS, textResult, type RpcContext, type ToolResult } from '../main/agent-protocol'
 import { AGENT_PATH, connectCommands, readAgentSettings, refusalFor, startAgentServer, writeAgentSettings } from '../main/agent-server'
 import { windowTitle } from '../renderer/src/channel'
-import { AGENT_ID, APP_ID, PRODUCT_NAME } from '../shared/product'
+import { AGENT_ID, APP_ID, PRODUCT_NAME, PROFILE_NAME } from '../shared/product'
 
 // --- the dev copy -----------------------------------------------------------
 
@@ -21,9 +21,10 @@ test('a dev copy has its own name, profile and port; the release copy keeps its 
   assert.equal(appNameFor('release'), N)
   assert.equal(appNameFor('dev'), `${N} Dev`)
   const roaming = 'C:\\Users\\u\\AppData\\Roaming'
-  // Phase 9a, decision 1: the profile folder is <appData>/<name> (and "<name> Dev").
-  assert.equal(profileDirFor('dev', roaming, false), path.join(roaming, `${N} Dev`))
-  assert.equal(profileDirFor('release', roaming, false), path.join(roaming, N))
+  // Phase 9a, decision 1: the profile folder is <appData>/<profile> (and "<profile> Dev"):
+  // the app's first name, kept when it was renamed, so no settings are lost.
+  assert.equal(profileDirFor('dev', roaming, false), path.join(roaming, `${PROFILE_NAME} Dev`))
+  assert.equal(profileDirFor('release', roaming, false), path.join(roaming, PROFILE_NAME))
   // A launch that names its own folder (the film tool, a render worker, a test) keeps it.
   assert.equal(profileDirFor('dev', roaming, true), null)
   assert.equal(profileDirFor('release', roaming, true), null)

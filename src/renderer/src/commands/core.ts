@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The command layer's core (SnippStudio phase 2A).
+// The command layer's core (HASHreel phase 2A).
 //
 // A command is a pure edit: (project, parameters) → new project. It never
 // reads the selection, the playhead, the A/V link switch, the DOM or

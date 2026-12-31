@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyright (C) 2026 SnippStudio contributors */
-/* The agent's parts (SnippStudio phase 4B): the command box, the Agent tab,
+/* The agent's parts (HASHreel phase 4B): the command box, the Agent tab,
    the draft and activity on the timeline and the preview. Design values only
    (TASARIM.md): amber belongs to the agent alone, the user's selection is the
    accent. Motion is CSS; nothing here is driven by a store write per frame.

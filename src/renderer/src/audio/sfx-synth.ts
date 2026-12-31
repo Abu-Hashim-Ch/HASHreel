@@ -65,7 +65,7 @@ export interface SfxEvent {
  *  their loudness (not their peak), so every piece of a bed sits alike. */
 export const BED = new Set<string>([])
 // (The bed sounds themselves, rain, wind, a fire…, were recipes nothing in the
-// product asks for: they went in SnippStudio phase 2B, with the other dead
+// product asks for: they went in HASHreel phase 2B, with the other dead
 // ones. The mix still honours a bed piece if one is ever made again.)
 
 /** Sounds whose length follows their event's `dur`. */

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The agent connection as the page keeps it (SnippStudio phase 4B;
+// The agent connection as the page keeps it (HASHreel phase 4B;
 // TERMINAL-YOK-PLAN.md): agent access and how it stands (from the main
 // process), what a ready command last did, the region drawn on the frame and
 // the media picked in the media panel — the parts of "what the user points

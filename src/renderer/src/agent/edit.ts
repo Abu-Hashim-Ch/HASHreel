@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The edit tool (SnippStudio phase 4A.9, FAZ4A-YENIDEN.md A3): many
+// The edit tool (HASHreel phase 4A.9, FAZ4A-YENIDEN.md A3): many
 // operations in one call, each a command by name or an analyze result
 // applied. Every op is read as content in the version the agent names
 // (`base`: required), then applied where that content is now (replay.ts):

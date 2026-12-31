@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Fields (SnippStudio phase 3a.2; TASARIM.md "Alan"): a text field, a number
+// Fields (HASHreel phase 3a.2; TASARIM.md "Alan"): a text field, a number
 // field you can type into (with its unit, in the monospaced face, right
 // aligned), a select, and Field: a label and its control on one row.
 import { Children, cloneElement, forwardRef, isValidElement, useId, useState, type InputHTMLAttributes, type KeyboardEvent, type ReactElement, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'

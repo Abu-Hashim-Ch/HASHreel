@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
+import brandIcon from '../assets/hashreel-icon.svg'
 import { BACKDROPS, drawBackdrop, BACKDROP_TINTS } from '../playback/backdrop'
 import type { BackdropStyle } from '../types'
 import { useEffect, useRef, useState } from 'react'
@@ -297,7 +298,10 @@ export function TopBar({
   return (
     <div className="topbar" role="banner">
       <Tooltip content={t('top.build', { stamp: __BUILD_STAMP__ })}>
-        <span className="logo">{t('top.logo')}</span>
+        <span className="logo">
+          <img src={brandIcon} alt="" draggable={false} />
+          {t('top.logo')}
+        </span>
       </Tooltip>
       <MenuTrigger testid="topbar.file" icon="menu" size="sm" label={t('top.file')} hint={t('top.file.hint')} items={fileItems} className="tb-file" />
       <CanvasButton />

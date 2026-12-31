@@ -15,7 +15,7 @@ export const STRINGS_FAZ10 = {
   // ---- ready shortcut sets (added to phase 10 on 20 Nov 2026) ----------------
   'keys.preset.label': { en: 'Ready set', tr: 'Hazır takım' },
   'keys.preset.hint': { en: 'Sets every key at once. A set uses another editor’s documented keys where {app} has the same action; the rest stay as they are. You can still change any key, or reset to the defaults.', tr: 'Bütün tuşları birden ayarlar. Bir takım, {app} içinde aynı işi gören eylemler için öbür editörün belgelenmiş tuşlarını kullanır; gerisi olduğu gibi kalır. Her tuşu yine tek tek değiştirebilir ya da varsayılanlara dönebilirsin.' },
-  'keys.preset.snippstudio': { en: '{app} (default)', tr: '{app} (varsayılan)' },
+  'keys.preset.hashreel': { en: '{app} (default)', tr: '{app} (varsayılan)' },
   'keys.preset.premiere': { en: 'Premiere Pro style', tr: 'Premiere Pro tarzı' },
   'keys.preset.davinci': { en: 'DaVinci Resolve style', tr: 'DaVinci Resolve tarzı' },
   'keys.preset.capcut': { en: 'CapCut style', tr: 'CapCut tarzı' },

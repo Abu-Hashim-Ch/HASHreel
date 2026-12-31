@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A scripted agent for the e2e scenarios (SnippStudio phase 4A): real HTTP to
+// A scripted agent for the e2e scenarios (HASHreel phase 4A): real HTTP to
 // the app's agent server (the profile's token, MCP JSON-RPC, a session from
 // initialize), every answer's size counted the way the app estimates tokens
 // (renderer agent/tokens.ts: characters / 3.6, a picture width × height / 750).

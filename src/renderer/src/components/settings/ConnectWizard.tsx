@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Settings → Agent connection as a wizard (SnippStudio SIHIRBAZ-PLAN.md; the
+// Settings → Agent connection as a wizard (HASHreel SIHIRBAZ-PLAN.md; the
 // mock-up's sixth tab, tasarim\maket-ajan): the agent program on top, then
 // five numbered steps, each one job, one button, what to see and its live
 // result, with a folded "If it did not work". The rules are pure
@@ -35,7 +35,7 @@ export async function copyText(value: string, done: string): Promise<boolean> {
   return ok
 }
 
-const PROGRAM_KEY = 'snippstudio-connect-program'
+const PROGRAM_KEY = 'hashreel-connect-program'
 const remembered = (): string | null => {
   try {
     return localStorage.getItem(PROGRAM_KEY)

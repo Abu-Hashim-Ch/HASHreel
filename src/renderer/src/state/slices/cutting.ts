@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The store's cutting actions: slip, trim, delete, split, ripple, cut marks,
 // silence cuts, paste and duplicate, freeze frame, compound clips, the
-// adjustment layer. Moved out of state/store.ts in SnippStudio phase 2B
+// adjustment layer. Moved out of state/store.ts in HASHreel phase 2B
 // (no change).
 import { automationOf, freshCopy, freshNestedIds, holdFxKeys, remapClipAutomation, slipAutomation } from '../../timeline/slice'
 import type { Asset, Clip, Project, Track } from '../../types'

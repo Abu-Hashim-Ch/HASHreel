@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// What the draft core takes from outside (SnippStudio phase 4A.9, A8): new
+// What the draft core takes from outside (HASHreel phase 4A.9, A8): new
 // ids, the seed of an entry's random choices, the timer of the delayed replay
 // and the clock. In the app these are the defaults below; a test sets its own
 // (seeded ids, a seed from the run's seed, a queue it flushes by hand), so a

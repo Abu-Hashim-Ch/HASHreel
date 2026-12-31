@@ -143,7 +143,7 @@ export const CUSTOM_MBPS_MAX = 300
 
 /**
  * The typed bitrate the export window opens with (the user's list, item 5,
- * SnippStudio KLISTE-PLAN.md): the last one typed comes back when the window
+ * HASHreel KLISTE-PLAN.md): the last one typed comes back when the window
  * opens on the Custom preset, kept in the field's range as a whole number;
  * 0 (the quality choices) for any other preset or anything else read back.
  */

@@ -322,7 +322,7 @@ export async function makeAnimFolder(projectPath: string, name: string): Promise
   if (!ANIM_NAME.test(name)) throw new Error('name: letters, digits, - and _ (at most 64)')
   // (Audit A4: a name Windows keeps for devices makes no folder.)
   if (/^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/i.test(name)) throw new Error('name: a name Windows keeps for devices')
-  if (!pathApi().isAbsolute(projectPath) || !/\.snipp$/i.test(projectPath)) throw new Error('save the project first')
+  if (!pathApi().isAbsolute(projectPath) || !/\.(hashreel|snipp)$/i.test(projectPath)) throw new Error('save the project first')
   const st = await fs.stat(projectPath).catch(() => null)
   if (!st?.isFile()) throw new Error('save the project first')
   const projectDir = pathApi().dirname(projectPath)

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // node add-frames.mjs <frames.json> <pngDir> [referenceDir]
 // Adds NEW reference frames to the baseline (referenceDir\baseline.json and
-// referenceDir\baseline\, default <SnippStudio>\testdata\referans): the
+// referenceDir\baseline\, default <HASHreel>\testdata\referans): the
 // entries of <frames.json> (written by refs.mjs, with ONLY=<the new
 // projects>) whose project | path | time the baseline does not hold yet, and
 // their PNGs. A frame the baseline already holds is never changed: it is

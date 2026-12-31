@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // Pixel effects and grades: LUTs, the pixel pass (GPU or CPU), adjustment
 // layers, camera-look layers and copies. Moved out of playback/render.ts in
-// SnippStudio phase 2B (no change).
+// HASHreel phase 2B (no change).
 import { applyPixelFxGL } from '../fxgl'
 import { drawCameraLook, lookAt } from '../../effects/look'
 import type { Clip, FxKey, Project } from '../../types'

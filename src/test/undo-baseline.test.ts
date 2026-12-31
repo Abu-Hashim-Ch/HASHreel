@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Undo equivalence (SnippStudio phase 2A.0). Every edit action of the store
+// Undo equivalence (HASHreel phase 2A.0). Every edit action of the store
 // and every gesture (a clip dragged, a head trimmed, a slider held, a key held)
 // is run on one fixed project, and what it did is written down: how many undo
 // steps it made, whether it cleared redo, the project before and after (a hash),

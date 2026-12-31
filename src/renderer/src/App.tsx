@@ -96,6 +96,7 @@ export function App(): JSX.Element {
   const dockOpen = useDockOpen()
   // The watch-and-note mode (IZLE-PLAN.md): a layer over the editor, which stays as it is under it.
   const watching = useWatch((w) => w.on)
+  const playerMax = usePreviewUi((u) => u.playerMax) && !watching
   const patchLayout = useCallback((patch: Partial<PanelLayout>) => {
     setLayout((prev) => {
       const next = {
@@ -205,7 +206,7 @@ export function App(): JSX.Element {
       // A project file dropped on its own is opened (asking first about
       // unsaved work, as Open does), not imported as media: it used to come
       // back as "unsupported or unreadable file" (KLISTE-PLAN.md, item 2).
-      if (files.length === 1 && api && /\.(snipp|autocut)$/i.test(files[0].name)) {
+      if (files.length === 1 && api && /\.(hashreel|snipp|autocut)$/i.test(files[0].name)) {
         // (The File itself goes over: the bridge takes its path, 22 Nov K4.)
         void api.registerDroppedProject(files[0]).then((p) => {
           if (p) void openPathRef.current(p)
@@ -1197,6 +1198,8 @@ export function App(): JSX.Element {
       if (e.key === 'Escape') {
         // The shortcut list over the preview closes first, and only it.
         if (usePreviewUi.getState().keyList) return usePreviewUi.getState().setKeyList(false)
+        // (A tool in hand is put down first; the next Escape puts a maximized player back.)
+        const toolOn = s.cutterMode || s.splitToolMode || s.slipToolMode || s.maskDrawMode
         s.setCutterMode(false)
         s.setSplitToolMode(false)
         s.setSlipToolMode(false)
@@ -1208,6 +1211,7 @@ export function App(): JSX.Element {
         else if (s.noteDraft && !s.noteDraft.text.trim() && s.noteDraft.shapes.length === 0) s.cancelNoteDraft()
         // And a review of what the agent changed ends.
         else if (s.noteReview) endReview()
+        else if (!toolOn) usePreviewUi.getState().setPlayerMax(false)
         return
       }
       const run = (fn: () => void, prevent = true) => {
@@ -1490,6 +1494,10 @@ export function App(): JSX.Element {
         case b.watchMode:
           if (e.repeat) return
           return run(() => toggleWatch())
+        // The player over the whole window; the panels stay as they are under it.
+        case b.playerMax:
+          if (e.repeat) return
+          return run(() => usePreviewUi.getState().setPlayerMax(!usePreviewUi.getState().playerMax))
         case b.pointNote:
           if (e.repeat || !agentAccessOn()) return
           return run(() => togglePointNote())
@@ -1506,7 +1514,7 @@ export function App(): JSX.Element {
   }, [handleSave, bindings])
 
   return (
-    <div className={`app${watching ? ' is-watch' : ''}`} style={{ gridTemplateRows: `48px 1fr 6px ${timelineH}px` }}>
+    <div className={`app${watching ? ' is-watch' : ''}${playerMax ? ' is-player-max' : ''}`} style={{ gridTemplateRows: `48px 1fr 6px ${timelineH}px` }}>
       {/* Each big panel in its own error boundary: one that fails shows a
           small "Reload panel" box in its place, the rest keeps working (and
           the autosave, recovery and quit dialog with it). */}

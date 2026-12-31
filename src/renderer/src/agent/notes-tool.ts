@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The notes tool's seconds (SnippStudio phase 4A.10, G1: table#2, table#5).
+// The notes tool's seconds (HASHreel phase 4A.10, G1: table#2, table#5).
 // An agent whose draft waits reads its draft: the notes are listed in THAT
 // frame (where the draft's cuts moved them), and the ranges it names in an
 // update are read in the same frame and carried to the live timeline (the

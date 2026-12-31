@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Shared by the yazi2-* scenarios (SnippStudio YAZI2-PLAN.md): where the
+// Shared by the yazi2-* scenarios (HASHreel YAZI2-PLAN.md): where the
 // titles stand on screen (worked out from the project the engine's way, not
 // read from the program's own boxes), slow drags with real mouse events, and
 // the frame recorder of scripts/perf/interact.mjs.

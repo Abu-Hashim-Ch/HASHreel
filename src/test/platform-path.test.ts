@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The path layer (SnippStudio phase 10a, step 1; haritalar\cekirdek-platform.md
+// The path layer (HASHreel phase 10a, step 1; haritalar\cekirdek-platform.md
 // P1–P6 and §5.1): tables for Windows, macOS and Linux, run on Windows by
 // naming the platform; recents-store.ts's own copy of the rule agrees with it;
 // the Linux twins of the recents and code film cases. Windows' answers are the

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A card of the Text page dragged out (SnippStudio YAZI2-PLAN.md, 2.1, D9):
+// A card of the Text page dragged out (HASHreel YAZI2-PLAN.md, 2.1, D9):
 // onto the preview, the title is put where it is dropped; onto the timeline,
 // at the time it is dropped at (a ghost clip shows where, catching on the
 // playhead and the clips' edges as a moved title does). With pointer events,

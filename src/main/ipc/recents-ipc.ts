@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // IPC for the recent projects: the index, finding projects on disk, opening
 // by path, the recycle bin, revealing and opening outputs, renaming. Moved out
-// of registerIpc (src/main/index.ts) in SnippStudio phase 2B; registerIpc calls
+// of registerIpc (src/main/index.ts) in HASHreel phase 2B; registerIpc calls
 // it where these stood.
 import { app, dialog, shell } from 'electron'
 import { mt } from '../strings-main'
@@ -114,7 +114,7 @@ export function registerRecentsIpc(): void {
   ipcMain.handle('project:register-dropped', async (_e, raw: unknown) => {
     if (!isLocalFilePath(raw)) return null
     const p = normalize(raw)
-    if (!/\.(snipp|autocut)$/i.test(p)) return null
+    if (!/\.(hashreel|snipp|autocut)$/i.test(p)) return null
     const stat = await fs.stat(p).catch(() => null)
     if (!stat?.isFile()) return null
     knownProjectPaths.add(p)
@@ -127,7 +127,7 @@ export function registerRecentsIpc(): void {
   ipcMain.handle('project:open-path', async (event, raw: string) => {
     if (typeof raw !== 'string') return { error: 'bad path' }
     const p = normalize(raw)
-    if (!/\.(snipp|autocut|json)$/i.test(p)) return { error: 'not a project file' }
+    if (!/\.(hashreel|snipp|autocut|json)$/i.test(p)) return { error: 'not a project file' }
     // Only files the USER has already chosen (a dialog this session, or an
     // entry in their own recents index) — never an arbitrary path the renderer
     // made up. Keeps this as narrow as the dialog-based handlers.
@@ -165,7 +165,7 @@ export function registerRecentsIpc(): void {
   // the Recycle Bin so it's undoable.
   ipcMain.handle('project:trash', async (event, raw: string) => {
     const p = normalize(String(raw))
-    if (!/\.(snipp|autocut|json)$/i.test(p)) return { ok: false, error: 'not a project file' }
+    if (!/\.(hashreel|snipp|autocut|json)$/i.test(p)) return { ok: false, error: 'not a project file' }
     if (!isUserProjectPath(p)) return { ok: false, error: 'not a known project' }
     const alreadyOpen = windowUsingProject(p, event.sender.id)
     if (alreadyOpen) {
@@ -217,7 +217,7 @@ export function registerRecentsIpc(): void {
 
   ipcMain.handle('path:reveal', async (_e, raw: string) => {
     const p = normalize(String(raw))
-    if (!/\.(snipp|autocut|json)$/i.test(p)) return false
+    if (!/\.(hashreel|snipp|autocut|json)$/i.test(p)) return false
     if (!isUserProjectPath(p)) return false
     if (!(await fs.stat(p).catch(() => null))?.isFile()) return false
     shell.showItemInFolder(p)
@@ -229,7 +229,7 @@ export function registerRecentsIpc(): void {
   ipcMain.handle('project:rename', async (event, args: { path: string; name: string }) => {
     const p = normalize(String(args?.path))
     const name = String(args?.name ?? '').trim().slice(0, 200)
-    if (!/\.(snipp|autocut|json)$/i.test(p) || !name) return { ok: false }
+    if (!/\.(hashreel|snipp|autocut|json)$/i.test(p) || !name) return { ok: false }
     if (!isUserProjectPath(p)) return { ok: false, error: 'not a known project' }
     const alreadyOpen = windowUsingProject(p, event.sender.id)
     if (alreadyOpen) {

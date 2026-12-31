@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Where the quick bar of a selected title goes in the preview (SnippStudio
+// Where the quick bar of a selected title goes in the preview (HASHreel
 // YAZI2-PLAN.md, 2.6 and addendum 6). Pure; tested in src/test/text-edit.test.ts.
 
 /** The picture's box in the preview (screen px). */

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The cutout title's layout: its paper pieces, fonts and the (lazy, guarded)
-// text measure. Moved out of templates/model.ts in SnippStudio phase 2B
+// text measure. Moved out of templates/model.ts in HASHreel phase 2B
 // (no change).
 import { type TemplateBlock } from '../../types'
 import { templateSlots } from './common'

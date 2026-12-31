@@ -26,7 +26,12 @@ const DISABLED_FEATURES = ['CalculateNativeWinOcclusion']
  *  be isolated): what onnxruntime-web needs to run Whisper's CPU backend on
  *  several threads. The film code's sandbox worker still deletes it
  *  (workers/lockdown.ts). */
-const ENABLED_FEATURES = ['SharedArrayBuffer']
+// D3D12VideoEncodeAccelerator: H.264 is encoded on the card the app draws on
+// (force_high_performance_gpu, index.ts). Without it Media Foundation took the
+// integrated chip's encoder on a hybrid laptop: on an RTX 2050 + Intel UHD the
+// NVIDIA encoder stood at 0 % through an export (nvidia-smi, 31 Dec 2026), with
+// it at 40-57 %. (VP9 stays where it was: NVIDIA cards have no VP9 encoder.)
+const ENABLED_FEATURES = ['SharedArrayBuffer', 'D3D12VideoEncodeAccelerator']
 
 /** The part of Electron's app.commandLine used here. */
 export interface CommandLineLike {

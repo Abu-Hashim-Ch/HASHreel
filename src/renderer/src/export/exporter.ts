@@ -43,6 +43,7 @@ import { normalizeNote } from './normalize'
 import { noteExportJob } from './job'
 import { api } from '../platform'
 import { fpsLabel, hardwareFailed, isEncoderFault, markHardwareFailed, probeEncoder, refusal, videoChoice, videoCodecString, type EncoderPref, type HwPref, type VideoChoice } from './encoder'
+import { quantizerConfig, steered, steerFor } from './rate-steer'
 import { frameTime } from '../timeline/rates'
 import { t, t as text } from '../ui/strings'
 import { codeFilmsEnlarged, hdrShown } from './preflight'
@@ -84,7 +85,7 @@ export interface ExportSettings {
    *  mixed once; 'auto' picks the count from the machine
    *  (export/parallel-plan.ts). Unset or 1: one window, as before. Only an
    *  MP4 or WebM, and only when asked for: the Export dialog does not offer
-   *  it today (SnippStudio phase 3.6 brings it to code films). */
+   *  it today (HASHreel phase 3.6 brings it to code films). */
   workers?: number | 'auto'
   /** The exactness check: these frames' pixels hashed (frame numbers from
    *  the range's start; 'joins': two each side of every join of a parallel
@@ -571,6 +572,7 @@ async function exportAwake(project: Project, opts: ExportOptions): Promise<Uint8
     output = new Output({ format: outputFormat(container, !!file), target })
     const bounds = packetBounds(totalFrames, duration)
 
+    const steer = await steerFor(choice, encoder.hw)
     videoSource = new CanvasSource(drawer.canvas, {
       codec: choice.codec,
       bitrate: videoBitrate,
@@ -580,7 +582,9 @@ async function exportAwake(project: Project, opts: ExportOptions): Promise<Uint8
       fullCodecString: encoder.codecString,
       hardwareAcceleration: encoder.hw,
       keyFrameInterval: KEY_FRAME_INTERVAL,
-      onEncodedPacket: () => {
+      ...(steer ? { onEncoderConfig: (c: VideoEncoderConfig) => void quantizerConfig(c) } : {}),
+      onEncodedPacket: (p) => {
+        steer?.packet(p.byteLength, p.type === 'key')
         packets++
       }
     })
@@ -635,7 +639,8 @@ async function exportAwake(project: Project, opts: ExportOptions): Promise<Uint8
       await drawer.draw(t)
       if (contextLost) throw lostError()
       if (probes?.has(i)) opts.onProbe?.(i, await probeHash(drawer.canvas, opts.settings?.probePng))
-      await cancellable(encode(videoSource.add(frameTime(i, fps), frameTime(i + 1, fps) - frameTime(i, fps))), opts.signal)
+      await cancellable(encode(videoSource.add(frameTime(i, fps), frameTime(i + 1, fps) - frameTime(i, fps), steered(steer))), opts.signal)
+      if (steer) await steer.settled()
       // (The checks' fault point: an encoder that fails on a frame.)
       if (i === 1 && opts.fault) await encode(Promise.resolve().then(() => opts.fault?.('encoding')))
       bar.frame(performance.now() - f0)

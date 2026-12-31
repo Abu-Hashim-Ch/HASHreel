@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyright (C) 2026 SnippStudio contributors */
-/* Work notes (SnippStudio phase 1): the N lane, the drawing layer over the
+/* Work notes (HASHreel phase 1): the N lane, the drawing layer over the
    preview, the Notes tab. Built from ui/tokens.css and ui/panel.css alone
    (src/test/ui-tokens.test.ts checks that no colour is written here). */
 

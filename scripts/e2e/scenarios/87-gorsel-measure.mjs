@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The visual polish's numbers ("az, çok": SnippStudio GORSEL-PLAN.md), measured
+// The visual polish's numbers ("az, çok": HASHreel GORSEL-PLAN.md), measured
 // in the running app on the three screens the work was tried on first: the
 // empty editor, the editor with media, the Inspector with a clip selected.
 // Runs only when SNIPP_GORSEL names a folder (it checks nothing a test needs);

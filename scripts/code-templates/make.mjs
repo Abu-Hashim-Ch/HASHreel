@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The six code templates (SnippStudio phase 5f, decision 1): the user's own
+// The six code templates (HASHreel phase 5f, decision 1): the user's own
 // tool, never offered to the agent by a tool. Each is one self-contained page:
 // a settings block (window.__params: the Inspector's Parameters section edits
 // its values, the code stays), a small drawing helper (text, easing, shapes)

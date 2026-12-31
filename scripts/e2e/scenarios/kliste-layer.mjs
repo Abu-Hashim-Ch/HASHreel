@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The user's list, item 8 (SnippStudio KLISTE-PLAN.md): a transition on the
+// The user's list, item 8 (HASHreel KLISTE-PLAN.md): a transition on the
 // lower track (V1) must stay under the track above it (V2). V1: a red shot
 // then a green one, every transition in turn at the cut; V2: a blue picture
 // over the left half of the frame for the whole time. Through the

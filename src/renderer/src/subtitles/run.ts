@@ -3,7 +3,7 @@
 // "Generate subtitles", the whole run: the timeline's sound to the local
 // speech model, the lines written into the project the run was made for. The
 // Subtitles tab's button and the agent's `job {"start":"transcribe"}`
-// (SnippStudio phase 4A) run this same code; only what they tell the user
+// (HASHreel phase 4A) run this same code; only what they tell the user
 // differs.
 import { writeLinesOwnStep } from './write'
 import { engine } from '../playback/engine'

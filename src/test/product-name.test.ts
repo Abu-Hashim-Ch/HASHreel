@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The product's name in one place (SnippStudio phase 9a, decision 1): the
+// The product's name in one place (HASHreel phase 9a, decision 1): the
 // window, the profile folder, the package and every message read it from
 // src/shared/product.json. No other source file writes it out, nor the old
 // name ("Snipp"): renaming the app is one line.
@@ -93,7 +93,7 @@ test('the page, the package configuration and the e2e harness do not write it ei
   assert.equal(JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).build, undefined)
   for (const f of readdirSync(join(ROOT, 'scripts', 'e2e')).filter((n) => n.endsWith('.mjs'))) {
     const code = readFileSync(join(ROOT, 'scripts', 'e2e', f), 'utf8').split('\n').filter((l) => !/^\s*(\/\/|\*)/.test(l)).join('\n')
-    assert.doesNotMatch(code, /Snipp\.exe|SnippStudio\.exe/, f)
+    assert.doesNotMatch(code, /Snipp\.exe|HASHreel\.exe/, f)
   }
 })
 

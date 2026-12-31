@@ -19,12 +19,12 @@ export interface UiMove {
 
 const TOP = 'components/TopBar.tsx'
 const INS = 'components/Inspector.tsx'
-/** The Project tab's parts (split out of Inspector.tsx in SnippStudio phase 2B). */
+/** The Project tab's parts (split out of Inspector.tsx in HASHreel phase 2B). */
 const INS_PROJECT = 'components/inspector/project-tab.tsx'
 const DOCK = 'components/WorkspaceDock.tsx'
 const PTB = 'components/PreviewToolbar.tsx'
 const TRB = 'components/TransportBar.tsx'
-/** A track's header and a clip on the timeline (split out of Timeline.tsx in SnippStudio phase 2B). */
+/** A track's header and a clip on the timeline (split out of Timeline.tsx in HASHreel phase 2B). */
 const TL_HEADER = 'components/timeline/track-header.tsx'
 
 export const UI_MOVES: UiMove[] = [

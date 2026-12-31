@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The store's view actions: what is selected, where the playhead is, playing,
 // zoom, tools and modes, previews and overlays, status lines. No undo step.
-// Moved out of state/store.ts in SnippStudio phase 2B (no change).
+// Moved out of state/store.ts in HASHreel phase 2B (no change).
 import { setProxyMode } from '../../media/sources'
 import { setScrubAdaptive } from '../../playback/scrub'
 import { projectDuration } from '../../types'

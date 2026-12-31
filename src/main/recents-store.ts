@@ -41,7 +41,7 @@ export const RECENTS_MAX = 1000
 /** Thumbnails are kept for the newest entries only, so the file stays small. */
 export const THUMBS_MAX = 60
 const THUMB_MAX_CHARS = 200_000
-const PROJECT_EXT = /\.(snipp|autocut|json)$/i
+const PROJECT_EXT = /\.(hashreel|snipp|autocut|json)$/i
 
 // ---- the platform's path rules (phase 10a, step 1) ----------------------------
 // The same rules as platform-path.ts, written here because this file imports

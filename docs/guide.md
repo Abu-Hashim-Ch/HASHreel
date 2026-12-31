@@ -1,8 +1,8 @@
-# SnippStudio user guide
+# HASHreel user guide
 
 [Türkçe](kullanim.md) · [Working with an agent](agents.md)
 
-SnippStudio is a video editor for Windows that also lets an AI agent you already use work on your project. Everything here runs on your computer: your media is not uploaded anywhere, and the app itself never goes online.
+HASHreel is a video editor for Windows that also lets an AI agent you already use work on your project. Everything here runs on your computer: your media is not uploaded anywhere, and the app itself never goes online.
 
 The interface is in English by default. **File → Language → Türkçe** switches it to Turkish; the choice is kept.
 
@@ -15,7 +15,7 @@ To try everything without your own footage, use **File → Help → Open the sam
 1. **Bring your media.** **Import** in the media panel (left), or drop files and whole folders onto the window. Videos, pictures and sound are all accepted. A dropped folder stays one item you can open.
 2. **The timeline.** Click **+** on a file to add it at the end of the timeline, or drag it where you want it. **S** splits at the playhead, dragging a clip's edge trims it, dragging a clip moves it. **Ctrl+Z** undoes.
 3. **The preview** plays the timeline as it will be exported. **Space** plays and pauses.
-4. **Agent access** (the switch in the top bar) lets an AI agent you already use work on the project. Add the agent once in **Settings → Agent connection** (the gear in the top bar): for Claude Code, run its command once in your own terminal, and from then on every Claude Code chat sees the tools while SnippStudio is open and access is on (see [Working with an agent](agents.md)). You give the agent its work in its own chat, or send it from here: write it in the **command box** under the Inspector and press **Send**, or **Send to agent** on the Notes tab; while the agent waits (its `wait` tool) it gets it in its chat at once. The box also holds the app's own ready jobs (cut silences, subtitles, even out the loudness…), done here.
+4. **Agent access** (the switch in the top bar) lets an AI agent you already use work on the project. Add the agent once in **Settings → Agent connection** (the gear in the top bar): for Claude Code, run its command once in your own terminal, and from then on every Claude Code chat sees the tools while HASHreel is open and access is on (see [Working with an agent](agents.md)). You give the agent its work in its own chat, or send it from here: write it in the **command box** under the Inspector and press **Send**, or **Send to agent** on the Notes tab; while the agent waits (its `wait` tool) it gets it in its chat at once. The box also holds the app's own ready jobs (cut silences, subtitles, even out the loudness…), done here.
 5. **Export** (top right) writes the video.
 
 ## How the work goes
@@ -38,6 +38,7 @@ To try everything without your own footage, use **File → Help → Open the sam
 
 ### Text-based editing, silences and fillers
 - **Project → Script** shows what is said. Selecting words and cutting them cuts the timeline at the same moments.
+- **View** (the eye over the preview) has the **platform safe zones**: Instagram, Facebook, TikTok, YouTube, Snapchat, LinkedIn, X and Reddit overlays made for the frame's shape (9:16, 4:5, 1:1, 16:9, 1.91:1, 4:3). Red can be covered by the app's buttons, orange is spare room; they follow the project's resolution and are never exported.
 - The preview's toolbar has **Cut silence**: it finds the pauses; you choose which ones go.
 
 ### Templates and code clips
@@ -49,7 +50,7 @@ To try everything without your own footage, use **File → Help → Open the sam
 - With an agent connected, **Send to agent** hands the open notes over; its answers come back on the notes for you to approve.
 
 ### Saving
-- **Ctrl+S** saves; a new project asks for a name once. Projects are `.snipp` files; media files stay where they are and are found by their paths.
+- **Ctrl+S** saves; a new project asks for a name once. Projects are `.hashreel` files (older `.snipp` projects open and save as they are); media files stay where they are and are found by their paths.
 - The app saves a crash-recovery snapshot while there are unsaved changes and offers it after a crash.
 - **File → Earlier versions…** keeps the last five copies of the file as it was before a save wrote over it.
 - **File → Archive project…** copies the project with all its media into one folder.
@@ -59,6 +60,7 @@ To try everything without your own footage, use **File → Help → Open the sam
 
 **Export** (or **File → Video or sound…**) opens the export window.
 
+- **Number each export** (on by default): every export is a new file, `name_v1`, `name_v2`, `name_v3`…, so an earlier one is never replaced. The number follows the highest already in the folder; the sound and the cover of the same run share it. Untick it for the plain name (a file already there is then asked about). A single frame and the Shorts segments keep their own names.
 - **Presets**: YouTube 1080p, YouTube 4K, Shorts / Reels (a vertical project), Custom.
 - **Format**: MP4 (H.264), WebM (VP9), or sound only: MP3, M4A (AAC), WAV.
 - **Size**: the project's size, smaller for speed, or larger up to 4K. **Frame rate** and **Quality**.
@@ -129,6 +131,7 @@ The keys of every action, as they are when the app is installed. **Settings → 
 | In a review: approve | `Y` |
 | Note on the preview: click, pin, type | `Shift + N` |
 | Watch and note mode | `Shift + R` |
+| Maximize the player / put it back | `` ` `` |
 <!-- shortcuts:end -->
 
 ## Known limits
@@ -140,3 +143,5 @@ The keys of every action, as they are when the app is installed. **Settings → 
 - HDR footage is exported in standard range (SDR).
 - A code clip's page runs without network access.
 - The Turkish interface has not been reviewed by a professional translator.
+
+HASHreel is a modified version of SnippStudio 1.1.0 (changed 31 December 2026), Copyright (C) 2026 SnippStudio contributors, under GPL-3.0-or-later (LICENSE.txt beside the program). The original: https://github.com/TensaikunYT/SnippStudio

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// What the system says, read the same way on every platform (SnippStudio
+// What the system says, read the same way on every platform (HASHreel
 // phase 10a, step 4; haritalar\cekirdek-platform.md P8, P9, P10). Pure.
 import { systemTool } from './system-tool'
 

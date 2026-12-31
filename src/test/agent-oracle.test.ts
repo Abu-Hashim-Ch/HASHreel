@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.9 (A8): random sequences of agent and user steps over
+// HASHreel phase 4A.9 (A8): random sequences of agent and user steps over
 // the draft core, judged by an oracle written apart from the core's own
 // checks (src/test/oracle/). 40 fixed seeds run here; `npm run fuzz` runs the
 // full set in shards (scripts/fuzz.mjs).

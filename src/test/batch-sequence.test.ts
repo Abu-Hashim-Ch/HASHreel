@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A batch is the same edit as its calls run one after another (SnippStudio
+// A batch is the same edit as its calls run one after another (HASHreel
 // phase 2A.5 A): subtitles follow their voice clip and notes their picture
 // after EVERY call, not once at the end.
 import { fixture, hash, resetWorld } from './undo-fixture'

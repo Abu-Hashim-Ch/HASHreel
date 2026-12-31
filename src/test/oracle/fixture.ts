@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The oracle's projects (SnippStudio phase 4A.9, A8): four small shapes for
+// The oracle's projects (HASHreel phase 4A.9, A8): four small shapes for
 // the random sequences (at most 60 s and 30 clips) and long ones for the size
 // measurements.
 //

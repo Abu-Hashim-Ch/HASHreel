@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Small polish, worker cila3 (SnippStudio haritalar/_cila3-rapor.md): the
+// Small polish, worker cila3 (HASHreel haritalar/_cila3-rapor.md): the
 // watch mode's pin numbers and its Ctrl+Z / Ctrl+Y, the range band changed
 // by hand, the band's several lines.
 import './dom-stub'

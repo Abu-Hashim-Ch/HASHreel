@@ -182,7 +182,7 @@ test('the folder: written whole, read, a Cancel asked and seen, a finished job r
 })
 
 test("the folder is the dev app's cikti\\.renders, the packaged app's own data, or set", () => {
-  const P = 'C:\\Users\\u\\Desktop\\SnippStudio\\app'
+  const P = 'C:\\Users\\u\\Desktop\\HASHreel\\app'
   const base = { env: {}, isPackaged: false, appPath: P, userData: 'C:\\Users\\u\\AppData\\Roaming\\Snipp' }
   assert.equal(rendersDirFor(base), path.join(P, 'cikti', '.renders'))
   assert.equal(rendersDirFor({ ...base, isPackaged: true }), path.join(base.userData, 'renders'))

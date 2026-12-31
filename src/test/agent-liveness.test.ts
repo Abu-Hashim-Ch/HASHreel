@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.10 (FAZ4A-DUZELTME-2.md C): the main use — the agent
+// HASHreel phase 4A.10 (FAZ4A-DUZELTME-2.md C): the main use — the agent
 // lays things on the timeline while the user keeps editing — as scripted
 // sessions with their targets as assertions. The sessions are the review's
 // (haritalar/_faz4a9-dogrulama.md, "Canlılık"): (a) a rough assembly of 25

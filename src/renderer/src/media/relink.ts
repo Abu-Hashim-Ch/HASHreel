@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // Pointing an asset at a file again, and reading a changed file again
-// (SnippStudio phase Ç2a.2, decision 2; report P7, P12, P15). The new file is
+// (HASHreel phase Ç2a.2, decision 2; report P7, P12, P15). The new file is
 // probed (duration, size, sound, kind): a file of another kind is refused,
 // and the clips that now run past the new file's end are counted for the
 // user. Where a file lives is no edit (no undo step: state/slices/project.ts

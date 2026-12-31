@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // Where a template sits in the frame: which kinds can be placed, their
 // placement, and a block's bounds. Moved out of templates/model.ts in
-// SnippStudio phase 2B (no change).
+// HASHreel phase 2B (no change).
 import { type TemplateBlock, type TemplateKind } from '../../types'
 import { chessLayout } from '../chess-plan'
 import { SCENE_KINDS } from '../info'

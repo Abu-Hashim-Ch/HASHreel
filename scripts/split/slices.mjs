@@ -3,7 +3,7 @@
 // node scripts/split/slices.mjs <store.ts> --report
 // node scripts/split/slices.mjs <plan.json>
 // The store's actions out of its one object literal into slice files, as text
-// (phase 2B; SnippStudio FAZ2B-PLAN.md). A slice is
+// (phase 2B; HASHreel FAZ2B-PLAN.md). A slice is
 //   export function xActions(set, get, mutate): Pick<EditorState, …> { return { …the same properties… } }
 // and the store spreads it back: return { …the rest…, ...xActions(set, get, mutate) }.
 // Only an action that uses nothing of the store's own module state (its `let`

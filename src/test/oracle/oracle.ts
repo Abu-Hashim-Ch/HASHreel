@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The oracle (SnippStudio phase 4A.9, A8): what an agent's operation MEANT,
+// The oracle (HASHreel phase 4A.9, A8): what an agent's operation MEANT,
 // taken by this file's own code from the project the agent saw, and whether
 // a project made from the live one honours it. Written apart from the app's
 // own checks on purpose: it reads projects by brute force (sample.ts) and

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The pixel pass as plain arithmetic (SnippStudio "cila" part D): what the
+// The pixel pass as plain arithmetic (HASHreel "cila" part D): what the
 // shader (playback/fxgl.ts) computes, written once more for the CPU, with no
 // DOM in it so the tests can run it. Every formula here has its twin in the
 // shader, in the same order; a change to one is a change to both

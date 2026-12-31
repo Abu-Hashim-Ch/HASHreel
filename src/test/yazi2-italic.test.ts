@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A title's slant (CaptionStyle.italic; SnippStudio YAZI2-PLAN.md, D3 and the
+// A title's slant (CaptionStyle.italic; HASHreel YAZI2-PLAN.md, D3 and the
 // addendum): it is in the saved file and is the same after opening it; a
 // value that is no boolean is taken off when the file is read (the text
 // stands upright) and said; the commands an agent changes a title with leave

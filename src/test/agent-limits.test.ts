@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.8 (FAZ4A-DUZELTME.md, E and parts of A, C, D): the
+// HASHreel phase 4A.8 (FAZ4A-DUZELTME.md, E and parts of A, C, D): the
 // tools' input schemas really enforced; the page decides whether an edit may
 // still land before the deadline, and the server never says "nothing was
 // applied" when it does not know; sessions ending and agent access going

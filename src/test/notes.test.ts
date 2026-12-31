@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 1: work notes. The model (numbers, statuses, the tie to
+// HASHreel phase 1: work notes. The model (numbers, statuses, the tie to
 // a clip), how notes ride along with edits, what goes into the project file,
 // and what an agent reads and writes of them.
 import './dom-stub'

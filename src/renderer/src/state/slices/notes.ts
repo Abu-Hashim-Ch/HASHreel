@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The store's work notes (the draft, its drawing, the review), markers and
-// template blocks. Moved out of state/store.ts in SnippStudio phase 2B
+// template blocks. Moved out of state/store.ts in HASHreel phase 2B
 // (no change).
 import { setNoteImage as putNoteImage } from '../../notes/model'
 import { addMarker, deleteMarker, updateMarker } from '../../commands/markers'

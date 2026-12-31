@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // node scripts/i18n/terimler.mjs [--json] [--all]: term consistency of the
-// interface's Turkish (SnippStudio phase 9b, decision 1). For every term of
+// interface's Turkish (HASHreel phase 9b, decision 1). For every term of
 // the glossary (SOZLUK.md, kept beside the repository, copied below as
 // TERMS), every text whose English says the term must say the glossary's
 // Turkish in its Turkish (its stem: Turkish adds endings and softens a last

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The interface's words, by key (SnippStudio phase 3a.3). Every text a new
+// The interface's words, by key (HASHreel phase 3a.3). Every text a new
 // panel shows comes from here through t() or useT(): JSX text, title,
 // aria-label, placeholder and toasts (src/test/ui-text.test.ts rejects plain
 // text in every file of the interface). English is the default and always
@@ -51,6 +51,7 @@ import { STRINGS_REF_I } from './strings-ref-i'
 import { STRINGS_YAZI } from './strings-yazi'
 import { STRINGS_YAZI2 } from './strings-yazi2'
 import { STRINGS_REF_P } from './strings-ref-p'
+import { STRINGS_ZONES } from './strings-zones'
 import { STRINGS_REF_S } from './strings-ref-s'
 import { STRINGS_D22_B } from './strings-d22-b'
 import { STRINGS_D22_A } from './strings-d22-a'
@@ -228,6 +229,8 @@ export const STRINGS = {
   ...STRINGS_YAZI2,
   // ---- REF-AB, worker P2 (ui/strings-ref-p.ts)
   ...STRINGS_REF_P,
+  // ---- the platforms' safe zones (ui/strings-zones.ts)
+  ...STRINGS_ZONES,
   // ---- REF-AB, worker S: voiceover, the subtitles' source and style grid (ui/strings-ref-s.ts)
   ...STRINGS_REF_S,
   ...STRINGS_D22_B,

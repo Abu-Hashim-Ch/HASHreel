@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio 1b.7: a project file from the user's own Snipp (hands,
+// HASHreel 1b.7: a project file from the user's own Snipp (hands,
 // characters, Stage, the Intro/Outro/Black hole templates, hand transitions)
 // opens as a copy without those parts; a file with none of it opens as before.
 import assert from 'node:assert/strict'

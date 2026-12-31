@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.11, Bölüm B (tarifler/FAZ4A-YAMA.md P1–P3): the
+// HASHreel phase 4A.11, Bölüm B (tarifler/FAZ4A-YAMA.md P1–P3): the
 // round-2 reviewers' restore point probes RP1–RP8 as tests, each with its
 // new behaviour, on real files in a throw-away profile (main/agent-restore.ts
 // behind the page's restore.ts, as the app wires them). Each rule's test

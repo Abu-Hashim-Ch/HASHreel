@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The slider (SnippStudio phase 3a.2; TASARIM.md "Kaydırıcı"): one row — the
+// The slider (HASHreel phase 3a.2; TASARIM.md "Kaydırıcı"): one row — the
 // label (a fixed width), the track, the number field (monospaced, right
 // aligned, with its unit) that can be typed into.
 //

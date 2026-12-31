@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The chapter templates (reel, revolver, scope) and their timing. Moved out
-// of templates/model.ts in SnippStudio phase 2B (no change).
+// of templates/model.ts in HASHreel phase 2B (no change).
 import { type RevolverLook, type TemplateBlock } from '../../types'
 import type { Rect } from './common'
 

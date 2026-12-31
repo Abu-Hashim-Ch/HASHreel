@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.9 (A9 steps 1 and 5): what the draft core costs on long
+// HASHreel phase 4A.9 (A9 steps 1 and 5): what the draft core costs on long
 // material. A 30-minute and a 2-hour made-up talk (linked picture and sound
 // in pieces, a music bed, word-timed subtitles): a 150- and a 300-range cut,
 // the draft made of them built again after a user's cut, and what keeping

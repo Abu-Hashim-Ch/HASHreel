@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// "Code values" (SnippStudio CILA-K-PLAN.md): the constants of a code clip's
+// "Code values" (HASHreel CILA-K-PLAN.md): the constants of a code clip's
 // page the user can change by hand, found by the app itself in whatever the
 // page's author wrote. No page is asked to be written in any way for this.
 //

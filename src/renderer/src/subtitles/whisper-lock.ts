@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // One speech model run at a time, whoever asks (the Subtitles button, the
 // range button, an agent's job): claimed synchronously, before anything is
-// awaited (SnippStudio phase 4A.8, G4). Its own small module so the tests
+// awaited (HASHreel phase 4A.8, G4). Its own small module so the tests
 // can hold it without loading the speech model's code.
 import { useStore } from '../state/store'
 

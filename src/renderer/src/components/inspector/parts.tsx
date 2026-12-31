@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Small rows the Inspector's panels share (SnippStudio phase 3c.3), made of
+// Small rows the Inspector's panels share (HASHreel phase 3c.3), made of
 // the building blocks.
 import type { ReactNode } from 'react'
 import { Field, Segmented, Toggle, Tooltip, type SegmentOption } from '../../ui'

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The high findings of the second review (haritalar/_faz4a-dogrulama.md),
-// written out as sequences the oracle judges (SnippStudio phase 4A.9, A8):
+// written out as sequences the oracle judges (HASHreel phase 4A.9, A8):
 // on the core of 57b03ed each must give a violation (the oracle sees it); on
 // the rebuilt core each must give none.
 import { useStore } from '../../renderer/src/state/store'

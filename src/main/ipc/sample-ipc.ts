@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The sample project (SnippStudio phase 9b, decision 3; FAZ9.md 9b karar 3):
+// The sample project (HASHreel phase 9b, decision 3; FAZ9.md 9b karar 3):
 // its material is made by the page itself (coloured test clips with a tone,
 // titles, a template, a code template clip); the main process gives it a new
 // folder under the profile each time ("opens as a copy": the user's edits
@@ -11,6 +11,7 @@ import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { writeFileAtomic } from '../safe-write'
 import { ipcMain, allowedMediaPaths, knownProjectPaths, normalize, pathToMediaUrl } from '../state'
+import { PROJECT_EXT } from '../../shared/product'
 import { foldKey } from '../platform-path'
 import { mt } from '../strings-main'
 
@@ -38,7 +39,7 @@ export function registerSampleIpc(): void {
     }
     if (!dir) return null
     await fs.mkdir(dir, { recursive: true })
-    const project = normalize(path.join(dir, `${base}.snipp`))
+    const project = normalize(path.join(dir, `${base}.${PROJECT_EXT}`))
     // The page saves it like any project it chose (project:save-direct).
     knownProjectPaths.add(project)
     making.set(event.sender.id, dir)

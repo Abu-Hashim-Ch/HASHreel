@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The agent's side of the app's state (SnippStudio phase 4A): the apply
+// The agent's side of the app's state (HASHreel phase 4A): the apply
 // setting, the agent sessions, every tool call as an event (its start and its
 // end), the estimated tokens, and the pending draft as the user sees it. Not
 // the project and not its undo history: a store of its own, written twice per

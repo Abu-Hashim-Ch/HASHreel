@@ -4,7 +4,7 @@
 // have: the narrator hands and the cut-out characters, the Stage, the three
 // templates whose drawing was the hands (Intro, Outro, Black hole outro), the
 // hand transitions and the portal, a code film's "own hand" left out. Such a
-// file opens as a copy (SnippStudio KAPSAM.md, "Eski projeler"): those parts
+// file opens as a copy (HASHreel KAPSAM.md, "Eski projeler"): those parts
 // are not in the copy, the file itself is never written (Save asks for a new
 // name), and one line says so. A file with none of it opens and saves as
 // before.

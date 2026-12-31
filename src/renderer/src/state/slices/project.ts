@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The store's project actions: settings, mode, name, the media (add, update,
 // replace, delete), backdrop, transcription settings, snapping. Moved out of
-// state/store.ts in SnippStudio phase 2B (no change).
+// state/store.ts in HASHreel phase 2B (no change).
 import { replaceTimelineImage } from '../../media/replace'
 import { resizeProjectCanvas } from '../../project/resize'
 import { assetInCompound, findTrack, forgetClips, newAssetsOf } from '../../commands/ops/base'

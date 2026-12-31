@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The point before the agent (SnippStudio phase 4A, ANA-PLAN.md §3; reworked
+// The point before the agent (HASHreel phase 4A, ANA-PLAN.md §3; reworked
 // in phase 4A.8, FAZ4A-DUZELTME.md C, and in 4A.9, FAZ4A-YENIDEN.md B): the
 // project as it was right before the agent's first change is written to the
 // profile (agent-restore\) and kept apart from the rolling points; one call

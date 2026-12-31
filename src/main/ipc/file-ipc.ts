@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // IPC for writing files: save dialogs, a chosen path, a long export streamed
 // into its file, a file beside the video, the clipboard. Moved out of
-// registerIpc (src/main/index.ts) in SnippStudio phase 2B; registerIpc calls it
+// registerIpc (src/main/index.ts) in HASHreel phase 2B; registerIpc calls it
 // where these stood.
 import { clipboard, dialog } from 'electron'
 import { filterName } from '../strings-main'
@@ -68,7 +68,7 @@ export function registerFileIpc(): void {
       })
       if (result.canceled || !result.filePath) return { saved: false }
       if (!isSafeOutput(result.filePath)) return { saved: false, error: 'Unsupported output path or file type' }
-      if (/\.(snipp|autocut)$/i.test(result.filePath)) {
+      if (/\.(hashreel|snipp|autocut)$/i.test(result.filePath)) {
         const alreadyOpen = windowUsingProject(result.filePath, event.sender.id)
         if (alreadyOpen) {
           focusEditorWindow(alreadyOpen)
@@ -77,11 +77,11 @@ export function registerFileIpc(): void {
       }
       const target = result.filePath
       // A project file: its media also relative to it (phase Ç2a.2, decision 3).
-      const data = typeof args.data === 'string' ? (/\.(snipp|autocut)$/i.test(target) ? withRelativePaths(args.data, target) : args.data) : Buffer.from(args.data)
+      const data = typeof args.data === 'string' ? (/\.(hashreel|snipp|autocut)$/i.test(target) ? withRelativePaths(args.data, target) : args.data) : Buffer.from(args.data)
       // Whole or not at all (safe-write.ts); a failure still throws, as before.
       await onePerPath(target, async () => {
         await writeFileAtomic(target, data)
-        if (/\.(snipp|autocut)$/i.test(target)) {
+        if (/\.(hashreel|snipp|autocut)$/i.test(target)) {
           const projectPath = normalize(target)
           knownProjectPaths.add(projectPath)
           const state = editorState(event.sender)

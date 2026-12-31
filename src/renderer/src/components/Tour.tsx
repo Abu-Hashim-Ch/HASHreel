@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The first-run tour (SnippStudio phase 9b, decision 2; FAZ9.md 9b karar 2):
+// The first-run tour (HASHreel phase 9b, decision 2; FAZ9.md 9b karar 2):
 // five steps, each a bubble pointing at one part of the window: the media,
 // the timeline, the preview, the command box and the agent, the export.
 // Not modal: no curtain, the window works under it, the bubble never takes

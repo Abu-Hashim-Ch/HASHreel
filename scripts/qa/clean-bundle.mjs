@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio 1b.8 (b): the built app (out\ after `npm run build`) holds
+// HASHreel 1b.8 (b): the built app (out\ after `npm run build`) holds
 // nothing of the narrator hands, the cut-out characters, the Stage, the
 // three hand templates, hand transitions and portals, or the removed film
 // tool. Every hit is printed with its surroundings; a hit is allowed only
@@ -79,7 +79,7 @@ for (const f of files) {
     }
   }
 }
-// SnippStudio 4A.8 (rule 25): the agent's test hook window.__agent exists in
+// HASHreel 4A.8 (rule 25): the agent's test hook window.__agent exists in
 // the code only behind the e2e question (api.testE2e), and the main process
 // answers that question only when not packaged: the packaged product never
 // installs it.

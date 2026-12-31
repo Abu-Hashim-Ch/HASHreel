@@ -101,7 +101,7 @@ export async function run({ c, app, media, lib }) {
     assert.equal(s.bar.height, 30)
     assert.ok(s.bar.stop && !s.bar.close)
     assert.deepEqual([s.chips, s.chip, s.chipText, s.oldChips], [1, 'working', 'Claude Code', []], 'one chip in the top bar: the name and a state')
-    assert.deepEqual([s.program, s.colour.toUpperCase()], ['claude', '#F08A3C'])
+    assert.deepEqual([s.program, s.colour.toUpperCase()], ['claude', '#3FC9B0'])
     assert.deepEqual([s.flag.doing, s.flag.at, s.flag.height], ['read', 0, 18])
     assert.ok(s.trail.length === 1 && !s.trail[0].wrote && s.trail[0].from === 0 && s.trail[0].to >= 12 && s.trail[0].h === 4 && s.trail[0].opacity < 0.5, `the trail: the whole film, faint (${JSON.stringify(s.trail)})`)
     // ---- the transcript of a range, then frames

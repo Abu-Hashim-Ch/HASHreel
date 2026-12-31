@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// "Fit to voice" (SnippStudio cila O, CILA-O-PLAN.md K3): the pictures picked
+// "Fit to voice" (HASHreel cila O, CILA-O-PLAN.md K3): the pictures picked
 // in the Media panel laid on the voice, in one of three ways, as placements
 // for `automation.placeImages` on a new AUTO layer (one undo step):
 //   numbers  picture n on subtitle line n (the first number in its file name),

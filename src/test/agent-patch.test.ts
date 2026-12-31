@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.11 (tarifler/FAZ4A-YAMA.md, Bölüm A): the round-2
+// HASHreel phase 4A.11 (tarifler/FAZ4A-YAMA.md, Bölüm A): the round-2
 // reviewers' probes P1–P18 (core) as tests with their new behaviour. Each
 // test fails when its rule is taken back (scripts/mutate.mjs, Q-mutations).
 import './dom-stub'

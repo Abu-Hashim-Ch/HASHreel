@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Small polish, worker cila3 (SnippStudio haritalar/_cila3-rapor.md): the
+// Small polish, worker cila3 (HASHreel haritalar/_cila3-rapor.md): the
 // watch mode's undo, the agent range's box, the Effects page's cards, the
 // short Settings → General and the agent's error chip. English and Turkish,
 // the same parameters. Spread into STRINGS by ui/strings.ts.

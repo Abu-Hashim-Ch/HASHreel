@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// What the preview draws over the picture for a title or a shape (SnippStudio
+// What the preview draws over the picture for a title or a shape (HASHreel
 // YAZI2-PLAN.md, 2.3–2.5): its outline, its handles and knob, the lines a
 // drag rests on, and the caret and selection of a title being typed in. One
 // look with the picture's own handles (ui/handles.ts).
@@ -12,7 +12,7 @@ import type { Rect } from './layout'
 /** The lines a drag rests on, in two tones so they read on any picture: the
  *  accent (--accent of ui/tokens.css) between two dark edges. On a white
  *  frame the dark edges carry the line, on a dark one the accent does. */
-const GUIDE = '#B6F067'
+const GUIDE = '#FF7A59'
 const GUIDE_EDGE = 'rgba(8, 10, 12, 0.9)'
 const HALO = 'rgba(8, 10, 12, 0.55)'
 /** A typed selection: --select-soft. */

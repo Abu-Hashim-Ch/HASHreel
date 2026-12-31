@@ -1,4 +1,4 @@
-# Contributing to SnippStudio
+# Contributing to HASHreel
 
 Thank you for helping. This file says how the work is organised and which
 rules a change has to keep. Questions and bug reports go to the issue tracker;

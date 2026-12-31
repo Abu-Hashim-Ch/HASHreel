@@ -2,7 +2,7 @@
 /* Copyright (C) 2026 SnippStudio contributors */
 /* The tool rows' own parts: a tool's button (ToolButton) and the timeline
    toolbar's order, its Tools menu and its settings list (CustomToolbar).
-   SnippStudio phase 3c.4a moved these rules out of styles.css; the visual
+   HASHreel phase 3c.4a moved these rules out of styles.css; the visual
    polish (GORSEL-PLAN.md) made the tools icons alone and took the copies that
    timeline.css still had into this one sheet. Design values only
    (src/test/ui-tokens.test.ts); the buttons are the building blocks. */

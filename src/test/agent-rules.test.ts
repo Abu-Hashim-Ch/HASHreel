@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.10 (FAZ4A-DUZELTME-2.md, part I): one test per rule of
+// HASHreel phase 4A.10 (FAZ4A-DUZELTME-2.md, part I): one test per rule of
 // the second repair round, each named by the finding it closes
 // (haritalar/_faz4a9-dogrulama.md). The high findings are also sequences of
 // the oracle (src/test/oracle/known.ts); these are the same rules, and the

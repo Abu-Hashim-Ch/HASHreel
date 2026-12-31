@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The licence header of every source file (SnippStudio phase 9c, decision 1):
+// The licence header of every source file (HASHreel phase 9c, decision 1):
 // the first line of each file under src/ and scripts/ is
 //   // SPDX-License-Identifier: GPL-3.0-or-later
 // followed by the copyright line (no person's name):

@@ -3,7 +3,7 @@
 // The main process's shared state and helpers: our page and its trusted IPC,
 // the media and project paths a window may reach, each editor window's own
 // state, the awake holds, paths and media URLs, the page loader. Moved out of
-// src/main/index.ts in SnippStudio phase 2B (no change).
+// src/main/index.ts in HASHreel phase 2B (no change).
 import { app, BrowserWindow, ipcMain as rawIpcMain, powerSaveBlocker } from 'electron'
 import type { WebContents, IpcMainEvent, IpcMainInvokeEvent } from 'electron'
 import path from 'node:path'

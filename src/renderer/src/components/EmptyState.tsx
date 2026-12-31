@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// An empty area (SnippStudio phase 9b, decision 4; TASARIM.md rule 4: "an
+// An empty area (HASHreel phase 9b, decision 4; TASARIM.md rule 4: "an
 // empty area says what to do in its middle"): one sentence and one action.
 // The action is a soft button (secondary): the screen's one filled button
 // stays the main action (rule 2). REF-AB item 7: a small picture drawn in

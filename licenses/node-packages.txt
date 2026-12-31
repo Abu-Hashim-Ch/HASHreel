@@ -1,4 +1,4 @@
-Licences of the packages whose code ships with SnippStudio
+Licences of the packages whose code ships with HASHreel
 
 Made by scripts/yayin/notices.mjs from package-lock.json and node_modules:
 every package the program's code imports (bundled into it), with its

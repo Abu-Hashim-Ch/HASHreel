@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyright (C) 2026 SnippStudio contributors */
-/* The panel language (SnippStudio FAZ1-PLAN.md, K9): the parts every new
+/* The panel language (HASHreel FAZ1-PLAN.md, K9): the parts every new
    panel is made of. Built from ui/tokens.css alone: no colour, size or gap is
    written here as a literal (src/test/ui-tokens.test.ts checks it). A panel
    opens with a short action row, then its list; detail is progressive

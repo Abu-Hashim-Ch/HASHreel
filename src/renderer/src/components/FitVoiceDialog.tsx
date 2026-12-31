@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// "Fit to voice" (SnippStudio cila O, CILA-O-PLAN.md K3): the pictures picked
+// "Fit to voice" (HASHreel cila O, CILA-O-PLAN.md K3): the pictures picked
 // in the Media panel laid on the voice, one of three ways, on a new AUTO
 // layer in one undo step (subtitles/fit-voice.ts plans it, the store's
 // placeAutomationImages lays it down). It replaced the Automation window.

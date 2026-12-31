@@ -26,7 +26,7 @@ test('the page’s language decides; anything but Turkish is English', () => {
   assert.equal(mt('crash.message', { reason: 'oom' }), 'Düzenleyici durdu (oom).')
   assert.equal(filterName('MP4 video'), 'MP4 videosu')
   assert.equal(filterName('SubRip subtitles'), 'SubRip altyazısı')
-  assert.equal(filterName('SnippStudio project'), 'SnippStudio projesi')
+  assert.equal(filterName('HASHreel project'), 'HASHreel projesi')
   setMainLang('de')
   assert.equal(mt('quit.discard'), 'Quit without saving')
   assert.equal(filterName('MP4 video'), 'MP4 video')

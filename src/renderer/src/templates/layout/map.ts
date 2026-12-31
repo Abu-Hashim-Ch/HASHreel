@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The map templates (world map, map with your camera): places, travel,
-// territories, the camera. Moved out of templates/model.ts in SnippStudio
+// territories, the camera. Moved out of templates/model.ts in HASHreel
 // phase 2B (no change).
 import { type MapKey, type TemplateBlock, type TemplateKind } from '../../types'
 import { findPlace, LAT_BOTTOM, LAT_TOP } from '../world'

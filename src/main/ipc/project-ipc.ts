@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // IPC for projects: the open dialog, a folder, archiving, batch writes, crash
 // recovery, a project waiting to open. Moved out of registerIpc
-// (src/main/index.ts) in SnippStudio phase 2B; registerIpc calls it where these
+// (src/main/index.ts) in HASHreel phase 2B; registerIpc calls it where these
 // stood.
 import { app, dialog } from 'electron'
 import { mt } from '../strings-main'
@@ -16,7 +16,7 @@ import { windowRecoveryPath, claimPendingRecovery } from '../project-files'
 import { listBackups, readBackup } from '../backups'
 import { withRelativePaths } from '../project-media'
 import { writeAllFaulted } from './file-ipc'
-import { PRODUCT_NAME } from '../../shared/product'
+import { PRODUCT_NAME, PROJECT_EXT } from '../../shared/product'
 import { foldKey } from '../platform-path'
 import { locateMedia } from '../project-media'
 
@@ -30,7 +30,7 @@ export function registerProjectIpc(): void {
     const result = await dialog.showOpenDialog(win, {
       title: mt('project.open'),
       properties: ['openFile'],
-      filters: [{ name: mt('filter.project', { app: PRODUCT_NAME }), extensions: ['snipp', 'autocut', 'json'] }]
+      filters: [{ name: mt('filter.project', { app: PRODUCT_NAME }), extensions: [PROJECT_EXT, 'snipp', 'autocut', 'json'] }]
     })
     if (result.canceled || result.filePaths.length === 0) return null
     const projectPath = result.filePaths[0]
@@ -158,7 +158,7 @@ export function registerProjectIpc(): void {
     const base = path.basename(String(raw ?? '')).replace(/[\\/:*?"<>|]/g, '_')
     if (!base || base === '.' || base === '..') return null
     const target = path.join(batchExportDir, base)
-    if (!isSafeOutput(target) || /\.(snipp|autocut)$/i.test(target)) return null
+    if (!isSafeOutput(target) || /\.(hashreel|snipp|autocut)$/i.test(target)) return null
     const p = normalize(target)
     if (!p.startsWith(batchExportDir)) return null
     editorState(event.sender).chosenSavePaths.add(p)
@@ -175,7 +175,7 @@ export function registerProjectIpc(): void {
     if (!isSafeOutput(target)) return { saved: false, error: 'Unsupported output file type' }
     if (!normalize(target).startsWith(batchExportDir)) return { saved: false, error: 'outside folder' }
     try {
-      if (/\.(snipp|autocut)$/i.test(target)) {
+      if (/\.(hashreel|snipp|autocut)$/i.test(target)) {
         // A project file: whole or not at all (safe-write.ts), its media
         // also relative to it (phase Ç2a.2: the archive's folder moves whole).
         const text = withRelativePaths(Buffer.from(args.data).toString('utf8'), target)

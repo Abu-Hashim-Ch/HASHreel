@@ -10,7 +10,7 @@ import { join } from 'node:path'
 const [a, b] = [2, 3].map((i) => JSON.parse(readFileSync(process.argv[i], 'utf8')))
 const [da, db] = [process.argv[4], process.argv[5]]
 const skip = process.argv[6] ? new RegExp(process.argv[6]) : null
-// tpl-stat 3.8 and 5.6: seen wobbling by 1 px (step 1) in SnippStudio phase 2A.5, gone on a rerun of the same build.
+// tpl-stat 3.8 and 5.6: seen wobbling by 1 px (step 1) in HASHreel phase 2A.5, gone on a rerun of the same build.
 const FLAKY = new Set(['tpl-ranking|exportFramePng|3.2', 'tpl-stat|exportFramePng|1.7', 'tpl-stat|exportFramePng|3.8', 'tpl-stat|exportFramePng|5.6', 'tpl-outro|exportFramePng|1.25', 'tpl-compare|exportFramePng|1.95', 'tpl-compare|exportFramePng|4.4', 'tpl-compare|exportFramePng|6.5',
   // These two match when drawn alone and differ by a few pixels after the
   // whole run before them (an order effect, not a change; both kinds left

@@ -20,7 +20,7 @@ export async function run({ c, lib }) {
   }
   try {
     await open()
-    assert.equal(await value(), 'snippstudio', 'the defaults are SnippStudio\'s set')
+    assert.equal(await value(), 'hashreel', 'the defaults are HASHreel\'s set')
     const davinci = await c.run(() => document.querySelector('[data-testid="shortcuts.preset"] option[value="davinci"]')?.disabled)
     assert.equal(davinci, true, 'DaVinci Resolve style: shown, closed')
 
@@ -54,16 +54,16 @@ export async function run({ c, lib }) {
     assert.equal(await keyText('selectTool'), 'A')
     assert.equal((await saved()).save, 'ctrl+s')
 
-    // Reset to defaults still works, and the box says SnippStudio.
+    // Reset to defaults still works, and the box says HASHreel.
     await c.select('shortcuts.preset', 'premiere')
     await c.waitFor('Premiere again', async () => (await keyText('selectTool')) === 'V')
     await c.click('shortcuts.reset')
     await c.waitFor('the defaults back', async () => (await keyText('selectTool')) === 'A')
-    assert.equal(await value(), 'snippstudio')
+    assert.equal(await value(), 'hashreel')
     await c.click('settings.close')
     await c.waitGone('settings')
     console.log('     Premiere Pro style: V / C / B / Ctrl+K, kept and working; own key → custom; CapCut style and Reset → defaults; DaVinci closed')
   } finally {
-    await c.ev(`localStorage.removeItem('autocut-shortcuts'); localStorage.removeItem('snippstudio-shortcut-preset'); true`).catch(() => {})
+    await c.ev(`localStorage.removeItem('autocut-shortcuts'); localStorage.removeItem('hashreel-shortcut-preset'); true`).catch(() => {})
   }
 }

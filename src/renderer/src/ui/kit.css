@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyright (C) 2026 SnippStudio contributors */
-/* The building blocks' look (SnippStudio phase 3a.2). Values from
+/* The building blocks' look (HASHreel phase 3a.2). Values from
    ui/tokens.css only (src/test/ui-tokens.test.ts: no colour, type size,
    corner, layer or duration written here as a literal). Every selector
    starts with a .ui- class, and the states are written specific enough
@@ -248,7 +248,7 @@ input.ui-check-input:checked ~ .ui-check-mark, input.ui-check-input:indeterminat
 .ui-dialog-md { width: 480px; }
 .ui-dialog-lg { width: 640px; }
 .ui-dialog-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-2) var(--space-2) var(--space-4); }
-.ui-dialog-title { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-15); font-weight: var(--fw-semibold); color: var(--text); }
+.ui-dialog-title { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-15); color: var(--text); font-family: var(--font-display); font-weight: var(--fw-regular); letter-spacing: 0.04em; }
 .ui-dialog-body { padding: var(--space-1) var(--space-4) var(--space-4); overflow: auto; color: var(--text-2); line-height: 1.5; }
 .ui-dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-2) var(--space-4) var(--space-4); }
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Words come from ui/strings.ts, icons from ui/Icon (SnippStudio phase 3a.3).
+// Words come from ui/strings.ts, icons from ui/Icon (HASHreel phase 3a.3).
 // No file of the interface shows plain text (JSX text, title, aria-label,
 // placeholder, a toast…) or uses an emoji / Unicode sign as an icon. Since
 // phase 3c.4b there is no exempt list: the last old files went, and the test

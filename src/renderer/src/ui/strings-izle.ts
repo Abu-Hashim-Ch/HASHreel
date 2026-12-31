@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Dalga 3, İ: the watch-and-note mode (Desktop\SnippStudio\IZLE-PLAN.md).
+// Dalga 3, İ: the watch-and-note mode (Desktop\HASHreel\IZLE-PLAN.md).
 // Few words on purpose: the mode is a quiet screen. English and Turkish,
 // the same parameters. Spread into STRINGS by ui/strings.ts.
 export const STRINGS_IZLE = {
@@ -8,6 +8,7 @@ export const STRINGS_IZLE = {
   'izle.button.hint': { en: 'Watch the film large and leave notes as it plays', tr: 'Filmi büyük izle, oynarken not bırak' },
   'izle.button.exit': { en: 'Back to editing', tr: 'Düzenlemeye dön' },
   'keys.act.watchMode': { en: 'Watch and note mode', tr: 'İzle ve not ver kipi' },
+  'keys.act.playerMax': { en: 'Maximize the player / put it back', tr: 'Oynatıcıyı büyüt / eski haline getir' },
   'izle.name': { en: 'Watch and note', tr: 'İzle ve not ver' },
   'izle.notes': { en: 'Notes', tr: 'Notlar' },
   'izle.notes.empty': { en: 'Press N or double-click the picture', tr: 'N\'ye bas ya da kareye çift tıkla' },

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.9 (FAZ4A-YENIDEN.md, part B: restore points): the
+// HASHreel phase 4A.9 (FAZ4A-YENIDEN.md, part B: restore points): the
 // point before the agent belongs to the FILE. It is there after the file is
 // opened again and after the app is started again, an agent's next change
 // does not delete it, it goes with the project to another path, and going

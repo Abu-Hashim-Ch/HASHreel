@@ -15,7 +15,7 @@ import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { connectAgent, versionOf } from '../agent-client.mjs'
 
-/** Pictures for the plan (DENEME-2-PLAN-T.md): SnippStudio\tasarim\ekranlar\deneme2. */
+/** Pictures for the plan (DENEME-2-PLAN-T.md): HASHreel\tasarim\ekranlar\deneme2. */
 export const SHOTS = join(process.cwd(), '..', 'tasarim', 'ekranlar', 'deneme2')
 mkdirSync(SHOTS, { recursive: true })
 export const name = 'den2-t-agent-move'
@@ -124,7 +124,7 @@ export async function run({ c, app, media, lib }) {
     await c.run(() => window.__agent.setMode('draft'))
     const answers = await moveAll()
     console.log('     draft answers:', JSON.stringify(answers.map((a) => a.split('\n').slice(0, 2).join(' | '))))
-    assert.match(answers[0], /the user accepts it in SnippStudio/, 'the edit answer says it is a draft the user accepts in the app')
+    assert.match(answers[0], /the user accepts it in HASHreel/, 'the edit answer says it is a draft the user accepts in the app')
     assert.deepEqual(Object.values(await starts(c)).sort(), [0, 0, 0, 2], 'the live project waits')
     const cand = await c.ev(`JSON.stringify(Object.fromEntries(Object.values(window.__agent.draft().project.clips).map((k) => [k.id, k.start])))`)
     console.log('     draft starts:', cand)

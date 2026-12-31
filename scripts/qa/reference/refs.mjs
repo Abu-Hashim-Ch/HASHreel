@@ -4,7 +4,7 @@
 // word-animated subtitles, a text, shapes, transitions and their sounds, moving
 // pictures, a code film clip, every template, a backdrop and the camera look,
 // Shorts), drawn the way an export draws them, each frame's SHA-256 and the
-// sound mix's written down. Made for the clean-product phase (SnippStudio
+// sound mix's written down. Made for the clean-product phase (HASHreel
 // TEMIZLIK-PLAN.md): after a change that should not change what is drawn, the
 // same run must give the same hashes (compare with cmp.mjs).
 //

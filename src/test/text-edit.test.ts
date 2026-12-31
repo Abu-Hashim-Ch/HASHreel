@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A title in the preview (SnippStudio YAZI2-PLAN.md): where its letters are
+// A title in the preview (HASHreel YAZI2-PLAN.md): where its letters are
 // (the engine's own wrap, with the caret's places), what a press takes, what a
 // pull on a handle makes of its box, the lines a drag catches on, and the
 // typing session. The modules of components/preview/text-edit/ that have no

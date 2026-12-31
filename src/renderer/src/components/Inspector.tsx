@@ -205,7 +205,7 @@ export function Inspector({ onTranscribe }: { onTranscribe: () => void }): JSX.E
     // tab, the same place: YAZI2-PLAN.md, addendum 7.)
     { value: 'subs', label: t('insp.tab.subs'), hint: t('insp.tab.subs.hint'), ...(titlePicked ? { label: t('yz.tab.text') } : {}) },
     ...(hasTemplates ? [{ value: 'tmpl' as Tab, label: t('insp.tab.tmpl'), hint: t('insp.tab.tmpl.hint') }] : []),
-    // Work notes (SnippStudio phase 1).
+    // Work notes (HASHreel phase 1).
     ...(agentOn ? [{ value: 'notes' as Tab, label: t('insp.tab.notes'), hint: t('insp.tab.notes.hint'), badge: hasNotes ? <NotesTabBadge /> : undefined }] : []),
     // The agent's own tab (phase 4B, amber): connection, draft, steps.
     ...(agentShown ? [{ value: 'agent' as Tab, label: t('agent.tab'), hint: t('agent.tabTitle'), agent: true }] : []),

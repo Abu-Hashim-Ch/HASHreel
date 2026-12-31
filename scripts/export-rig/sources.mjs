@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // Phase Ç3a: the export measurements' own sources, made with ffmpeg into
-// <SnippStudio>\testdata\kaynak (outside the repository). All synthetic, so
+// <HASHreel>\testdata\kaynak (outside the repository). All synthetic, so
 // what is in them is known exactly.
 //
 //   sayac-1080p60.mp4   10 s, 1920×1080, 60 fps, H.264 long GOP (key frame every

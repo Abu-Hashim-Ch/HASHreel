@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Which track the speech is on, by its sound (SnippStudio phase 4A.9, T3).
+// Which track the speech is on, by its sound (HASHreel phase 4A.9, T3).
 // The subtitles' own choice (subtitles/follow.ts voiceOf) goes by track kind
 // and order: with a voice-over under a music bed, or a talking video over
 // music, it names the music. The words tell it better: speech is loud while

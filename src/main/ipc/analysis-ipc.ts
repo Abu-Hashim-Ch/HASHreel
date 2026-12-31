@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // IPC for the derived analysis (waveform peaks, film strips) and the cache.
-// Moved out of registerIpc (src/main/index.ts) in SnippStudio phase 2B;
+// Moved out of registerIpc (src/main/index.ts) in HASHreel phase 2B;
 // registerIpc calls it where these stood.
 import { promises as fs } from 'node:fs'
 import path from 'node:path'

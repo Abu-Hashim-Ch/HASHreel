@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The oracle's own reading of a project (SnippStudio phase 4A.9, A8), by
+// The oracle's own reading of a project (HASHreel phase 4A.9, A8), by
 // brute force. Two readings: every track as content samples on a 0.02 s grid
 // of the SOURCE — (track, content instance, source step) and the timeline
 // time it plays at — and, for what must be exact (the edges of a cut, where

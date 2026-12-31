@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // Project files in the main process: the recents index and inbox, which paths
 // are the user's projects, the derived-analysis folder and its pruning, crash
-// recovery snapshots. Moved out of src/main/index.ts in SnippStudio phase 2B
+// recovery snapshots. Moved out of src/main/index.ts in HASHreel phase 2B
 // (no change).
 import { createHash } from 'crypto'
 import { app } from 'electron'
@@ -54,7 +54,7 @@ export function rememberRecentPaths(entries: unknown): void {
   if (!Array.isArray(entries)) return
   for (const e of entries) {
     const p = (e as { path?: unknown })?.path
-    if (isLocalFilePath(p) && /\.(snipp|autocut|json)$/i.test(p)) {
+    if (isLocalFilePath(p) && /\.(hashreel|snipp|autocut|json)$/i.test(p)) {
       recentProjectPaths.add(foldKey(normalize(p)))
     }
   }

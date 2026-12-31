@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Ready to publish (SnippStudio phase 9c, decisions 1, 2, 4 and 5, without
+// Ready to publish (HASHreel phase 9c, decisions 1, 2, 4 and 5, without
 // the interface): the licence, the notices made from package-lock.json, the
 // scan and the public branch's rules, and the SPDX header on every source file.
 import assert from 'node:assert/strict'
@@ -82,7 +82,7 @@ test('the public branch leaves out the internal notes and keeps the code', () =>
   // The author can be nobody's account (Faz 9 audit patch P, P4): a GitHub
   // noreply address names a user; a .invalid domain can never be registered.
   const author = evalModule('scripts/yayin/dal.mjs', 'm.AUTHOR') as { name: string; email: string }
-  assert.deepEqual(author, { name: 'SnippStudio contributors', email: 'noreply@snippstudio.invalid' })
+  assert.deepEqual(author, { name: 'HASHreel contributors', email: 'noreply@hashreel.invalid' })
   assert.match(author.email, /\.invalid$/)
 })
 

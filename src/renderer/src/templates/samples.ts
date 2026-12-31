@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // A new template block's sample items and its headline. Moved out of
-// templates/model.ts in SnippStudio phase 2B (no change).
+// templates/model.ts in HASHreel phase 2B (no change).
 import { type TemplateItem, type TemplateKind } from '../types'
 
 /** Placeholder words, so a fresh template reads as what it is. */

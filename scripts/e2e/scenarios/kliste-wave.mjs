@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The user's list, item 4 (SnippStudio KLISTE-PLAN.md): the clip's waveform
+// The user's list, item 4 (HASHreel KLISTE-PLAN.md): the clip's waveform
 // on the timeline follows what is heard. A steady tone (its bars all the
 // same height) on A1, the bars read from the timeline's own canvas: the
 // volume at 50 % halves them, a fade-in starts them at nothing and grows

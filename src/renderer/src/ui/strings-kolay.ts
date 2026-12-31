@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Worker "kolay" (SnippStudio KOLAY-PLAN.md): the GIF output, the timeline
+// Worker "kolay" (HASHreel KOLAY-PLAN.md): the GIF output, the timeline
 // search, the clips' coloured labels and the agent job's summary. English and
 // Turkish, the same parameters. Spread into STRINGS by ui/strings.ts.
 export const STRINGS_KOLAY = {

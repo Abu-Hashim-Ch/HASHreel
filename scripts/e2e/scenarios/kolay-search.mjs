@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Worker "kolay", item 2 (SnippStudio KOLAY-PLAN.md): searching the timeline.
+// Worker "kolay", item 2 (HASHreel KOLAY-PLAN.md): searching the timeline.
 //   - The toolbar's search opens a card: typed words list the hits (an icon,
 //     the name, the time) in timeline order: clips by name, subtitles,
 //     texts, markers, notes.

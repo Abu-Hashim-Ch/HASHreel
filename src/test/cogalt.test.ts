@@ -94,10 +94,10 @@ test('the Codex app\'s own codex.exe (%LOCALAPPDATA%\OpenAI\Codex\bin\<folder>) 
   assert.equal(findAgents({ PATH: w('C:', 'tools'), LOCALAPPDATA: local }, (p) => p === onPath || p === exe, 'win32', undefined, listDir)[0].path, onPath)
   assert.deepEqual(findAgents({ PATH: '', LOCALAPPDATA: local }, () => false, 'win32', undefined, listDir), [])
   // The lines the wizard copies: the full path, quoted for PowerShell.
-  const line = codexAddLine('http://127.0.0.1:47811/mcp', 'snippstudio', 'win32', exe)
-  assert.ok(line.includes(`& '${exe}' mcp add snippstudio`), line)
+  const line = codexAddLine('http://127.0.0.1:47811/mcp', 'hashreel', 'win32', exe)
+  assert.ok(line.includes(`& '${exe}' mcp add hashreel`), line)
   assert.ok(!/(^|; )codex mcp/.test(line))
-  assert.ok(codexRegisterLine('C:\p\agent.json', 'http://127.0.0.1:47811/mcp', 'snippstudio', 'win32', exe).includes(`& '${exe}'`))
+  assert.ok(codexRegisterLine('C:\p\agent.json', 'http://127.0.0.1:47811/mcp', 'hashreel', 'win32', exe).includes(`& '${exe}'`))
 })
 
 test('a copy is a new clip in the draft\'s words and marks (not taken for a piece of its original)', async () => {

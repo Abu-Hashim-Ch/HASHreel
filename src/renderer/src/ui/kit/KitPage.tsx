@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The building blocks page (#ui-kit; SnippStudio phase 3a.2): every block in
+// The building blocks page (#ui-kit; HASHreel phase 3a.2): every block in
 // every state, live. Only a build that is not packaged opens it (a
 // development or test run: main.tsx asks the main process, which answers only
 // when !app.isPackaged). The e2e run takes its picture and drives its keys.

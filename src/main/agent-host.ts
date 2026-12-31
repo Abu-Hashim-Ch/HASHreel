@@ -5,7 +5,7 @@
 // back. (The endpoint is agent-server.ts, the protocol agent-protocol.ts, the
 // tools themselves the page's: renderer agent/.)
 //
-// Sessions (SnippStudio phase 4A): an agent's `initialize` opens one (MCP
+// Sessions (HASHreel phase 4A): an agent's `initialize` opens one (MCP
 // Streamable HTTP's Mcp-Session-Id); its first tool call ties it to the
 // editor window it reached, and every later call goes to that same window —
 // not to whichever the user focused last. A call the page has not answered in

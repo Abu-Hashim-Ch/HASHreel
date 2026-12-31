@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // node scripts/split/move.mjs <plan.json>
 // Moves top-level declarations from one TS/TSX file to another, as text (the
-// code itself is not touched): the phase 2B splits (SnippStudio FAZ2B-PLAN.md).
+// code itself is not touched): the phase 2B splits (HASHreel FAZ2B-PLAN.md).
 //
 // plan.json: [{ "from": "src/…/x.ts", "to": "src/…/x/part.ts", "names": ["a", "B"],
 //               "header": "// what this file is", "reexport": true }, …]

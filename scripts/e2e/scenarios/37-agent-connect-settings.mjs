@@ -63,13 +63,13 @@ export async function run({ c, app, lib }) {
   await c.waitFor('English', async () => (await textOf(c, 'settings.nav.agent')) === 'Agent connection')
   assert.match(await textOf(c, 'settings.general.autosave'), /every 5 minutes/)
   await c.select('settings.general.spoken', 'german')
-  assert.equal(await c.run(() => localStorage.getItem('snippstudio-spoken-default')), 'german')
+  assert.equal(await c.run(() => localStorage.getItem('hashreel-spoken-default')), 'german')
   await close()
   await c.run(() => { window.__store.getState().setDirty(false); window.__store.getState().newProject('16:9'); return true })
   assert.equal(await c.st((s) => s.project.transcription?.language), 'german', 'a new project takes the chosen language')
   await c.click('topbar.settings')
   await c.select('settings.general.spoken', 'follow')
-  assert.equal(await c.run(() => localStorage.getItem('snippstudio-spoken-default')), null)
+  assert.equal(await c.run(() => localStorage.getItem('hashreel-spoken-default')), null)
 
   // Agent connection: the wizard (a program, five steps: SIHIRBAZ-PLAN.md),
   // the address and the key under Details.

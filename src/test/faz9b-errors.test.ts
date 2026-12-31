@@ -167,7 +167,7 @@ test('a message made of clauses: each in Turkish, the names kept', () => {
       'Video dışa aktarılmadı. Videoda kullanılan 1 dosya bulunamıyor: "a b.mp4". Proje açıldığından beri taşındı, adı değişti ya da silindi: Medya panelinden yeniden bağla (ya da çizelgeden kaldır), sonra yeniden dışa aktar.'
     )
     assert.equal(localizeMessage('Transcription failed: Transcription cancelled.'.replace('Transcription failed: ', t('app.transcribe.failed', { error: '' }))), 'Yazıya dökme başarısız: Yazıya dökme durduruldu.')
-    assert.equal(localizeMessage('This project is already open in another SnippStudio Dev window.'), 'Bu proje başka bir SnippStudio Dev penceresinde zaten açık.')
+    assert.equal(localizeMessage('This project is already open in another HASHreel Dev window.'), 'Bu proje başka bir HASHreel Dev penceresinde zaten açık.')
     // A Turkish text passes untouched.
     assert.equal(localizeMessage('Proje kaydedildi.'), 'Proje kaydedildi.')
   } finally {

@@ -5,8 +5,11 @@
 // never an edit: no undo step, nothing saved in the project), like the
 // timeline's viewport (playback/viewport.ts).
 import { create } from 'zustand'
+import { readChoice, type ZoneChoice } from './safe-zones'
 
 const SAFE_KEY = 'snipp-safe-guides'
+const ZONE_KEY = 'hashreel-safe-zone'
+const ZONE_STRENGTH_KEY = 'hashreel-safe-zone-strength'
 const NARRATION_KEY = 'snipp-narration-line'
 
 function readSafe(): boolean {
@@ -25,9 +28,24 @@ function readOn(key: string): boolean {
   }
 }
 
-function keep(key: string, on: boolean): void {
+function read(key: string): string | null {
   try {
-    localStorage.setItem(key, on ? 'on' : 'off')
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+function readStrength(): number {
+  const n = Number(read(ZONE_STRENGTH_KEY))
+  return n >= 0.1 && n <= 1 ? n : 0.4
+}
+
+const keep = (key: string, on: boolean): void => keepText(key, on ? 'on' : 'off')
+
+function keepText(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value)
   } catch {
     /* the choice lasts this session */
   }
@@ -46,7 +64,16 @@ export const usePreviewUi = create<{
   cropMode: boolean
   /** The 5 % and 10 % frames are drawn over the picture (preview only). */
   safeGuides: boolean
+  /** The platform safe zone drawn over the picture (preview only), and how
+   *  strongly (0.1 – 1). */
+  zone: ZoneChoice
+  zoneStrength: number
+  setZone: (zone: ZoneChoice) => void
+  setZoneStrength: (strength: number) => void
   setCropMode: (on: boolean) => void
+  /** The player fills the window (the ` key); never saved. */
+  playerMax: boolean
+  setPlayerMax: (on: boolean) => void
   setSafeGuides: (on: boolean) => void
   // ONIZLEME-UYGULA-PLAN.md: the clock being typed into (G), the narration
   // line (Shift+C, kept), the shortcut list (?), the click-and-type note's
@@ -66,7 +93,19 @@ export const usePreviewUi = create<{
   setReviewBefore: (on: boolean) => void
 }>((set) => ({
   cropMode: false,
+  playerMax: false,
+  setPlayerMax: (playerMax) => set({ playerMax }),
   safeGuides: readSafe(),
+  zone: readChoice(read(ZONE_KEY)),
+  zoneStrength: readStrength(),
+  setZone: (zone) => {
+    keepText(ZONE_KEY, JSON.stringify(zone))
+    set({ zone })
+  },
+  setZoneStrength: (zoneStrength) => {
+    keepText(ZONE_STRENGTH_KEY, String(zoneStrength))
+    set({ zoneStrength })
+  },
   timeEdit: false,
   narration: readOn(NARRATION_KEY),
   keyList: false,

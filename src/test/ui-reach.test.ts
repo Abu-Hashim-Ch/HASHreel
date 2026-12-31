@@ -43,7 +43,7 @@ test('the shortcut table keeps every key it had', () => {
     splitHere: 'ctrl+b', trimLeft: 'q', trimRight: 'w', closeGap: 'e', shuttleBack: 'j', shuttlePause: 'k', shuttleForward: 'l'
   }
   // Keys added since, and none changed: N, a work note at the playhead
-  // (SnippStudio phase 1); Alt+, / Alt+. / Alt+K, from key to key and a key
+  // (HASHreel phase 1); Alt+, / Alt+. / Alt+K, from key to key and a key
   // at the playhead (phase Ç2c.2, decision 5); Ctrl+T, the default transition
   // at the nearest cut (core polish T); Ctrl+, the Settings window
   // (TERMINAL-YOK-PLAN.md).
@@ -54,9 +54,12 @@ test('the shortcut table keeps every key it had', () => {
   for (const k of ['g', '[', ']', '1', '0', ',', '.', 'shift+c', '?']) assert.equal(Object.values(before).includes(k), false, k)
   // The preview toolbar's "Note" (DENEME-2-PLAN-N.md, K5): Shift+N, new.
   // The watch-and-note mode (IZLE-PLAN.md, K1): Shift+R, new.
-  const { newNote, prevKeyframe, nextKeyframe, toggleKeyframe, addTransition, settings, pointNote, watchMode, ...kept } = rest
+  const { newNote, prevKeyframe, nextKeyframe, toggleKeyframe, addTransition, settings, pointNote, watchMode, playerMax, ...kept } = rest
   assert.equal(pointNote, 'shift+n')
   assert.equal(watchMode, 'shift+r')
+  // The player over the whole window: `, new.
+  assert.equal(playerMax, '`')
+  assert.equal(Object.values(before).includes('`'), false)
   assert.equal(Object.values(before).includes('shift+r'), false)
   assert.equal(Object.values(before).includes('shift+n'), false)
   assert.deepEqual(kept, before)
@@ -65,7 +68,7 @@ test('the shortcut table keeps every key it had', () => {
   assert.equal(addTransition, 'ctrl+t')
   assert.equal(settings, 'ctrl+,')
   for (const k of ['n', 'alt+,', 'alt+.', 'alt+k', 'ctrl+t', 'ctrl+,']) assert.equal(Object.values(before).includes(k), false, k)
-  assert.equal(ACTIONS.length, Object.keys(before).length + 6 + 11 + 1 + 1)
+  assert.equal(ACTIONS.length, Object.keys(before).length + 6 + 11 + 1 + 1 + 1)
   // The fixed keys the editor handles beside the table.
   const app = read('App.tsx')
   for (const k of ["case 'shift+delete'", "case 'delete'", "case 'ctrl+c'", "case 'ctrl+v'", "case 'ctrl+shift+v'", "case 'ctrl+d'", "case 'm'", "case 'ctrl+y'"]) {

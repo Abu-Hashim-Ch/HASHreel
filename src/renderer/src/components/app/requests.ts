@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// What a part of the window asks of the app shell (SnippStudio phase 9b):
+// What a part of the window asks of the app shell (HASHreel phase 9b):
 // the empty states' buttons (import, export, open the templates), the tour
 // and the sample project from the File menu's Help part. The shell (App.tsx)
 // and the dock (WorkspaceDock.tsx) listen; a part does not need their props.

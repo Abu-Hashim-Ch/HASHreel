@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // node scripts/qa/unused-strings.mjs [--json]
-// Text keys that nothing reads (SnippStudio phase 3c.4b). A key is read when
+// Text keys that nothing reads (HASHreel phase 3c.4b). A key is read when
 // the code outside the strings files writes it whole in quotes ('a.b.c'), or
 // when it starts with a prefix the code builds keys from: a template
 // (`a.b.${x}`, t(`a.${k}.hint`)) or a joined string ('a.b.' + x). Tests count

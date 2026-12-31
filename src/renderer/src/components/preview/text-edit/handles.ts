@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A selected title's or shape's box in the preview (SnippStudio
+// A selected title's or shape's box in the preview (HASHreel
 // YAZI2-PLAN.md, 2.3): its eight handles and its turn knob, the cursor each
 // one shows, and what a pull on a handle makes of the box. A corner and the
 // top and bottom sides size the title as a whole, the opposite corner or side

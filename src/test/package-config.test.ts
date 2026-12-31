@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The package configuration (SnippStudio phase 9a, decisions 2, 4, 5 and 7):
+// The package configuration (HASHreel phase 9a, decisions 2, 4, 5 and 7):
 // one file, electron-builder.config.cjs, with the fuses; no unused native
 // module packaged; the one speech model; .snipp files; complete icons. The
 // built package itself is checked by scripts/package/check.mjs.
@@ -53,7 +53,7 @@ test('Windows: the NSIS installer; .snipp files open in the app', () => {
   assert.deepEqual(cfg.win.target, ['nsis'])
   assert.equal(cfg.win.icon, 'build/icon.ico')
   assert.equal(cfg.fileAssociations.length, 1)
-  assert.equal(cfg.fileAssociations[0].ext, 'snipp')
+  assert.deepEqual(cfg.fileAssociations[0].ext, ['hashreel', 'snipp'])
   assert.equal(cfg.fileAssociations[0].icon, 'build/snipp-file.ico')
   assert.equal(cfg.nsis.shortcutName, PRODUCT_NAME)
   assert.equal(cfg.nsis.oneClick, false)

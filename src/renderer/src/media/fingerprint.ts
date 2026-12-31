@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A media file's fingerprint (SnippStudio phase Ç2a.2, decision 2; report
+// A media file's fingerprint (HASHreel phase Ç2a.2, decision 2; report
 // P15): its size and last-modified time, kept on the asset. A file changed on
 // disk since the project last read it (a re-export under the same name) has
 // another fingerprint: it is read again on open, and the user is told. Pure:

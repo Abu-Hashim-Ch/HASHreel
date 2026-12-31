@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A: the local finders (fillers, sound islands, retakes),
+// HASHreel phase 4A: the local finders (fillers, sound islands, retakes),
 // pure. The retake finder is also measured against the test material's
 // ground truth (testdata\ham\*.truth.json, when the folder is there).
 import assert from 'node:assert/strict'

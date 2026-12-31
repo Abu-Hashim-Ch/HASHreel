@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The building blocks in a real window (SnippStudio phase 3a.2): the type
+// The building blocks in a real window (HASHreel phase 3a.2): the type
 // faces come from the package (no request leaves the app), and the keyboard,
 // the focus and the timing of each block do what the unit tests say their
 // decisions are — on the #ui-kit page, elements found by test name and role.
@@ -60,8 +60,8 @@ export async function run({ c, lib }) {
     assert.equal(await lib.focused(c), 'kit.button.secondary')
     const ring = await c.ev(`(() => { const s = getComputedStyle(document.activeElement); return { w: s.outlineWidth, c: s.outlineColor, style: s.outlineStyle, shadow: s.boxShadow } })()`)
     assert.equal(ring.w, '1px')
-    assert.equal(ring.c, 'rgb(182, 240, 103)')
-    assert.match(ring.shadow, /rgba\(182, 240, 103, 0\.28\) 0px 0px 0px 3px/)
+    assert.equal(ring.c, 'rgb(255, 122, 89)')
+    assert.match(ring.shadow, /rgba\(255, 122, 89, 0\.28\) 0px 0px 0px 3px/)
     await c.key(' ')
     assert.equal(await c.ev(`document.querySelector('[data-testid="kit.clicks"]').textContent`), '2', 'Space presses a button')
 

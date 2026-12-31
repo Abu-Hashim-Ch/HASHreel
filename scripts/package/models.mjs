@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The package's one speech model (SnippStudio phase 9a, decision 7): the
+// The package's one speech model (HASHreel phase 9a, decision 7): the
 // multilingual medium set (CPU pair, ≈ 0.94 GB), copied from models/ (the
 // development set, which also holds the English GPU pair) into models-dist/,
 // the folder electron-builder.config.cjs packages as resources/models.

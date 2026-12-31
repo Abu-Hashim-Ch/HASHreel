@@ -62,7 +62,7 @@ test('an animation asked for: the stretch, its length, the canvas, what is said 
 // The scope itself added nothing.)
 test('no new tool or field: the definitions are no bigger than before this work (11 938)', () => {
   // (cogalt, 23 Nov: 11 953 with clip.duplicate and job start + wait.)
-  assert.ok(definitionsSize() <= 11_953, String(definitionsSize()))
+  assert.ok(definitionsSize() <= 11_950, String(definitionsSize()))
 })
 
 test('the project answer: a locked clip says "agent-locked"; without a lock, not a byte more', () => {

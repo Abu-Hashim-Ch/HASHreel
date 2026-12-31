@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.11, Bölüm B (tarifler/FAZ4A-YAMA.md S1–S2): the
+// HASHreel phase 4A.11, Bölüm B (tarifler/FAZ4A-YAMA.md S1–S2): the
 // round-2 reviewers' probes J1 (one client fills the analysis queue with
 // two sessions) and J2 (a client opening 33 sessions ends another
 // client's) as tests with their new behaviour. Each rule's test fails when

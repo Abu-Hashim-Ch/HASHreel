@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The store's keyframe actions: a clip's transform and its keyframes (by
 // channel and as groups), easing, masks and their keyframes, motion trackers.
-// Moved out of state/store.ts in SnippStudio phase 2B (no change).
+// Moved out of state/store.ts in HASHreel phase 2B (no change).
 import { captionMotionAt, clipOpacityAt, clipTransformAt, maskGeomAt } from '../../playback/pose'
 import { automationGainAt } from '../../audio/envelope'
 import type { ClipMask, KfChannel } from '../../types'

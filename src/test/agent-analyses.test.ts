@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.10, part II (FAZ4A-PLAN.md 9): the analyses an agent
+// HASHreel phase 4A.10, part II (FAZ4A-PLAN.md 9): the analyses an agent
 // runs, through the real path (analyze → edit "apply" → the timeline), on
 // the cases the 4A.9 verification found (haritalar\_faz4a9-dogrulama.md,
 // analyses#…, safety#7, safety#9).

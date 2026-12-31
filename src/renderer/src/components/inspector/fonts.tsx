@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The Inspector's font pieces: the font picker (and the bundled faces it waits
 // for), the weights, the "add a font" button and the hand-drawn wobble
-// controls. Moved out of Inspector.tsx in SnippStudio phase 2B; onto the
+// controls. Moved out of Inspector.tsx in HASHreel phase 2B; onto the
 // building blocks in phase 3c.3 (no change of behaviour).
 import { useEffect, useRef, useState } from 'react'
 import { addCustomFont, fontPickerChoices, FONT_LABELS, HANDWRITTEN_FONTS } from '../../fonts'

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The Clip tab's picture sections: colour, effects, chroma key, mask, crop.
-// Moved out of Inspector.tsx in SnippStudio phase 2B; onto the building blocks
+// Moved out of Inspector.tsx in HASHreel phase 2B; onto the building blocks
 // in phase 3c.3 (no change of behaviour).
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { requestShell } from '../app/requests'

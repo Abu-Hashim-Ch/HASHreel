@@ -15,7 +15,7 @@
 import { BED, LONG, type SfxEvent } from './sfx-synth'
 /** The tuned sounds' own notes (MIDI): a chime, a marimba, a bell… walked
  *  the film's key. None of them is made any more (their recipes went in
- *  SnippStudio phase 2B, nothing in the product asked for them); the walk
+ *  HASHreel phase 2B, nothing in the product asked for them); the walk
  *  stays for a tuned sound that comes back. */
 const TUNED: Record<string, number> = {}
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The building blocks (SnippStudio phase 3a.2). Their decisions are plain
+// The building blocks (HASHreel phase 3a.2). Their decisions are plain
 // functions (ui/logic.ts), tested here; each block is drawn with
 // react-dom/server and its roles, names, states and test names checked. The
 // keyboard and focus in a real window: scripts/e2e/scenarios/21-ui-kit.mjs.

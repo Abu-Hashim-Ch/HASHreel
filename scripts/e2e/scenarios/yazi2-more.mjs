@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A title in the preview, the addendum (SnippStudio YAZI2-PLAN.md, "Ek"), with
+// A title in the preview, the addendum (HASHreel YAZI2-PLAN.md, "Ek"), with
 // real mouse and key events:
 //   1 while a title is typed in, the Inspector's field and its clip on the
 //     timeline show the same words as the preview; the project gets them

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The user's first try-out, the timeline's part (SnippStudio
+// The user's first try-out, the timeline's part (HASHreel
 // DENEME-1-PLAN-C.md): the words it added, English and Turkish, the same
 // parameters. Spread into STRINGS by ui/strings.ts.
 export const STRINGS_DEN1_C = {

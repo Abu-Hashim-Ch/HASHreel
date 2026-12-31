@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Last polish, worker cila4 (SnippStudio haritalar/_cila4-rapor.md):
+// Last polish, worker cila4 (HASHreel haritalar/_cila4-rapor.md):
 //   2 the small pictures a still did not tell apart (GORUNUS R5): the five
 //     text moves while on screen differ at rest, "Grow" and "Shrink" differ
 //     and the shrink is not a speck; the clip's four motions all through

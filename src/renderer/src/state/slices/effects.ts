@@ -3,7 +3,7 @@
 // The store's many-clip effects: transitions and their sound, speed ramps,
 // cinematic and gentle motion, still and ambient effects, picture moves,
 // motion layers, the camera look and look layers, risers. Moved out of
-// state/store.ts in SnippStudio phase 2B (no change).
+// state/store.ts in HASHreel phase 2B (no change).
 import { generateMotionFx, removeMotionLayer } from '../../effects/cinematic'
 import type { Clip } from '../../types'
 import { isPictureAsset, neutralGrade, uid } from '../../types'

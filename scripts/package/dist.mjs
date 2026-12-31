@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Builds the package (SnippStudio phase 9a, decision 5).
+// Builds the package (HASHreel phase 9a, decision 5).
 //
 //   node scripts/package/dist.mjs [--dir | --release [--allow-dirty]] [--out=<folder>] [--keep-release-build]
 //

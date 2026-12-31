@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// How fast the packaged program starts (SnippStudio phase 9a, "bitti ölçüsü"):
+// How fast the packaged program starts (HASHreel phase 9a, "bitti ölçüsü"):
 // launched with a fresh profile, off-screen, three times; for each, from the
 // launch to
 //   - the first window (its page is there to connect to),

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Small polish, worker cila3 (SnippStudio haritalar/_cila3-rapor.md):
+// Small polish, worker cila3 (HASHreel haritalar/_cila3-rapor.md):
 //   - the watch mode: a pin put down while seven notes exist says "8", the
 //     number the list gives it; Ctrl+Z takes the saved note back and Ctrl+Y
 //     brings it again, while a film edit waits for the editor; the box and

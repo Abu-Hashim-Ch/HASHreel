@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The menu (SnippStudio phase 3a.2; TASARIM.md "Menü"): one surface for every
+// The menu (HASHreel phase 3a.2; TASARIM.md "Menü"): one surface for every
 // menu — raised, the strong line, corner 8, rows of 28, the shortcut on the
 // right in the monospaced face. Keyboard: the arrows, Home/End, a letter jumps,
 // Enter or Space chooses, Escape and Tab close (the focus goes back to the

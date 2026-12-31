@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyright (C) 2026 SnippStudio contributors */
-/* The Inspector (SnippStudio phase 3c.3): the right-hand panel's frame and the
+/* The Inspector (HASHreel phase 3c.3): the right-hand panel's frame and the
    few layouts its tabs share. Values come from ui/tokens.css only
    (src/test/ui-tokens.test.ts); the controls themselves are the building
    blocks (ui/kit.css). */

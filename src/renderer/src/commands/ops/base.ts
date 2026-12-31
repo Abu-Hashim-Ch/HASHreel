@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // Pure timeline helpers shared by the commands and the store (moved out of
-// state/store.ts in SnippStudio phase 2A, unchanged): find, sort, pack, free
+// state/store.ts in HASHreel phase 2A, unchanged): find, sort, pack, free
 // rows, forget deleted clips.
 import type { Asset, Clip, Project, ShortsKeyframe, Track } from '../../types'
 import { uid } from '../../types'

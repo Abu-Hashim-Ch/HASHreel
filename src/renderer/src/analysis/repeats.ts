@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // Retakes: the same (or nearly the same) sentence said twice in a row â€” the
 // speaker stumbled, stopped and said it again. Found from the words alone,
-// pure (SnippStudio phase 4A). Each finding is two ranges and which one to
+// pure (HASHreel phase 4A). Each finding is two ranges and which one to
 // drop (the earlier take, by default: the later one is usually the good one).
 //
 // How: at every place a new sentence can start (after a sentence-ending mark

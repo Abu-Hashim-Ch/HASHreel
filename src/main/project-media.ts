@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Finding a project's media files on disk (SnippStudio phase Ç2a.2,
+// Finding a project's media files on disk (HASHreel phase Ç2a.2,
 // decisions 2 and 3). No Electron: the tests run it. media.ts
 // resolveProjectMedia and the save handlers use it.
 import { promises as fs } from 'node:fs'

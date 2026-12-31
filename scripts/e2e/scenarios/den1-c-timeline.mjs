@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The user's first try-out, the timeline's part (SnippStudio
+// The user's first try-out, the timeline's part (HASHreel
 // DENEME-1-PLAN-C.md), in the app:
 //   1. Look tab, nothing selected, a drag on Grain: a look layer is made over
 //      the whole video, named on the timeline, the user is told once; the tab

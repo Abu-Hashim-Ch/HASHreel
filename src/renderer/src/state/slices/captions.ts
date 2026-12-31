@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The store's subtitle and text actions: lines, texts and shapes, their
 // style, motion and keyframes, word times, splitting, compacting. Moved out of
-// state/store.ts in SnippStudio phase 2B (no change).
+// state/store.ts in HASHreel phase 2B (no change).
 import { captionMotionAt } from '../../playback/pose'
 import { planCaptionSplit } from '../../subtitles/split'
 import { remapMarkedWords, splitMarkerAtWordIndex } from '../../subtitles/marker'

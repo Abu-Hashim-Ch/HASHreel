@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Tokens and progress (SnippStudio TOKEN-PLAN.md; YOL-HARITASI.md 1.3, 1.4):
+// Tokens and progress (HASHreel TOKEN-PLAN.md; YOL-HARITASI.md 1.3, 1.4):
 //   - the token card's parts add up to the bar's number; the definitions
 //     are counted once;
 //   - "compared with raw": each answer kind's raw size, a ratio only when

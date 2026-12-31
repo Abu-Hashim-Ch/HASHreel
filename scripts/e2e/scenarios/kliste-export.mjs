@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The user's list, items 5 and 6 (SnippStudio KLISTE-PLAN.md).
+// The user's list, items 5 and 6 (HASHreel KLISTE-PLAN.md).
 //   5. A bitrate typed by hand: Quality → Custom opens a Mb/s field; it takes
 //      a typed number, keeps it inside 1–300, and the file comes out near it
 //      (ffprobe, a picture full of noise so the encoder has to spend it).

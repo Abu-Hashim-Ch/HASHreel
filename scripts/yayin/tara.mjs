@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The scan before publishing (SnippStudio phase 9c, decision 4). Looks for
+// The scan before publishing (HASHreel phase 9c, decision 4). Looks for
 // what must not be published, in the files of a tree or in the whole history:
 //   path      user folder paths (C:\Users\<name>, /Users/<name>, /home/<name>)
 //   user      this computer's user name

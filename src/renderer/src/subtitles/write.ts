@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Writing a transcription's lines into the project (SnippStudio phase 4A.10,
+// Writing a transcription's lines into the project (HASHreel phase 4A.10,
 // E3, safety#6): never into a drag the user is in the middle of. Through a
 // plain change the lines rode on the drag's undo step: the agent's notice
 // "Undo" then took the user's drag back too, and the user's Ctrl+Z of the

@@ -3,7 +3,7 @@
 // node scripts/icons/make.mjs: writes src/renderer/src/ui/icons/lucide.ts, the
 // icons the interface uses, copied out of the lucide-static package (a dev
 // dependency; ISC, THIRD-PARTY-NOTICES.md) so the app has no icon package at
-// run time. SnippStudio phase 3a.4.
+// run time. HASHreel phase 3a.4.
 //
 // The list below is the one place an icon is added: add its Lucide name (see
 // node_modules/lucide-static/icons) and run this. (The maintainers' design

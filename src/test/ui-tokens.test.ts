@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The design values have one definition (ui/tokens.css; SnippStudio phase 1
+// The design values have one definition (ui/tokens.css; HASHreel phase 1
 // step 1.0, values v2 in phase 3a), it matches the one source
 // (the design notes tasarim\TASARIM.md beside the repository, when they are
 // there), its text is readable (4.5:1), and

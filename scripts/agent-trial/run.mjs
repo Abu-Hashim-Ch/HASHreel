@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Real-agent trials (SnippStudio phase 4B.6; ANA-PLAN.md §2 "Ölçüm"): Claude
+// Real-agent trials (HASHreel phase 4B.6; ANA-PLAN.md §2 "Ölçüm"): Claude
 // Code headless (`claude -p --output-format json`) on the user's own
 // subscription — measurement only, never part of the product. Each run has
 // its own MCP config (--strict-mcp-config: the user's own servers and global

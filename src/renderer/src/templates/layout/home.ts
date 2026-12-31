@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The home screen template's layout and timing. Moved out of
-// templates/model.ts in SnippStudio phase 2B (no change).
+// templates/model.ts in HASHreel phase 2B (no change).
 import { type Project, type TemplateBlock } from '../../types'
 import { glide } from './common'
 import type { Rect } from './common'

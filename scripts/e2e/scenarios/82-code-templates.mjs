@@ -23,7 +23,7 @@ export const freshWindow = true
 
 const IDS = ['blank', 'lower-third', 'bar-chart', 'counter', 'arrow', 'title-card']
 const APP_DIR = new URL('../../../', import.meta.url)
-const TPL = (id) => join(APP_DIR.pathname.replace(/^\/([A-Za-z]:)/, '$1'), 'resources', 'kod-sablonlari', id, 'index.html')
+const TPL = (id) => join(decodeURIComponent(APP_DIR.pathname).replace(/^\/([A-Za-z]:)/, '$1'), 'resources', 'kod-sablonlari', id, 'index.html')
 
 /** A frame of a film's page (its own draw, at `w` wide), as a hash and its pixels' sum. */
 const frameOf = (c, assetId, t, w = 480) =>

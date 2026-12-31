@@ -35,7 +35,7 @@ async function freeFolder(animDir: string, id: string): Promise<string> {
  *  template is a page and nothing else); nothing is written over. */
 export async function addCodeTemplate(templatesDir: string, projectPath: string, id: string): Promise<{ folder: string }> {
   if (!isCodeTemplateId(id)) throw new Error('unknown template')
-  if (!pathApi().isAbsolute(projectPath) || !/\.snipp$/i.test(projectPath)) throw new Error('save the project first')
+  if (!pathApi().isAbsolute(projectPath) || !/\.(hashreel|snipp)$/i.test(projectPath)) throw new Error('save the project first')
   const st = await fs.stat(projectPath).catch(() => null)
   if (!st?.isFile()) throw new Error('save the project first')
   const from = pathApi().join(templatesDir, id)

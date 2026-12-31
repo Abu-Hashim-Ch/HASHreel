@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The random sequences (SnippStudio phase 4A.9, A8): an agent that reads,
+// The random sequences (HASHreel phase 4A.9, A8): an agent that reads,
 // measures and edits (with the version it read, an older one, two calls on
 // one read), a user who cuts, undoes, drags, trims, splits, duplicates,
 // deletes, locks and retypes meanwhile, and the user's decisions on the

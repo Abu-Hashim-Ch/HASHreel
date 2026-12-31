@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Which family an op is (SnippStudio phase 4A.9, FAZ4A-YENIDEN.md A2): a
+// Which family an op is (HASHreel phase 4A.9, FAZ4A-YENIDEN.md A2): a
 // function of the command AND its parameters (deleting a clip with ripple
 // moves the rest of its track; setting a clip's speed retimes what follows).
 // A command not listed here cannot be sent by an agent (a test holds the

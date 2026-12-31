@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Dalga 3, İ: the watch-and-note mode (Desktop\SnippStudio\IZLE-PLAN.md).
+// Dalga 3, İ: the watch-and-note mode (Desktop\HASHreel\IZLE-PLAN.md).
 // The top bar's "Watch": the panels give way to the film, a thin strip and a
 // list. Three notes by mouse (a double click on the picture, a drag on the strip,
 // the pen), three by keyboard alone (Shift+R, N, Tab to a kind, Enter),

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A title's ways in and its selection (SnippStudio YAZI2-PLAN.md, 2.1, 2.2,
+// A title's ways in and its selection (HASHreel YAZI2-PLAN.md, 2.1, 2.2,
 // 2.5, 2.7), with real mouse and key events:
 //   1 a style card dragged onto the preview puts its title where it is
 //     dropped, typed in at once; a press on the card without a move is still

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Cila K, "code values" (SnippStudio CILA-K-PLAN.md): the side panel where the
+// Cila K, "code values" (HASHreel CILA-K-PLAN.md): the side panel where the
 // constants the app found in a code clip's page are changed by hand: colours,
 // texts, fonts, times. It is NOT part of the Inspector's flow: one button in
 // the Inspector's code clip part opens it, it floats over the left dock (the

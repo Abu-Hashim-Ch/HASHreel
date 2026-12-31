@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The full oracle run (SnippStudio phase 4A.9, A8): 3 000 random sequences of
+// The full oracle run (HASHreel phase 4A.9, A8): 3 000 random sequences of
 // agent and user steps (and 1 000 each of the agent alone, of the command
 // layer alone, and of several agents), in shards, each its own process.
 // `npm run fuzz` (-- --n=3000 --shards=8 --only=full|agent|pure|two|keep|wild). Results:

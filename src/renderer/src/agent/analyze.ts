@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The analyze tool (SnippStudio phase 4A, ANA-PLAN.md §2 rules 1–2): the app
+// The analyze tool (HASHreel phase 4A, ANA-PLAN.md §2 rules 1–2): the app
 // measures, the agent decides. Every kind gives a numbered list and a result
 // id; edit {"op":"apply","result":id,"except":[…]} turns the list into
 // commands without the agent writing the numbers back.

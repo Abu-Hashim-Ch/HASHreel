@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // A clip's and a caption's pose at a moment (keyframes interpolated), the
-// Shorts crop window: pure functions, moved out of render.ts in SnippStudio
+// Shorts crop window: pure functions, moved out of render.ts in HASHreel
 // phase 2A so the commands can use them without the drawing module (which
 // touches the DOM when it loads). render.ts re-exports them.
 import type { Caption, CaptionKeyframe, CaptionMotion, Clip, FxKey, MaskGeom, MaskKeyframe, PropKeyframe, Project, ShortSegment } from '../types'

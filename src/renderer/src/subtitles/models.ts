@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 /**
  * The speech model the app runs: one, the multilingual Whisper Medium
- * (SnippStudio phase 9a, decision 7). It ships with the app (about 0.94 GB,
+ * (HASHreel phase 9a, decision 7). It ships with the app (about 0.94 GB,
  * its q8 CPU pair) and transcribes Turkish, English and 97 other languages;
  * the user picks the spoken language, never a model. The English-only model
  * the app once had is gone from the product: a development copy may still

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The editor's own dialogs and small parts: missing media, the app's message
 // box (AskDialog), the Shorts explainer and the panel splitter. Moved out of
-// App.tsx in SnippStudio phase 2B (no change); onto the building blocks (ui/Dialog, Button, Icon,
+// App.tsx in HASHreel phase 2B (no change); onto the building blocks (ui/Dialog, Button, Icon,
 // t()) in phase 3c.4.
 import { useRef, useState, useSyncExternalStore } from 'react'
 import { answerConfirm, currentConfirm, subscribeConfirm } from '../../ui/confirm'

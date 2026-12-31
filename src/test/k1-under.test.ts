@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase Ç2 (closing, mutation Q13): K1's "the value under the
+// HASHreel phase Ç2 (closing, mutation Q13): K1's "the value under the
 // draft" rule as a plain scenario. A later call of the session rewrites a
 // field its own waiting first call wrote; the user accepts only the later
 // call. The first call's write is then not in force, the field holds the live

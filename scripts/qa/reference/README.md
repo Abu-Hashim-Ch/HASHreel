@@ -1,7 +1,7 @@
 # Reference frames
 
 Byte-for-byte proof that a change which should not change the picture or the
-sound does not. Made for the clean-product phase (SnippStudio `TEMIZLIK-PLAN.md`)
+sound does not. Made for the clean-product phase (HASHreel `TEMIZLIK-PLAN.md`)
 and kept for the refactors after it.
 
 What it draws: small projects built in the page with fixed ids (`refs.mjs`):
@@ -23,7 +23,7 @@ node refs.mjs after.json <pngsAfter> <mediaDir>
 node cmp.mjs before.json after.json <pngsBefore> <pngsAfter>
 ```
 
-Since SnippStudio phase 2B this is part of `npm run e2e -- --frames`: a
+Since HASHreel phase 2B this is part of `npm run e2e -- --frames`: a
 window of its own started with `--disable-accelerated-2d-canvas`, compared
 with `testdata\referans\baseline` (`--frames-baseline` writes a new one). The
 software rasterizer is deterministic; the GPU one's antialiased edges depend on

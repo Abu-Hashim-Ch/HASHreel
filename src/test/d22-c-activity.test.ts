@@ -241,7 +241,7 @@ test('nothing more goes to the agent: the definitions are no bigger, and an edit
   // 11 637 with the wait tool's optional plan, TOKEN-PLAN.md: 142 characters;
   // 11 938 with the optional worker label, EKIP-PLAN.md: 301 characters.)
   // (cogalt, 23 Nov: 11 953 with clip.duplicate and job start + wait.)
-  assert.ok(size <= 11_953, `initialize + tools/list: ${size} characters (11 953 with clip.duplicate)`)
+  assert.ok(size <= 11_950, `initialize + tools/list: ${size} characters (11 953 with clip.duplicate)`)
   const run = async (words: boolean): Promise<string> => {
     open(talk(20, true), 'draft')
     return editTool({ ops: [{ op: 'timeline.cutRanges', ranges: [[4, 5]] }, { op: 'marker.add', time: 2, note: 'here' }], base: read() }, ctxOf(words ? { words: editSaid } : {}))

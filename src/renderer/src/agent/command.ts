@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The command box's words (SnippStudio phase 4B.2), pure: the one line that
+// The command box's words (HASHreel phase 4B.2), pure: the one line that
 // says what the user points at (ids only, never content: ANA-PLAN.md §1
 // "Seçim tek satırdır"; the agent reads it in its `project` call), and the
 // app's own ready commands, and the typed requests that ARE one (done here,

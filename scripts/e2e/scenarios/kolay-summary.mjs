@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Worker "kolay", item 4 (SnippStudio KOLAY-PLAN.md): what an agent's job
+// Worker "kolay", item 4 (HASHreel KOLAY-PLAN.md): what an agent's job
 // changed, from the bar's "Done". A scripted agent over real HTTP, straight
 // onto the timeline: it moves a picture and cuts two seconds out.
 //   - "Done" is a button; nothing opens by itself. Pressed: one small card —

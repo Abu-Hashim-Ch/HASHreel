@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The Notes tab (SnippStudio phase 1): the work notes of the open project.
+// The Notes tab (HASHreel phase 1): the work notes of the open project.
 // VideoHub's notes panel (ui/review/notes.js) on Snipp's timeline: write a
 // note for a range or a frame, see the list and what the agent answered, send
 // the open ones, go through what changed. Written in the panel language

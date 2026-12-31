@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// macOS life cycle and system facts (SnippStudio phase 10a, steps 3 and 4;
+// macOS life cycle and system facts (HASHreel phase 10a, steps 3 and 4;
 // haritalar\cekirdek-platform.md W1, W2, W4, W5, P8, P9, P10), run on
 // Windows by naming the platform. Windows' answers are the code they replaced.
 import assert from 'node:assert/strict'
@@ -16,12 +16,12 @@ import { writeAgentSettings } from '../main/agent-server'
 test('the menu: none on Windows and Linux (as before); on macOS the app, Edit and Window roles, no reload or zoom', () => {
   assert.equal(menuTemplate('win32', 'X'), null)
   assert.equal(menuTemplate('linux', 'X'), null)
-  const mac = menuTemplate('darwin', 'SnippStudio')
+  const mac = menuTemplate('darwin', 'HASHreel')
   assert.ok(mac)
   const roles = rolesOf(mac)
   for (const r of ['copy', 'paste', 'cut', 'selectAll', 'undo', 'redo', 'quit', 'hide', 'minimize', 'close']) assert.ok(roles.includes(r), r)
   for (const r of FORBIDDEN_ROLES) assert.ok(!roles.includes(r), r)
-  assert.equal(mac![0].label, 'SnippStudio')
+  assert.equal(mac![0].label, 'HASHreel')
 })
 
 const key = (k: Partial<KeyInput>): KeyInput => ({ type: 'keyDown', key: '', control: false, shift: false, alt: false, meta: false, isAutoRepeat: false, ...k })

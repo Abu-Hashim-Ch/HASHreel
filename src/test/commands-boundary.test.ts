@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The commands as an agent calls them, by name (SnippStudio phase 2A.5 C):
+// The commands as an agent calls them, by name (HASHreel phase 2A.5 C):
 // an id that is not there, a locked track, a field that is not allowed, an
 // overlap — an error and no change, for the whole batch. Ids can be given,
 // and an id made earlier in a batch can be used later in it; a seed makes

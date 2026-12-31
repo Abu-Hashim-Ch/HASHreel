@@ -9,6 +9,8 @@ import { Scopes } from './Scopes'
 import { SilenceCutter } from './SilenceCutter'
 import { ToolButton } from './ToolButton'
 import { usePreviewUi } from './preview/pv-ui'
+import { SafeZonePicker, useZoneShape } from './preview/SafeZonePicker'
+import { zoneShown } from './preview/safe-zones'
 import { fmtPct } from '../ui/format'
 import { clampZoom, pixelScale } from './preview/zoom'
 import { previewActualSize } from './preview/actions'
@@ -122,6 +124,8 @@ export function PreviewToolbar(): JSX.Element {
   // Cila A: the safe-area frames beside the guides, and the crop mode (the
   // selected clip's crop edited with handles in the preview).
   const safeGuides = usePreviewUi((s) => s.safeGuides)
+  const zoneShape = useZoneShape()
+  const zoneOn = usePreviewUi((s) => zoneShown(s.zone, zoneShape) !== null)
   const cropMode = usePreviewUi((s) => s.cropMode)
   const canCrop = useStore((s) => {
     const clip = s.selectedClipIds.length > 0 ? s.project.clips[s.selectedClipIds[0]] : null
@@ -247,7 +251,7 @@ export function PreviewToolbar(): JSX.Element {
         testid="preview.more"
         icon="eye"
         folds
-        pressed={showMore || mode === 'shorts' || showGuides || safeGuides}
+        pressed={showMore || mode === 'shorts' || showGuides || safeGuides || zoneOn}
         onClick={() => {
           const next = !showMore
           setShowMore(next)
@@ -267,6 +271,7 @@ export function PreviewToolbar(): JSX.Element {
         <TrackerButton />
         <ToolButton icon="layout-grid" testid="preview.guides" pressed={showGuides} onClick={() => { useStore.getState().setShowGuideOverlay(!showGuides); setShowMore(false) }} label={t('preview.guides')} hint={t('preview.guides.hint')} />
         <ToolButton icon="rectangle-horizontal" testid="preview.safe-areas" pressed={safeGuides} onClick={() => { usePreviewUi.getState().setSafeGuides(!safeGuides); setShowMore(false) }} label={t('pv.safe')} hint={t('pv.safe.hint')} />
+        <SafeZonePicker />
       </div>}
       <PointNoteButton />
       <div className="spacer" />

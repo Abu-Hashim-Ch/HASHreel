@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4B.2 / 4B.4: the command box's one selection line (the
+// HASHreel phase 4B.2 / 4B.4: the command box's one selection line (the
 // typed request went with the embedded session: TERMINAL-YOK-PLAN.md), the
 // chip's working spell, the timeline's activity pictures and their timings,
 // and the draft's marks in live seconds.

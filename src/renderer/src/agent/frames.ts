@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The frames tool (SnippStudio phase 4A, ANA-PLAN.md §2 rule 7): 1–12 moments
+// The frames tool (HASHreel phase 4A, ANA-PLAN.md §2 rule 7): 1–12 moments
 // as ONE picture, a grid with each frame's time on it; one moment is one
 // frame. The frames are the ones an export draws (notes/image.ts). The page
 // side: canvases.

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Where the test harness finds things, per platform (SnippStudio phase 10a,
+// Where the test harness finds things, per platform (HASHreel phase 10a,
 // step 2; haritalar\cekirdek-platform.md S1–S6). Pure: every function takes
 // the platform and the facts it looks at, so src/test/harness-paths.test.ts
 // runs the macOS and Linux branches on Windows. The Windows answers are the

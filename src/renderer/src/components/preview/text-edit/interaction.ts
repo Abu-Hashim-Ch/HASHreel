@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A title or a shape under the pointer in the preview (SnippStudio
+// A title or a shape under the pointer in the preview (HASHreel
 // YAZI2-PLAN.md, 2.2–2.5): what a press starts, what the pointer shows, what a
 // drag writes, what the arrow keys move, and what is drawn over the picture.
 // The thin layer between the store and the pure parts beside it (hit.ts,

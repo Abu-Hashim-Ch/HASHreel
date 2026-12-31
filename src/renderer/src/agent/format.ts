@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// What the read tools say (SnippStudio phase 4A, tools v2): the project, the
+// What the read tools say (HASHreel phase 4A, tools v2): the project, the
 // transcript and the changes, as short plain text. An agent pays for every
 // character and reads text better than nested JSON; the budget tests
 // (src/test/agent-budget.test.ts) hold the sizes. Pure.

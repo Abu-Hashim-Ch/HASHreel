@@ -244,7 +244,7 @@ export function turnCursor(rot: number): string {
 
 /** The editor's and the Studio's handle colour: the selection's gold
  *  (--select of ui/tokens.css, palette v3.1; texts keep their yellow). */
-export const HANDLE_ACCENT = '#E8CC5C'
+export const HANDLE_ACCENT = '#F2BE2E'
 
 /** A corner or edge handle: a white square with a coloured rim. `hot` (the
  *  pointer is on it): its colours the other way round and a little larger. */

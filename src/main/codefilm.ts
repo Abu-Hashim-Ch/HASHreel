@@ -266,7 +266,7 @@ const FILM_HEADERS: Record<string, string> = {
  *  it names the user's media by their full paths) and the app's side files. */
 export function notForFilm(rel: string): boolean {
   const r = rel.replace(/\\/g, '/').replace(/^\/+/, '').toLowerCase()
-  return /^snipp(\/|$)/.test(r) || /\.(snipp|autocut|tmp)$/.test(r)
+  return /^snipp(\/|$)/.test(r) || /\.(hashreel|snipp|autocut|tmp)$/.test(r)
 }
 
 /** The page's encoding by its byte order mark (what the browser decodes it

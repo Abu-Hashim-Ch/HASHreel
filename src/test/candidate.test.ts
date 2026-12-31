@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A candidate project (SnippStudio phase 2A.4): the preview can draw and
+// A candidate project (HASHreel phase 2A.4): the preview can draw and
 // play another project; the store's project, undo history and version stay
 // as they are. (The drawing and the sound are tried in the app: see
 // FAZ2A-PLAN.md, "Ne denendi".)

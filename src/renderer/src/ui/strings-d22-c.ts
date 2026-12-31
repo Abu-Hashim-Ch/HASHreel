@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The 22 November repair round, worker C (SnippStudio D22-PLAN-C.md): the
+// The 22 November repair round, worker C (HASHreel D22-PLAN-C.md): the
 // agent's interface — the review strip over the timeline, the agent bar,
 // the one chip of the top bar, the marks of a draft on the timeline, the
 // sentences of what a draft changes (the audit's A4) and of what the agent

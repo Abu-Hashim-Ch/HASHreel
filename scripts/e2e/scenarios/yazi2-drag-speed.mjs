@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A title dragged in the preview keeps up with the hand (SnippStudio
+// A title dragged in the preview keeps up with the hand (HASHreel
 // YAZI2-PLAN.md; YOL-HARITASI.md, part 7: 95 % of the frames within 12 ms):
 // over a 1080p video with two more titles on screen (their sides and middles
 // are lines to catch on), the title is taken round the frame with real mouse

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The application menu and the window's own keys, per platform (SnippStudio
+// The application menu and the window's own keys, per platform (HASHreel
 // phase 10a, step 3; haritalar\cekirdek-platform.md W1, W4, W5). Pure: no
 // Electron objects, only the template Electron's Menu.buildFromTemplate takes.
 //

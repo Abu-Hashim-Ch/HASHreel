@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.9 (FAZ4A-YENIDEN.md A4–A5): accepting a draft is the
+// HASHreel phase 4A.9 (FAZ4A-YENIDEN.md A4–A5): accepting a draft is the
 // same replay on the live project — all of it, some of it, or all but one
 // range of a cut — as ONE undo step. What the user did while it waited stays
 // (notes, locks, the name: they are the live project's); what is not

@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyright (C) 2026 SnippStudio contributors */
-/* Snipp's design values, defined once (SnippStudio phase 3a: values v2).
+/* Snipp's design values, defined once (HASHreel phase 3a: values v2).
    The one source is the design notes (tasarim\TASARIM.md, beside the
    repository, not published); every value of
    its tables is here under the same name, and src/test/ui-tokens.test.ts
@@ -9,6 +9,11 @@
    (src/test/ui-tokens.test.ts lists them all). The old names (--bg, --panel,
    --border, --text-dim, --accent2, --sp-*, --fs-xs…) went in phase 3c.4b. */
 :root {
+  /* HASHreel (31 December 2026): the user's brand. Navy surfaces, the icon's
+     coral as the accent, mustard for the selection, cream text; the agent is
+     teal, so it is never mistaken for the accent. Corners are nearly square
+     and headings are set in Anton, as the brand's own print is. The notes
+     below on greys, green and orange tell how the values came to be. */
   /* ---- Colours (TASARIM.md, "Renkler") ---------------------------------- */
   /* One neutral grey ramp of nine steps (the visual polish, GORSEL-PLAN.md G9;
      since 20 November the old Snipp's untinted greys, at the user's request):
@@ -19,16 +24,16 @@
      CapCut's greys, no black. The ground is the darkest step now; the stage
      (the timeline under its lanes, the ruler) sits just under a panel, so
      the timeline reads as part of its card, not a dark gap in it. */
-  --grey-0: #1C1C1E;
-  --grey-1: #222224;
-  --grey-2: #262628;
-  --grey-3: #363639;
-  --grey-4: #404044;
-  --grey-5: #4A4A50;
-  --grey-6: #5A5A62;
-  --grey-7: #B0B0B8;
-  --grey-8: #C6C6CE;
-  --grey-9: #F0F0F3;
+  --grey-0: #0F172A;
+  --grey-1: #161F38;
+  --grey-2: #1A2440;
+  --grey-3: #222D4C;
+  --grey-4: #29375A;
+  --grey-5: #3A4970;
+  --grey-6: #4E5E88;
+  --grey-7: #B3BACB;
+  --grey-8: #CDD0D8;
+  --grey-9: #F7F1E5;
 
   /* Surfaces: the ground, the stage, a panel, a control or card, under the
      pointer. */
@@ -52,13 +57,13 @@
      or under the pointer. It is not the selection (--select).
      DENEME-1: VideoHub's green (its ui/style.css: #b6f067, light #c9f78a,
      ink #142208), at the user's request. */
-  --accent: #B6F067;
-  --accent-text: #C9F78A;
-  --accent-soft: #25301B;
-  --accent-line: #4A6A2A;
-  --on-accent: #142208;
+  --accent: #FF7A59;
+  --accent-text: #FF9C82;
+  --accent-soft: #33202B;
+  --accent-line: #8A4A45;
+  --on-accent: #2A0E06;
   /* The filled button while it is pressed: one step darker. */
-  --accent-press: #9FD94F;
+  --accent-press: #E8623F;
   /* DENEME-2 (21 November; the user: the edges DENEME-1 drew round every
      button looked like a toy's): no button carries an edge. What can be
      pressed is told by a fill: a plain button is bare at rest (its icon and
@@ -82,15 +87,15 @@
 
   /* Everything the agent owns, and nothing else. v3.1: an orange, so the
      selection's gold and the agent are never mistaken for each other. */
-  --agent: #F08A3C;
-  --agent-text: #F7B07A;
-  --agent-soft: #2B1A0E;
-  --agent-line: #6A3A16;
-  --on-agent: #241004;
+  --agent: #3FC9B0;
+  --agent-text: #8FE3D3;
+  --agent-soft: #10312F;
+  --agent-line: #1F6A60;
+  --on-agent: #04201B;
 
   /* The selection (v3.1): a warm gold frame around cold content, and a soft
      blue laid over the selected clip (used at a fraction, color-mix). */
-  --select: #E8CC5C;
+  --select: #F2BE2E;
   --select-soft: #3D6BE0;
 
   /* Marks and ranges on the timeline (markers, Shorts parts, the loop):
@@ -99,10 +104,10 @@
   --mark-text: #C9B2EE;
 
   /* Deleting, errors. */
-  --danger: #FF8A8A;
-  --danger-text: #FCA5A5;
-  --danger-soft: #2B1717;
-  --danger-line: #7A2E2E;
+  --danger: #FF86A3;
+  --danger-text: #FFB0C3;
+  --danger-soft: #35172A;
+  --danger-line: #8A2F50;
 
   /* The note lane. */
   --note: #60A5FA;
@@ -141,6 +146,8 @@
   /* ---- Type (TASARIM.md, "Yazı") ---------------------------------------- */
   --font: 'Inter UI', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  /* The brand's headings: the wordmark, a window's title. */
+  --font-display: 'Anton UI', var(--font);
   --fs-11: 11px;
   --fs-12: 12px;
   --fs-13: 13px;
@@ -161,9 +168,9 @@
   --check: 16px;
   --play: 36px;
   /* Corners: a control, a card or menu, a clip; a chip is half its height. */
-  --r-ctl: 6px;
-  --r-card: 12px;
-  --r-clip: 8px;
+  --r-ctl: 3px;
+  --r-card: 6px;
+  --r-clip: 4px;
   --r-pill: 999px;
   /* Gaps. */
   --space-1: 4px;
@@ -174,7 +181,7 @@
   --pad-panel: 12px;
   --border-w: 1px;
   /* Focus: a 1 px accent edge and a 2 px halo outside it. */
-  --focus-halo: rgba(182, 240, 103, 0.28);
+  --focus-halo: rgba(255, 122, 89, 0.28);
   --focus-ring: 0 0 0 1px var(--accent), 0 0 0 3px var(--focus-halo);
 
   /* Layers. No other z-index value in any sheet (src/test/ui-tokens.test.ts).
@@ -230,7 +237,7 @@
      the stage, so the timeline is no longer black and grey stripes. */
   --bg-stage: var(--bg-panel);
   /* DENEME-1: CapCut's track tone, a half step above the panel. */
-  --bg-lane: #2B2B2E;
+  --bg-lane: #1F2A45;
   /* The output level meter: green, then --warn, then --danger. */
   --level-ok: #5DBB63;
   /* A clip's coloured label (KOLAY-PLAN.md, item 3): a line along its top
@@ -300,12 +307,12 @@ html.motion-off {
    lane and on a video clip (3:1), and kept away from the accent green, the
    gold selection and the clips' colours (test: ekip.test.ts). */
 :root {
-  --agent-w1: #FD9F31;
-  --agent-w2: #FFD4B9;
-  --agent-w3: #F2716B;
-  --agent-w4: #D49A95;
-  --agent-w5: #DA7211;
-  --agent-w6: #FEAD99;
+  --agent-w1: #3BA77F;
+  --agent-w2: #BFF8FF;
+  --agent-w3: #19C5FD;
+  --agent-w4: #13F1AC;
+  --agent-w5: #2298C9;
+  --agent-w6: #95C0AE;
 }
 :root[data-agent-program='codex'] {
   --agent-w1: #E8D5F8;
@@ -317,7 +324,7 @@ html.motion-off {
 }
 :root[data-agent-program='opencode'] {
   --agent-w1: #F99DFB;
-  --agent-w2: #F27168;
+  --agent-w2: #E85AD8;
   --agent-w3: #FDCFE6;
   --agent-w4: #CA6FA3;
   --agent-w5: #C9AAD6;

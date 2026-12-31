@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The production dependencies in THIRD-PARTY-NOTICES.md (SnippStudio phase
+// The production dependencies in THIRD-PARTY-NOTICES.md (HASHreel phase
 // 9c, decision 2): every package package-lock.json installs for production,
 // with its version, licence and source, written between the two markers of
 // the file; the hand-written parts around them (fonts, icons, three.js, the
@@ -177,7 +177,7 @@ export function shippedPackages(lock = JSON.parse(readFileSync(join(APP, 'packag
 /** licenses/node-packages.txt for these packages (read from node_modules). */
 export function packagesText(pkgs = shippedPackages(), std = standardTexts()) {
   const parts = [
-    'Licences of the packages whose code ships with SnippStudio',
+    'Licences of the packages whose code ships with HASHreel',
     '',
     'Made by scripts/yayin/notices.mjs from package-lock.json and node_modules:',
     "every package the program's code imports (bundled into it), with its",

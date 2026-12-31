@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The watch-and-note mode's pure parts (Desktop\SnippStudio\IZLE-PLAN.md):
+// The watch-and-note mode's pure parts (Desktop\HASHreel\IZLE-PLAN.md):
 // the one primary button, the strip's measure, the place of the note's box,
 // the clock, and the keys that still work while watching.
 import assert from 'node:assert/strict'

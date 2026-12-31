@@ -15,11 +15,11 @@ const PLATFORMS: UiPlatform[] = ['win32', 'darwin', 'linux']
 const ids = new Set<string>(ACTIONS.map((a) => a.id))
 
 test('four sets, in order, each named through t() in both languages ("… style", no other mark)', () => {
-  assert.deepEqual(PRESETS.map((p) => p.id), ['snippstudio', 'premiere', 'davinci', 'capcut'])
+  assert.deepEqual(PRESETS.map((p) => p.id), ['hashreel', 'premiere', 'davinci', 'capcut'])
   for (const p of PRESETS) {
     const e = STRINGS[p.nameKey] as { en: string; tr?: string }
     assert.ok(e.en && e.tr, p.id)
-    if (p.id !== 'snippstudio') {
+    if (p.id !== 'hashreel') {
       assert.match(e.en, / style$/)
       assert.match(e.tr!, / tarzı$/)
     }
@@ -67,7 +67,7 @@ test('Premiere Pro style: the documented keys, a Mac gets its own column; action
   assert.equal(shortcutLabel(win.splitHere, 'win32'), 'Ctrl K')
 })
 
-test('CapCut style: its documented keys are SnippStudio\'s own; DaVinci Resolve style: not checked, closed', () => {
+test('CapCut style: its documented keys are HASHreel\'s own; DaVinci Resolve style: not checked, closed', () => {
   for (const pl of PLATFORMS) assert.deepEqual(presetBindings('capcut', pl), defaultBindings())
   const davinci = PRESETS.find((p) => p.id === 'davinci')!
   assert.equal(davinci.verified, false)
@@ -75,7 +75,7 @@ test('CapCut style: its documented keys are SnippStudio\'s own; DaVinci Resolve 
 
 test('presetOf: the set the keys are, or null for the user\'s own', () => {
   for (const pl of PLATFORMS) {
-    assert.equal(presetOf(defaultBindings(), pl), 'snippstudio')
+    assert.equal(presetOf(defaultBindings(), pl), 'hashreel')
     assert.equal(presetOf(presetBindings('premiere', pl), pl), 'premiere')
     assert.equal(presetOf({ ...presetBindings('premiere', pl), save: 'ctrl+alt+s' }, pl), null)
   }

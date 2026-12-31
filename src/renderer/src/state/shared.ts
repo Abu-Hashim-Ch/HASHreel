@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // What the store's actions share besides the store: the session's version
 // log, the command environment, the tracks a cut leaves in place, the Shorts
-// band colours. Moved out of state/store.ts in SnippStudio phase 2B (no change).
+// band colours. Moved out of state/store.ts in HASHreel phase 2B (no change).
 import type { Project } from '../types'
 import { defaultEnv, type CommandEnv } from '../commands/core'
 import { VersionLog } from '../history/versions'

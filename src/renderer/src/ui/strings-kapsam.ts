@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The agent's scope (SnippStudio KAPSAM-AJAN-PLAN.md): the range band and its
+// The agent's scope (HASHreel KAPSAM-AJAN-PLAN.md): the range band and its
 // box, a clip's "For the agent" menu, the lock against agents, and the two
 // reasons an op of a draft is not applied for it. English and Turkish, the
 // same parameters. Spread into STRINGS by ui/strings.ts.

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // Subtitles and texts: lines, layers, word animation, emoji, the marker
 // highlight, the hand-drawn wobble. Moved out of playback/render.ts in
-// SnippStudio phase 2B (no change).
+// HASHreel phase 2B (no change).
 import { markerCoversWord, markerRevealProgress } from '../../subtitles/marker'
 import { captionMarker } from '../../subtitles/keywords'
 import type { Caption, CaptionStyle, Project } from '../../types'

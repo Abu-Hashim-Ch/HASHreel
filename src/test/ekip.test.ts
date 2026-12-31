@@ -49,7 +49,7 @@ test('the definitions: one short property in every tool, one sentence in the ins
   // 11 637 before; 240 for the ten properties, 61 for the sentence: 11 938.
   // Step 3 (EKIP-3-PLAN.md): the region ops in edit, paid for by shortening.
   // cogalt, 23 Nov: 11 953 (clip.duplicate, clip.add by clip id or file name, job start + wait).
-  assert.equal(size, 11_953, String(size))
+  assert.equal(size, 11_950, String(size))
   assert.ok(size <= 12_000)
 })
 

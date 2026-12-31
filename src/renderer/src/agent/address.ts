@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// An edit's fields, walked by the command's own schema (SnippStudio phase 4A,
+// An edit's fields, walked by the command's own schema (HASHreel phase 4A,
 // ANA-PLAN.md §2 rule 4: lasting addresses). Pure.
 //
 // - Word addresses: where the schema says "a time", the agent may write

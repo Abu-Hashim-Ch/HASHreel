@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Typing a title where it stands (SnippStudio YAZI2-PLAN.md, 2.5): the one
+// Typing a title where it stands (HASHreel YAZI2-PLAN.md, 2.5): the one
 // session there can be, kept beside the project store (how the preview is
 // being used, never an edit by itself), and its ends in the store: the
 // session starts on a title under the playhead, the preview draws its draft

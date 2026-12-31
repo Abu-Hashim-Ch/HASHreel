@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 7 audit patch (tarifler\FAZ7-YAMA.md): S1, S2, each
+// HASHreel phase 7 audit patch (tarifler\FAZ7-YAMA.md): S1, S2, each
 // test written before its repair (M1, way D's line, went with way D:
 // TERMINAL-YOK-PLAN.md). (M3, M4, M7, M8, S3: agent-audit7-*.test.ts.)
 import assert from 'node:assert/strict'

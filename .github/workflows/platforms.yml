@@ -1,4 +1,4 @@
-# SnippStudio on Windows, macOS and Linux (phase 10b.6, FAZ10-PLAN.md).
+# HASHreel on Windows, macOS and Linux (phase 10b.6, FAZ10-PLAN.md).
 # Prepared on a Windows PC and committed, never pushed or run by the session
 # that wrote it: macOS and Linux have not been built or run anywhere yet.
 # This is the first place they would be. What it does on each system:
@@ -144,8 +144,8 @@ jobs:
           case "$RUNNER_OS" in
             Linux)   APP=$(ls release/*.AppImage | head -1); chmod +x "$APP"
                      xvfb-run -a "$APP" --appimage-extract-and-run --no-sandbox --user-data-dir="$RUNNER_TEMP/p" & ;;
-            macOS)   release/mac-arm64/SnippStudio.app/Contents/MacOS/SnippStudio --user-data-dir="$RUNNER_TEMP/p" & ;;
-            Windows) release/win-unpacked/SnippStudio.exe --user-data-dir="$RUNNER_TEMP/p" & ;;
+            macOS)   release/mac-arm64/HASHreel.app/Contents/MacOS/HASHreel --user-data-dir="$RUNNER_TEMP/p" & ;;
+            Windows) release/win-unpacked/HASHreel.exe --user-data-dir="$RUNNER_TEMP/p" & ;;
           esac
           PID=$!
           sleep 20
@@ -154,7 +154,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: snippstudio-${{ runner.os }}
+          name: hashreel-${{ runner.os }}
           path: |
             release/*.exe
             release/*.dmg

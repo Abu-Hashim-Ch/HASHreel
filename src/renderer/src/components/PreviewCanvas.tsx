@@ -36,6 +36,8 @@ import type { DragState } from './preview/drag-state'
 import { maskFeatherGrip } from './preview/geometry'
 import { CROP_HANDLES, boxHandlePoints, cropBox, cropFromHandle, cropMoved } from './preview/crop'
 import { SAFE_INSETS, usePreviewUi } from './preview/pv-ui'
+import { projectShape, zoneShown } from './preview/safe-zones'
+import { safeZoneImage } from './preview/safe-zone-image'
 import { gestureMark, takeBackGesture } from './preview/gesture'
 import { Button, IconButton, Tooltip, notify, t as say, useT } from '../ui'
 import { loadBindings, modalOpen, shortcutsAllowed } from '../shortcuts'
@@ -435,6 +437,8 @@ export function PreviewCanvas(): JSX.Element {
       flushRef.current?.()
       const s = useStore.getState()
       const pvUi = usePreviewUi.getState()
+      const zone = zoneShown(pvUi.zone, projectShape(s.project))
+      const zoneImg = zone && safeZoneImage(zone)
       // A drag in progress (past its threshold; not the view's own pan).
       const live = dragRef.current
       const interacting = !!live?.moved && live.kind !== 'preview-pan'
@@ -489,6 +493,7 @@ export function PreviewCanvas(): JSX.Element {
           uiTickRef.current,
           pvUi.cropMode,
           pvUi.safeGuides,
+          zone ? `${zone.id}${pvUi.zoneStrength}${!!zoneImg}` : '',
           interacting,
           draftRef.current.level,
           cmp,
@@ -610,6 +615,16 @@ export function PreviewCanvas(): JSX.Element {
         ctx.strokeStyle = 'rgba(255,255,255,0.08)'
         ctx.lineWidth = 1
         ctx.strokeRect(dx - 0.5, dy - 0.5, dw + 1, dh + 1)
+        // The platform's safe zone, laid edge to edge over what is put out (the
+        // Shorts window in Shorts mode). Preview only, as the guides below.
+        if (zoneImg) {
+          const win = project.mode === 'shorts' && width > height ? shortsWindowAt(project, currentTime) : { cx: width / 2, w: width }
+          ctx.save()
+          ctx.globalAlpha = pvUi.zoneStrength
+          ctx.imageSmoothingQuality = 'high'
+          ctx.drawImage(zoneImg, dx + (dw * (win.cx - win.w / 2)) / width, dy, (dw * win.w) / width, dh)
+          ctx.restore()
+        }
         // Composition guides: rule-of-thirds grid + a brighter centre cross.
         // Drawn on top of the frame, preview-only — never in the export.
         if (s.showGuideOverlay) {

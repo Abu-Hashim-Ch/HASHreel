@@ -15,7 +15,7 @@ the app does not go online, so a fixed version has to be downloaded by hand.
 
 ## What the app defends against
 
-SnippStudio is a local video editor (Electron). It opens no connection to the
+HASHreel is a local video editor (Electron). It opens no connection to the
 internet. Three parts of it handle content or programs it does not control,
 and each is held behind its own fence:
 

@@ -3,7 +3,7 @@
 // Time on the timeline: transitions between neighbours (their windows, seams,
 // ramps), a clip's media time at a timeline time, and the render list (what
 // is drawn at a time, in order). Moved out of playback/render.ts in
-// SnippStudio phase 2B (no change).
+// HASHreel phase 2B (no change).
 import { JOIN_EPS } from '../join'
 import type { Clip, Project } from '../../types'
 import { assetById, clipsOfTrack, flatSiblings } from '../../types'

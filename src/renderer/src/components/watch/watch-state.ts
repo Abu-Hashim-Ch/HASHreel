@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The watch-and-note mode (Desktop\SnippStudio\IZLE-PLAN.md): a way of
+// The watch-and-note mode (Desktop\HASHreel\IZLE-PLAN.md): a way of
 // looking at the project, never part of it. Entering it keeps what the
 // editor looked like (the preview's zoom, the timeline's scroll, the drawing
 // tool) and leaving puts it back; the panels themselves stay mounted under

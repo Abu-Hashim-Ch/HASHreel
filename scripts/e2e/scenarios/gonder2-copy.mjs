@@ -71,7 +71,7 @@ export async function run({ c, app, media, lib }) {
   await shots('box-queued')
   await c.click('agent.box.status.copy')
   await c.waitFor('copied', async () => (await c.attr('agent.box.status', 'data-state')) === 'copied')
-  assert.equal(clipboard(), ['A job from SnippStudio: "tighten the intro"', `(In the project "${await c.st((s) => s.project.name)}" open in SnippStudio.)`].join('\n'))
+  assert.equal(clipboard(), ['A job from HASHreel: "tighten the intro"', `(In the project "${await c.st((s) => s.project.name)}" open in HASHreel.)`].join('\n'))
   const none = await ag.call('wait', { seconds: 5 })
   assert.equal(none.text, 'Nothing from the user yet; call wait again.', 'the copied job is not delivered again')
 
@@ -92,7 +92,7 @@ export async function run({ c, app, media, lib }) {
   await shots('notes-queued')
   await c.click('notes.sendLine.copy')
   await c.waitFor('notes copied', async () => (await c.attr('notes.sendLine', 'data-state')) === 'copied')
-  assert.equal(clipboard().split('\n').slice(0, 2).join('\n'), '1 work note from SnippStudio:\n#1 · 0:01.0–0:02.0 · Fix · "shorter here"')
+  assert.equal(clipboard().split('\n').slice(0, 2).join('\n'), '1 work note from HASHreel:\n#1 · 0:01.0–0:02.0 · Fix · "shorter here"')
   assert.doesNotMatch(clipboard(), /token|127\.0\.0\.1|Bearer/i)
   // The always-there copy (nothing sent).
   await c.click('notes.copyText')

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// How the random sequences reach the agent's draft core (SnippStudio phase
+// How the random sequences reach the agent's draft core (HASHreel phase
 // 4A.9, plan K25): a thin driver, so the same generator and the same oracle
 // measure the core whatever its inside is. This file is the ONLY place of the
 // oracle that imports the agent modules.

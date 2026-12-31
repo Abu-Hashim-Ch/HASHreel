@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A.10, part II (FAZ4A-PLAN.md 9, G): the tests the
+// HASHreel phase 4A.10, part II (FAZ4A-PLAN.md 9, G): the tests the
 // verification found blind (haritalar\_faz4a9-dogrulama.md, table#1–#7),
 // made to break when the bug they name comes back, and the answer texts
 // that sent the agent the wrong way (contract#11, liveness#6).

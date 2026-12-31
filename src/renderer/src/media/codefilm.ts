@@ -340,7 +340,7 @@ class FilmHost {
     if (this.closed || this.dead || meta.key !== this.pageKey) return 0
     const vf = tex.getVideoFrame()
     try {
-      const pic = pagePicture(vf.codedWidth, vf.codedHeight, meta.rows)
+      const pic = pagePicture(vf.codedWidth, vf.codedHeight, meta.rows, meta)
       if (!pic) return 0
       await vf.copyTo(this.rowPx, { rect: { x: 0, y: pic.row, width: 8, height: 1 } })
       const id = markerOf(this.rowPx, vf.format === 'BGRA' || vf.format === 'BGRX')

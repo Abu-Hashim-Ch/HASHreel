@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// IPC for a project's LUT files (SnippStudio "cila" part D): the text of a
+// IPC for a project's LUT files (HASHreel "cila" part D): the text of a
 // .cube file the project names by its path.
 //
 // A LUT is an asset of the project as a media file is (its path, and with

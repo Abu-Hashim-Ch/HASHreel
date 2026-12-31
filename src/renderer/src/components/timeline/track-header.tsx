@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // A track's header (name, eye, sound, lock, its menu). Moved out of
-// Timeline.tsx in SnippStudio phase 2B; onto the building blocks in phase 3c.2
+// Timeline.tsx in HASHreel phase 2B; onto the building blocks in phase 3c.2
 // (IconButton, the one menu surface, Lucide icons).
 import { memo, useEffect, useState } from 'react'
 import { useStore } from '../../state/store'

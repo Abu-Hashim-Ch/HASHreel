@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The product's name and identity, in one place (SnippStudio phase 9a,
+// The product's name and identity, in one place (HASHreel phase 9a,
 // decision 1). Renaming the app is one line: `name` in product.json. The
 // main process, the window, the profile folder, the package
 // (electron-builder.config.cjs) and the e2e harness all read it from there;
@@ -8,10 +8,15 @@
 // name out.
 //
 //   name           what the user sees: window title, profile folder, package
+//   profile        the profile folder's name (settings, recent projects, the
+//                  agent's key): kept if the app is renamed again
+//   serverName     the name a copy is registered under in an agent's settings;
+//                  kept too, so a connected agent stays connected
 //   appId          the package's application id
 //   agentId        the name agents know the app's MCP server by (technical,
 //                  like the project extension; kept when the name changes)
-//   projectExt     the project file's extension (decision 2: .snipp stays)
+//   projectExt     the project file's extension (new projects;
+//                  .snipp and .autocut ones open and save as they are)
 //   inheritFrom    older profile folders the first start copies settings from
 //                  (decision 3; never written to)
 //   legacyProfiles older profile folders whose model copies "Clear cache" may
@@ -21,6 +26,7 @@ import product from './product.json'
 export type Channel = 'dev' | 'release'
 
 export const PRODUCT_NAME: string = product.name
+export const PROFILE_NAME: string = product.profile
 export const APP_ID: string = product.appId
 export const AGENT_ID: string = product.agentId
 export const PROJECT_EXT: string = product.projectExt
@@ -35,17 +41,16 @@ export const productNameFor = (channel: Channel): string => (channel === 'dev' ?
 export const agentServerName = (channel: Channel): string => (channel === 'dev' ? `${AGENT_ID}-dev` : AGENT_ID)
 
 /** The name a copy is registered under in an agent's own settings, once, by
- *  the user (`claude mcp add`, SnippStudio DIS-MCP-PLAN.md decision 1): the
- *  product's name in lower case, `-dev` for a development build, so the two
+ *  the user (`claude mcp add`, HASHreel DIS-MCP-PLAN.md decision 1): the
+ *  product's first name in lower case (product.json serverName), `-dev` for a development build, so the two
  *  copies never write over each other's entry. The app's own session files
  *  keep `agentServerName`. */
 export const registeredServerName = (channel: Channel): string => {
-  const base = PRODUCT_NAME.toLowerCase().replace(/[^a-z0-9-]/g, '')
-  return channel === 'dev' ? `${base}-dev` : base
+  return channel === 'dev' ? `${product.serverName}-dev` : product.serverName
 }
 
 /** The environment variable Codex reads a copy's key from (`codex mcp add
  *  --bearer-token-env-var`; TERMINAL-YOK-PLAN.md, 9): one per registered
- *  name (`snippstudio` → SNIPPSTUDIO_TOKEN, `snippstudio-dev` →
- *  SNIPPSTUDIO_DEV_TOKEN), so the two copies never share one. */
+ *  name (`hashreel` → HASHREEL_TOKEN, `hashreel-dev` →
+ *  HASHREEL_DEV_TOKEN), so the two copies never share one. */
 export const codexTokenEnv = (name: string): string => `${name.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}_TOKEN`

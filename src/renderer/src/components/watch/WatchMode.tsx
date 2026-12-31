@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The watch-and-note mode (Dalga 3, İ; Desktop\SnippStudio\IZLE-PLAN.md;
+// The watch-and-note mode (Dalga 3, İ; Desktop\HASHreel\IZLE-PLAN.md;
 // the agent mock-up's 7th screen): a calm screen over the editor — the film
 // large, a thin strip, a narrow list of notes, one primary button. The one
 // preview moves in here (PreviewSlot); the editor's panels stay mounted under

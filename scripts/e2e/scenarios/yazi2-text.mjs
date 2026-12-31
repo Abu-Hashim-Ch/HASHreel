@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// A title in the preview, as the user works it (SnippStudio YAZI2-PLAN.md;
+// A title in the preview, as the user works it (HASHreel YAZI2-PLAN.md;
 // YOL-HARITASI.md, part 7): with real mouse and key events, at 1920 × 1080 and
 // at 1366 × 768, each in English and in Turkish,
 //   1 Add text: the title stands in the middle of the frame for three

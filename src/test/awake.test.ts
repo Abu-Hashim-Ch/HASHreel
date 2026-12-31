@@ -18,7 +18,7 @@ test('every awake switch is appended, one value per feature switch', () => {
     getSwitchValue: (name) => switches.get(name) ?? ''
   })
   assert.equal(switches.get('disable-features'), 'Foo,CalculateNativeWinOcclusion')
-  assert.equal(switches.get('enable-features'), 'SharedArrayBuffer')
+  assert.equal(switches.get('enable-features'), 'SharedArrayBuffer,D3D12VideoEncodeAccelerator')
   for (const s of ['disable-renderer-backgrounding', 'disable-background-timer-throttling', 'disable-backgrounding-occluded-windows']) assert.ok(switches.has(s), s)
 })
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// SnippStudio phase 4A: the agent tools v2 — eight tools, the edit tool's
+// HASHreel phase 4A: the agent tools v2 — eight tools, the edit tool's
 // operations generated from the commands, and the size an agent pays for them
 // on every turn (initialize + tools/list at most 12 000 characters).
 import './dom-stub'

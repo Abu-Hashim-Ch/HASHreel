@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // What the timeline's parts share: the header column's width, time to text,
 // snapping, edge auto-scroll, the small caches by asset and id, keyframe
-// groups, the playhead's transform. Moved out of Timeline.tsx in SnippStudio
+// groups, the playhead's transform. Moved out of Timeline.tsx in HASHreel
 // phase 2B (no change).
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { useStore } from '../../state/store'

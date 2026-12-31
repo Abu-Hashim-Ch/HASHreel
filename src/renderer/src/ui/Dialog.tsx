@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The dialog shell (SnippStudio phase 3a.2): a title with its close button,
+// The dialog shell (HASHreel phase 3a.2): a title with its close button,
 // the content, the actions at the bottom right. Modal: the focus moves in when
 // it opens, Tab and Shift+Tab stay inside, Escape closes, and the focus goes
 // back where it was. What goes inside is the caller's.

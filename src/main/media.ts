@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // Media in the main process: the sound-effect library, scanning a dropped
 // folder, code films (registry, watches), the media:// protocol, and finding a
-// project's media again. Moved out of src/main/index.ts in SnippStudio phase 2B
+// project's media again. Moved out of src/main/index.ts in HASHreel phase 2B
 // (no change).
 import { app, type WebContents } from 'electron'
 import { askTrust, filmMayRun, isFilmFolder } from './film-trust'

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Worker "kolay", item 1 (SnippStudio KOLAY-PLAN.md): the GIF and the MP3.
+// Worker "kolay", item 1 (HASHreel KOLAY-PLAN.md): the GIF and the MP3.
 //   - The export window has a GIF output of its own: width (480 px first, none
 //     wider than the frame) and frame rate (15 fps first); its line says the
 //     size; a long GIF is said to be large.

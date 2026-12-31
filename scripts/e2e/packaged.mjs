@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The e2e run against the PACKAGED program (SnippStudio phase 9a, decision 6):
+// The e2e run against the PACKAGED program (HASHreel phase 9a, decision 6):
 //   npm run e2e -- --packaged=<folder>       <folder>: an electron-builder output
 //                                             folder or its win-unpacked
 // A fresh profile per window (as always) and the subset below by default.

@@ -36,8 +36,8 @@ import { codecCaps } from '../export/codec-caps'
 import { pickExportFormat, type CodecCaps, type CodecReason } from '../export/codec-pick'
 import { GIF_LARGE_BYTES, GIF_LONG_SEC, GIF_RATE_DEFAULT, GIF_RATES, GIF_WIDTH_DEFAULT, gifEstimate, gifSize, gifWidths } from '../export/gif'
 import './export/export.css'
-import { CoverPick, NamePlace, useCoverOn, useExportPlace } from './export/ExportPlace'
-import { cleanStem, stemProblem } from '../../../shared/export-place'
+import { CoverPick, NamePlace, useCoverOn, useExportPlace, useNumbered, useVersionedStem } from './export/ExportPlace'
+import { cleanStem, stemProblem, versioned } from '../../../shared/export-place'
 import { stemOf } from '../export/outputs'
 import { confirmDialog } from '../ui/confirm'
 import { notify, t as say } from '../ui'
@@ -319,7 +319,13 @@ function ExportBody({ req, onVideo, onSegments }: { req: Request; onVideo: OnVid
   const [coverAt, setCoverAt] = useState(playhead)
   const cover = coverOn && out.video && !forSegments
   const coverName = (s: string): string => `${s}-${say('refp.export.cover.suffix')}.png`
-  const fileOf = (k: OutputKind): string => `${stem}.${extOf(k)}`
+  // Every export its own version, film_v1, film_v2… (one number for all the
+  // files of a run). Not a frame alone: its name has its moment.
+  const [numberOn, setNumberOn] = useNumbered()
+  const canNumber = !!api?.exportPlace && !forSegments && moving
+  const numbered = canNumber && numberOn
+  const shownStem = useVersionedStem(stem, where.place, numbered)
+  const fileOf = (k: OutputKind, s = shownStem): string => `${s}.${extOf(k)}`
   // (An empty timeline has nothing to export: the button is off and the line
   // above says why. It said "All clear" and failed after the save dialog:
   // phase 11b, U3.)
@@ -396,6 +402,7 @@ function ExportBody({ req, onVideo, onSegments }: { req: Request; onVideo: OnVid
       if (!chosen) return
       const dir = chosen.replace(/[\\/][^\\/]*$/, '')
       where.set(dir)
+      if (numbered) return startNumbered(dir, stemOf(chosen.slice(dir.length + 1)))
       // The save window made the chosen file writable (and asked about one
       // of that name). The other outputs and the cover, beside it under its
       // name, are asked for as in a known place: a file already there is
@@ -409,11 +416,35 @@ function ExportBody({ req, onVideo, onSegments }: { req: Request; onVideo: OnVid
       runInto([chosen, ...more.slice(0, outs.length - 1)], cover ? more[outs.length - 1] : undefined)
       return
     }
-    const paths = await approveAsking(where.place, [...outs.map(fileOf), ...(cover ? [coverName(stem)] : [])])
+    if (numbered) return startNumbered(where.place, stem)
+    const paths = await approveAsking(where.place, [...outs.map((k) => fileOf(k)), ...(cover ? [coverName(shownStem)] : [])])
     if (!paths) return
     closeExportWindow()
     keepChoices()
     runInto(paths.slice(0, outs.length), cover ? paths[outs.length] : undefined)
+  }
+
+  /** The run under the next free version: nothing is replaced, nothing asked.
+   *  (The number is asked for now: the folder may have changed since it was
+   *  shown; a file that came in between moves it on.) */
+  const startNumbered = async (dir: string, name: string): Promise<void> => {
+    const xp = api!.exportPlace
+    let error = ''
+    for (let i = 0; i < 5; i++) {
+      const n = await xp.nextVersion(dir, name)
+      if (n === null) break
+      const s = versioned(name, n)
+      const r = await xp.approve(dir, [...outs.map((k) => fileOf(k, s)), ...(cover ? [coverName(s)] : [])])
+      if (r.ok && r.paths) {
+        closeExportWindow()
+        keepChoices()
+        runInto(r.paths.slice(0, outs.length), cover ? r.paths[outs.length] : undefined)
+        return
+      }
+      error = r.error ?? ''
+      if (!r.exists?.length) break
+    }
+    notify({ text: say('refp.export.refused', { why: error }), kind: 'error' })
   }
 
   /** `files` in the chosen folder made writable: the ones already there are
@@ -504,7 +535,7 @@ function ExportBody({ req, onVideo, onSegments }: { req: Request; onVideo: OnVid
     >
       <div className="xw">
         {forSegments && <p className="xw-hint">{tr('export.segments.hint')}</p>}
-        {!forSegments && api && <NamePlace stem={stem} onStem={setTypedStem} place={where.place} onChoose={() => void where.choose()} />}
+        {!forSegments && api && <NamePlace stem={stem} onStem={setTypedStem} place={where.place} onChoose={() => void where.choose()} numbered={numberOn} onNumbered={canNumber ? setNumberOn : null} />}
         <div className="xw-presets">
           <Segmented<ExportPreset> label={tr('export.preset')} testid="export.preset" value={preset} onChange={applyPreset} options={presets} />
         </div>
@@ -695,7 +726,7 @@ function ExportBody({ req, onVideo, onSegments }: { req: Request; onVideo: OnVid
                 ))}
                 {cover && (
                   <div className="xw-file" data-testid="export.file.cover">
-                    <span className="xw-file-name">{coverName(stem)}</span>
+                    <span className="xw-file-name">{coverName(shownStem)}</span>
                     <span>{tr('refp.export.cover.file', { w: own.w, h: own.h, time: fmtNum(coverAt, 2, true) })}</span>
                   </div>
                 )}

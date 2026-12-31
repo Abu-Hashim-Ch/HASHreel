@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The Inspector's Clip tab: the selected clip's place, size, look, motion
-// and sound. Moved out of Inspector.tsx in SnippStudio phase 2B (no change).
+// and sound. Moved out of Inspector.tsx in HASHreel phase 2B (no change).
 import { ClipMoves } from '../ClipMoves'
 import { hasCinematicMotion, hasGentlePanMotion } from '../../effects/cinematic'
 import { channelKfs, clipOpacityAt, clipTransformAt } from '../../playback/render'

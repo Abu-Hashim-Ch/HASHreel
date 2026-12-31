@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Dalga 3, worker T (SnippStudio TOKEN-PLAN.md): the token card of the agent
+// Dalga 3, worker T (HASHreel TOKEN-PLAN.md): the token card of the agent
 // bar, "compared with raw", the job's progress (the agent's plan, the notes,
 // similar jobs) and the finished jobs. English and Turkish, the same
 // parameters. A text that depends on a count has ".one" and ".other"

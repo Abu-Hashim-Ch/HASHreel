@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // What a press on the preview takes among the titles and shapes on screen
-// (SnippStudio YAZI2-PLAN.md, 2.2): the turn knob of a selected one, then one
+// (HASHreel YAZI2-PLAN.md, 2.2): the turn knob of a selected one, then one
 // of its handles, then the body of the topmost one under the pointer. Only
 // what is drawn can be taken: handles and a knob belong to a selected thing.
 // Pure (screen px in, a target out); tested in src/test/text-edit-hit.test.ts.

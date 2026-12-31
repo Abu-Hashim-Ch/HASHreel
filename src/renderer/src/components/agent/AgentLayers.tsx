@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The agent on the timeline and the preview (SnippStudio phase 4B.4,
+// The agent on the timeline and the preview (HASHreel phase 4B.4,
 // ANA-PLAN.md §3), at zero tokens: every picture is made from the tool-call
 // events the app already records, never by asking the agent.
 // - the draft: every change of it marked (components/agent/DraftMarks.tsx;

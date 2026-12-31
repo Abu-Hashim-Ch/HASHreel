@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // The store's placing actions: media onto the timeline, tracks (add, move,
 // delete, flags, level, packing), moving and grouping clips, automation
-// placing ("Fit to voice"), sound effects. Moved out of state/store.ts in SnippStudio
+// placing ("Fit to voice"), sound effects. Moved out of state/store.ts in HASHreel
 // phase 2B (no change).
 import { planTimelinePlacement } from '../../timeline/placement'
 import type { Asset, Clip } from '../../types'

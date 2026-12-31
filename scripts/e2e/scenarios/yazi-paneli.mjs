@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The Text page made clearer (SnippStudio YAZI-PANELI-PLAN.md), each point as
+// The Text page made clearer (HASHreel YAZI-PANELI-PLAN.md), each point as
 // the user met it or asked for it:
 //   1 the Label look's letters are not doubled, on one line or two (the
 //     export's own frame: the ink inside its boxes is the same with its

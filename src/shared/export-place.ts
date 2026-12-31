@@ -55,3 +55,29 @@ export function cleanStem(stem: string, fallback = 'export'): string {
   const s = stem.replace(/[\\/:*?"<>|\x00-\x1f]+/g, '-').replace(/[. ]+$/, '').trim().slice(0, 180)
   return stemProblem(s) === null ? s : fallback
 }
+
+/** A typed name as a versioned one: "film_v3" is the film at 3 at least. */
+export function versionOf(stem: string): { base: string; from: number } {
+  const m = /^(.+)_v([0-9]{1,4})$/i.exec(stem)
+  return m ? { base: m[1], from: Math.max(1, Number(m[2])) } : { base: stem, from: 1 }
+}
+
+/** The next version's number for this name among a folder's files: one more
+ *  than the highest there, whatever its kind (film_v2.mp4, film_v2-cover.png,
+ *  film_v2.mp4.part of an export still running). A number given out is never
+ *  filled in later: v1 deleted, v2 there, the next is v3. */
+export function nextVersion(stem: string, names: readonly string[]): number {
+  const { base, from } = versionOf(stem)
+  const head = `${base}_v`.toLowerCase()
+  let top = 0
+  for (const n of names) {
+    const low = n.toLowerCase()
+    if (!low.startsWith(head)) continue
+    const m = /^([0-9]{1,4})(?=[.-])/.exec(low.slice(head.length))
+    if (m) top = Math.max(top, Number(m[1]))
+  }
+  return Math.max(from, top + 1)
+}
+
+/** The name with its version: film → film_v2. */
+export const versioned = (stem: string, n: number): string => `${versionOf(stem).base}_v${n}`

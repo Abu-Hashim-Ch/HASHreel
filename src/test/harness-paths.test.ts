@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The test harness on three platforms (SnippStudio phase 10a, step 2;
+// The test harness on three platforms (HASHreel phase 10a, step 2;
 // haritalar\cekirdek-platform.md S1–S6, S10): Electron's program, the search
 // path, ffmpeg, the test pictures' font, the test material's folder, ending a
 // process tree. scripts/e2e/harness-paths.mjs is an ES module, so it is asked

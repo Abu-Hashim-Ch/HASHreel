@@ -2,7 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 // Drawing one clip (and a nested one), through a scratch canvas or with motion
 // blur on a speed ramp, and the living-frame overlay. Moved out of
-// playback/render.ts in SnippStudio phase 2B (no change).
+// playback/render.ts in HASHreel phase 2B (no change).
 import { hasLook } from '../../effects/look'
 import { burnHoles, seedOf } from '../../effects/film-burn'
 import type { Asset, Clip, Project } from '../../types'

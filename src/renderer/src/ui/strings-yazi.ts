@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The left panel's Text page, made clearer (SnippStudio YAZI-PANELI-PLAN.md):
+// The left panel's Text page, made clearer (HASHreel YAZI-PANELI-PLAN.md):
 // its sections, the animations' short names in three groups, the ready-made
 // texts, shapes and highlights, the quick font choice. English and Turkish,
 // the same parameters. Spread into STRINGS by ui/strings.ts.

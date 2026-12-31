@@ -8,7 +8,7 @@
 import type { Project } from '../types'
 import { WHISPER_SPOKEN_LANGUAGES, type SpokenLanguage } from './models'
 
-export const SPOKEN_DEFAULT_KEY = 'snippstudio-spoken-default'
+export const SPOKEN_DEFAULT_KEY = 'hashreel-spoken-default'
 export type SpokenDefault = 'follow' | SpokenLanguage
 
 export function readSpokenDefault(): SpokenDefault {

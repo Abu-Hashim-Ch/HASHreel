@@ -156,7 +156,7 @@ export function sameSetup(a: { codec: string; description?: Bytes }, b: { codec:
 
 /** Whether an export asks for lanes at all: a video with `workers` set and
  *  not 1. Anything else (unset, 1, sound only) is the single-window export,
- *  unchanged. Nothing in the app asks for lanes today; SnippStudio phase 3.6
+ *  unchanged. Nothing in the app asks for lanes today; HASHreel phase 3.6
  *  brings them to code films. */
 export function wantsParallel(workers: number | 'auto' | undefined, audioOnly: boolean): boolean {
   return workers !== undefined && workers !== 1 && !audioOnly

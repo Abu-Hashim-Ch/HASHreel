@@ -34,7 +34,7 @@ export async function run({ c, app, media, lib, work, relaunch }) {
   assert.equal(await c.st((s) => s.dirty), true)
   const want = await c.st((s) => s.project)
 
-  const file = join(work, 'saved project.snipp')
+  const file = join(work, 'saved project.hashreel')
   lib.answer(app, { kind: 'save', path: file })
   await c.click('timeline.scroll', { fx: 0.95, fy: 0.97 })
   await c.key('s', ['ctrl'])
@@ -43,6 +43,7 @@ export async function run({ c, app, media, lib, work, relaunch }) {
   assert.equal(essence(saved), essence(want), 'the file holds the project')
   const asked = lib.dialogsAsked(app).filter((e) => e.kind === 'save')
   assert.equal(asked.length, 1, 'the save dialog asked once')
+  assert.match(JSON.stringify(asked[0]), /\.hashreel/, 'a new project is offered as .hashreel')
 
   // Close the window: nothing unsaved, so the app just quits.
   await c.ev('setTimeout(() => window.close(), 50), true')

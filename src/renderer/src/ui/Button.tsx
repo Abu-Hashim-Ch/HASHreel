@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Buttons (SnippStudio phase 3a.2; TASARIM.md "Düğme"): one family in four
+// Buttons (HASHreel phase 3a.2; TASARIM.md "Düğme"): one family in four
 // kinds — primary (the accent fill; at most one on a screen), secondary (a
 // soft fill), plain (bare; the default since the visual polish, GORSEL-PLAN.md),
 // danger — in two heights, 28 and 24, none with an edge. A button with only an

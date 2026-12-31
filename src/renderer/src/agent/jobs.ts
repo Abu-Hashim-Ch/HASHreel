@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Long work for an agent (SnippStudio phase 4A, ANA-PLAN.md 4.1 "iş takibi"):
+// Long work for an agent (HASHreel phase 4A, ANA-PLAN.md 4.1 "iş takibi"):
 // a job number comes back at once; job {"id", "wait"} waits for it (at most
 // 60 s per call, so one call replaces many polls); a finished job's answer is
 // kept, and the same transcription asked again (same project version, same

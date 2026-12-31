@@ -23,10 +23,10 @@ test('the text for the chat: numbers, times, kinds, words, the project; no key, 
   const b = addNote(p, { start: 2, end: 2, kind: 'cut', text: '' })
   setLang('en')
   const en = pasteText({ kind: 'notes', notes: [a.id, b.id] }, p, t)
-  assert.equal(en, ['2 work notes from SnippStudio:', '#2 · 0:02.0 · Cut', '#1 · 0:12.4–0:15.0 · Fix · "shorter here"', '(In the project "Demo" open in SnippStudio.)'].join('\n'))
+  assert.equal(en, ['2 work notes from HASHreel:', '#2 · 0:02.0 · Cut', '#1 · 0:12.4–0:15.0 · Fix · "shorter here"', '(In the project "Demo" open in HASHreel.)'].join('\n'))
   setLang('tr')
   const tr = pasteText({ kind: 'task', text: 'girişi sıkılaştır', selection: 'clips c1' }, p, t)
-  assert.equal(tr, ['SnippStudio programından iş: "girişi sıkılaştır"', 'O an seçili: clips c1', '(SnippStudio programında açık "Demo" projesinde.)'].join('\n'))
+  assert.equal(tr, ['HASHreel programından iş: "girişi sıkılaştır"', 'O an seçili: clips c1', '(HASHreel programında açık "Demo" projesinde.)'].join('\n'))
   assert.equal(pasteText({ kind: 'notes', notes: ['gone'] }, p, t), '')
   for (const s of [en, tr]) assert.doesNotMatch(s, /token|key|127\.0\.0\.1|localhost|[A-Z]:[\\/]/i)
   setLang('en')
@@ -54,6 +54,7 @@ test('the chip: waiting for you, awaits your reply, done', () => {
 })
 
 test('what goes to the agent is as it was: the definitions stay 11 936 characters', () => {
-  // (cogalt, 23 Nov: 11 953 with clip.duplicate and job start + wait.)
-  assert.equal(definitionsSize(), 11_953)
+  // (cogalt, 23 Nov: 11 953 with clip.duplicate and job start + wait; the
+  // product's name three letters shorter since HASHreel: 11 950.)
+  assert.equal(definitionsSize(), 11_950)
 })

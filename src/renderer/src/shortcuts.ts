@@ -63,6 +63,7 @@ export type ActionId =
   | 'reviewApprove'
   | 'pointNote'
   | 'watchMode'
+  | 'playerMax'
 
 /** Where a key works: everywhere (no scope), or only while that part is open
  *  (ONIZLEME-UYGULA-PLAN.md, K1). A scope's key is read before the global ones
@@ -142,7 +143,9 @@ export const ACTIONS: ActionDef[] = [
   // at the playhead, M is the app's marker; Shift+N was free in every set.
   { id: 'pointNote', label: 'Note on the preview: click, pin, type', labelKey: 'keys.act.pointNote', default: 'shift+n' },
   // The watch-and-note mode (IZLE-PLAN.md, K1): Shift+R was free in every set.
-  { id: 'watchMode', label: 'Watch and note mode', labelKey: 'keys.act.watchMode', default: 'shift+r' }
+  { id: 'watchMode', label: 'Watch and note mode', labelKey: 'keys.act.watchMode', default: 'shift+r' },
+  // The player over the whole window and back: ` (under Esc) was free in every set.
+  { id: 'playerMax', label: 'Maximize the player / put it back', labelKey: 'keys.act.playerMax', default: '`' }
 ]
 
 /** The actions of one scope (undefined: the global ones). */

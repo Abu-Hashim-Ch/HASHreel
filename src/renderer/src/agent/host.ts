@@ -3,7 +3,7 @@
 // The editor page's side of the agent server (main/agent-server.ts): a tool
 // call arrives for this window's project, is done here, and its answer goes
 // back as text and pictures. The tools are declared once, in agent/tools.ts
-// (served by the main process); this file runs them (SnippStudio phase 4A,
+// (served by the main process); this file runs them (HASHreel phase 4A,
 // tools v2), records each call as an activity event (agent/store.ts), and
 // keeps each agent session on the project it started on.
 //

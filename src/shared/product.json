@@ -1,8 +1,10 @@
 {
-  "name": "SnippStudio",
-  "appId": "com.snippstudio.app",
+  "name": "HASHreel",
+  "profile": "HASHreel",
+  "serverName": "hashreel",
+  "appId": "com.hashreel.app",
   "agentId": "snipp",
-  "projectExt": "snipp",
+  "projectExt": "hashreel",
   "inheritFrom": ["Snipp Dev", "Snipp"],
   "legacyProfiles": ["AutoCut Studio", "autocut-studio"]
 }

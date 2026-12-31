@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Earlier versions of a project file (SnippStudio phase Ç2a.2, decision 4;
+// Earlier versions of a project file (HASHreel phase Ç2a.2, decision 4;
 // report D8). The autosave writes the user's own file every few minutes, so a
 // deliberately saved version could be replaced by an experiment, and a damaged
 // file opened repaired could be written over before anyone looked. Before the

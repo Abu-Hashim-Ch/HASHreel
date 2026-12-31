@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // The store's Shorts actions: the 9:16 window and its keyframes, segments,
-// their bounds and suggestions. Moved out of state/store.ts in SnippStudio
+// their bounds and suggestions. Moved out of state/store.ts in HASHreel
 // phase 2B (no change).
 import { shortsWindowAt } from '../../playback/pose'
 import { projectDuration, uid } from '../../types'

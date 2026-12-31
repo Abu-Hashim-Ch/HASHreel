@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The icon set (SnippStudio phase 3a.4): Lucide shapes copied into the code,
+// The icon set (HASHreel phase 3a.4): Lucide shapes copied into the code,
 // no icon package at run time, the names listed in TASARIM.md, one Icon component.
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'

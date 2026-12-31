@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Which copy of the app this is (SnippStudio PLAN.md, "Tek Snipp kuralı").
+// Which copy of the app this is (HASHreel PLAN.md, "Tek Snipp kuralı").
 //   release: the product. Its name and profile folder are the product's
 //            (shared/product.ts).
 //   dev:     a build of the work-in-progress branch: "<name> Dev", its own
@@ -11,7 +11,7 @@
 // The values are injected at build time (electron.vite.config.ts). Under the
 // unit tests (plain Node, no bundler) they are absent: that is a release copy.
 import path from 'node:path'
-import { agentServerName, productNameFor, type Channel } from '../shared/product'
+import { agentServerName, productNameFor, PROFILE_NAME, type Channel } from '../shared/product'
 
 declare const __SNIPP_CHANNEL__: string | undefined
 declare const __SNIPP_BRANCH__: string | undefined
@@ -29,14 +29,14 @@ export function windowTitleFor(channel: Channel, branch: string): string {
 }
 
 /**
- * The profile folder of a copy (phase 9a, decision 1: `<appData>/<name>`, and
- * `<name> Dev` for a dev copy), or null to leave Electron's own choice alone:
+ * The profile folder of a copy (phase 9a, decision 1: `<appData>/<profile>`,
+ * product.json's `profile`, and `<profile> Dev` for a dev copy), or null to leave Electron's own choice alone:
  * a launch that names its folder itself (`--user-data-dir`: the film tool's
  * dev app, the render workers, the tests).
  */
 export function profileDirFor(channel: Channel, appData: string, hasUserDataSwitch: boolean): string | null {
   if (hasUserDataSwitch) return null
-  return path.join(appData, appNameFor(channel))
+  return path.join(appData, channel === 'dev' ? `${PROFILE_NAME} Dev` : PROFILE_NAME)
 }
 
 /** The name agents know this copy's MCP server by. */

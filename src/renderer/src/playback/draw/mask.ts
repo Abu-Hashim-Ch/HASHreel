@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
 // A clip's mask as a path (shapes, pen points, feather). Moved out of
-// playback/render.ts in SnippStudio phase 2B (no change).
+// playback/render.ts in HASHreel phase 2B (no change).
 import type { Clip, MaskGeom } from '../../types'
 import type { Ctx2D } from './core'
 

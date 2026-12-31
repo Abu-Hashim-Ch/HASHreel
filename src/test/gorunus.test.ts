@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// The look tour (Desktop\SnippStudio\GORUNUS-PLAN.md): its seven rules, as far
+// The look tour (Desktop\HASHreel\GORUNUS-PLAN.md): its seven rules, as far
 // as a stylesheet or a string can be read for them. The screens themselves are
 // counted by the e2e audit (scripts/e2e/gorunus-audit.mjs, in ui3-screens).
 //   1 words: the lines that always show say one short sentence
