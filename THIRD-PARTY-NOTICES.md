@@ -45,9 +45,28 @@ carry.
 | Poppins ExtraBold | OFL-1.1 | https://fonts.google.com/specimen/Poppins | Copyright 2014-2017 Indian Type Foundry (info@indiantypefoundry.com) |
 | Poppins SemiBold | OFL-1.1 | https://fonts.google.com/specimen/Poppins | Copyright 2014-2017 Indian Type Foundry (info@indiantypefoundry.com) |
 | Rock Salt | Apache-2.0 | https://fonts.google.com/specimen/Rock+Salt | Copyright (c) 2010 by Font Diner, Inc DBA Sideshow. All rights reserved. |
+| Abril Fatface | OFL-1.1 | https://fonts.google.com/specimen/Abril+Fatface | Copyright (c) 2011, Copyright (c) 2011, TypeTogether (www.type-together.com), with Reserved Font Names "Abril" and "Abril Fatface" |
+| Alfa Slab One | OFL-1.1 | https://fonts.google.com/specimen/Alfa+Slab+One | Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl \| info@jmsole.cl), with Reserved Font Name "Alfa Slab". |
+| Baloo 2 | OFL-1.1 | https://fonts.google.com/specimen/Baloo+2 | Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2) |
+| Cabin Sketch | OFL-1.1 | https://fonts.google.com/specimen/Cabin+Sketch | Copyright 2011 The Cabin Project Authors (impallari@gmail.com), with Reserved Font Name "Cabin", "Cabin Sketch". |
+| Caveat | OFL-1.1 | https://fonts.google.com/specimen/Caveat | Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat) |
+| Cinzel | OFL-1.1 | https://fonts.google.com/specimen/Cinzel | Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel) |
+| Cormorant Garamond | OFL-1.1 | https://fonts.google.com/specimen/Cormorant+Garamond | Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) |
+| Courier Prime | OFL-1.1 | https://fonts.google.com/specimen/Courier+Prime | Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime). |
+| Great Vibes | OFL-1.1 | https://fonts.google.com/specimen/Great+Vibes | Copyright 2010 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes) |
+| Kaushan Script | OFL-1.1 | https://fonts.google.com/specimen/Kaushan+Script | Copyright (c) 2011, Pablo Impallari (www.impallari.com\|impallari@gmail.com), Copyright (c) 2011, Igino Marini. (www.ikern.com\|mail@iginomarini.com), with Reserved Font Name Kaushan Script. |
+| League Spartan Thin | OFL-1.1 | https://fonts.google.com/specimen/League+Spartan | Copyright 2020 The League Spartan Project Authors (https://github.com/theleagueof/league-spartan) |
+| Michroma | OFL-1.1 | https://fonts.google.com/specimen/Michroma | Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font) |
+| Patrick Hand | OFL-1.1 | https://fonts.google.com/specimen/Patrick+Hand | Copyright (c) 2012 Patrick Wagesreiter (mail@patrickwagesreiter.at) |
+| Pixelify Sans | OFL-1.1 | https://fonts.google.com/specimen/Pixelify+Sans | Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans) |
+| Poiret One | OFL-1.1 | https://fonts.google.com/specimen/Poiret+One | Copyright 2011 The Poiret One Project Authors (https://github.com/alexeiva/poiretone) |
+| Righteous | OFL-1.1 | https://fonts.google.com/specimen/Righteous | Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Name "Righteous" |
+| Rubik Wet Paint | OFL-1.1 | https://fonts.google.com/specimen/Rubik+Wet+Paint | Copyright 2020 The Rubik Filtered Project Authors (https://github.com/NaN-xyz/Rubik-Filtered) |
+| Special Elite | Apache-2.0 | https://fonts.google.com/specimen/Special+Elite | Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved. Available under the Apache 2.0 licence. http://www.apache.org/licenses/LICENSE-2.0.html |
+| Tilt Neon | OFL-1.1 | https://fonts.google.com/specimen/Tilt+Neon | Copyright 2019 The Tilt Project Authors (https://github.com/googlefonts/Tilt-Fonts) |
 
-"Montserrat Thin" is the name the variable Montserrat file (weights 100 to 900) declares;
-it is shown as "Montserrat".
+"Montserrat Thin" and "League Spartan Thin" are the names those variable files (weights 100 to 900) declare;
+they are shown as "Montserrat" and "League Spartan".
 
 Permanent Marker and Rock Salt are shown in the font list as "Handwritten
 (marker)" and "Handwritten (pen)". The family names themselves are unchanged —

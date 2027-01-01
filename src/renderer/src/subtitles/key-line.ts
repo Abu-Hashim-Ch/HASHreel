@@ -11,7 +11,8 @@ export type KeyWordLook = NonNullable<CaptionStyle['keyWord']>
 /** The word animations, as the panels list them. */
 export const POPUPS = [
   'pop', 'fade', 'rise', 'focus', 'soft', 'lift', 'ghost', 'fluid', 'plain', 'bloom', 'wave', 'glide', 'tilt', 'drift', 'type', 'marker', 'shimmer', 'flip',
-  'drop', 'lean', 'rush', 'slam', 'hit', 'bounce', 'blurrise', 'maskup', 'wipe', 'letters', 'letterfade', 'sprout', 'spread', 'flicker', 'slice', 'shine'
+  'drop', 'lean', 'rush', 'slam', 'hit', 'bounce', 'blurrise', 'maskup', 'wipe', 'letters', 'letterfade', 'sprout', 'spread', 'flicker', 'slice', 'shine',
+  'spin', 'stretch', 'swing', 'zoom', 'scramble', 'glitch', 'echo'
 ] as const
 
 /** What switching the big word on starts from. */
@@ -23,6 +24,15 @@ export const KEY_WORD_DEFAULT: KeyWordLook = {
   motion: 'pop', duration: 0.25
 }
 
+/** What switching on each of the other parts starts from. */
+export const BOX_DEFAULT: NonNullable<KeyWordLook['box']> = { enabled: true, color: '#8a3ffc', opacity: 1, radius: 0.06, padX: 0.2, padY: 0.16, borderColor: '#ffffff', borderWidth: 0 }
+export const CARD_DEFAULT: NonNullable<CaptionStyle['card']> = {
+  enabled: true, color: '#0b0b10', opacity: 1, borderColor: '#ffffff', borderWidth: 0, radius: 0.16, padX: 0.5, padY: 0.42, tilt: 0, align: 'center', deco: 'none', accent: '#e5322d', label: ''
+}
+export const CARD_DECOS = ['none', 'rules', 'double', 'diamond', 'tape', 'bar', 'top', 'bulbs', 'handles', 'quote', 'chip', 'message', 'chat', 'search', 'code', 'paper'] as const
+export const STRIPS_DEFAULT: NonNullable<CaptionStyle['strips']> = { enabled: true, kind: 'words', color: '#1e1e22', other: '#29292e', tilt: 2 }
+export const TAIL_DEFAULT: NonNullable<CaptionStyle['tail']> = { enabled: true, fontFamily: 'Caveat', fontWeight: 700, uppercase: false, scale: 1, color: '#ffd23f' }
+
 /**
  * The words of a line that are big, by index. Your own choice (`marks`) wins,
  * an empty one meaning none. 'auto': the number, strong word or name the key
@@ -32,6 +42,8 @@ export const KEY_WORD_DEFAULT: KeyWordLook = {
 export function bigWords(words: readonly string[], look: Pick<KeyWordLook, 'pick' | 'count'>, marks?: readonly number[]): number[] {
   const n = words.length
   if (n === 0) return []
+  // (A look whose every word is big stays so, whatever was marked.)
+  if (look.pick !== 'auto' && look.count >= 99) return words.map((_, i) => i)
   if (marks) return marks.filter((i) => i >= 0 && i < n)
   const count = Math.max(1, Math.min(n, Math.round(look.count) || 1))
   if (look.pick === 'last') return Array.from({ length: count }, (_, k) => n - count + k)

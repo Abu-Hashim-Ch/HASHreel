@@ -9,7 +9,7 @@ import { uid } from '../types'
 import { alignCaptionWordsToText } from '../subtitles/split'
 import { remapMarkedWords } from '../subtitles/marker'
 import { gridLooks, lookPatch } from '../subtitles/caption-looks'
-import { KEY_WORD_DEFAULT, POPUPS } from '../subtitles/key-line'
+import { BOX_DEFAULT, CARD_DECOS, CARD_DEFAULT, KEY_WORD_DEFAULT, POPUPS, STRIPS_DEFAULT, TAIL_DEFAULT } from '../subtitles/key-line'
 import { clone } from './ops/base'
 import { CommandError, defineCommand, type CommandEnv } from './core'
 import { s } from './schema'
@@ -55,8 +55,30 @@ const bigWordFields = s.object({
   colorTo: s.optional(s.color('Bottom colour: color to colorTo')),
   glow: s.optional(s.number({ min: 0, max: 1 })),
   glowColor: s.optional(s.color()),
+  tilt: s.optional(s.number({ min: -20, max: 20, description: 'Degrees' })),
+  colors: s.optional(s.array(s.color(), { description: 'Left to right; [] = none' })),
+  boxColor: s.optional(s.color('The box behind it')),
+  sideColor: s.optional(s.color('The side of solid letters')),
+  hollow: s.optional(s.boolean()),
   motion: s.optional(s.enum(['same', ...POPUPS] as const))
 }, 'The big word of each line')
+
+/** The card and the small words' fields (CaptionStyle.card, tail, strips, caret). */
+const cardFields = s.object({
+  enabled: s.optional(s.boolean()),
+  color: s.optional(s.color()),
+  opacity: s.optional(s.number({ min: 0, max: 1 })),
+  borderColor: s.optional(s.color()),
+  borderWidth: s.optional(s.number({ min: 0, max: 0.3 })),
+  radius: s.optional(s.number({ min: 0, max: 2 })),
+  padX: s.optional(s.number({ min: 0, max: 3 })),
+  padY: s.optional(s.number({ min: 0, max: 3 })),
+  tilt: s.optional(s.number({ min: -20, max: 20, description: 'Degrees' })),
+  align: s.optional(s.enum(['left', 'center'] as const)),
+  deco: s.optional(s.enum(CARD_DECOS)),
+  accent: s.optional(s.color()),
+  label: s.optional(s.string({ max: 40, description: 'Small words on it' }))
+}, 'The card behind the subtitle, in parts of the letter size')
 
 /** The line fields an agent may change. */
 const lineFields = s.object({
@@ -283,24 +305,40 @@ export const setCaptionStyle = defineCommand({
     patch: s.optional(styleFields),
     look: s.optional(s.enum([...LOOKS.keys()], 'A ready look, put on first')),
     bigWord: s.optional(bigWordFields),
-    spokenColor: s.optional(s.color('The word being said'))
+    spokenColor: s.optional(s.color('The word being said')),
+    card: s.optional(cardFields),
+    tailColor: s.optional(s.color('The words after the big one')),
+    stripColor: s.optional(s.color('The strips behind the words')),
+    caretColor: s.optional(s.color('The cursor after the words'))
   }),
-  check(_p, { patch, look, bigWord, spokenColor }) {
-    if (!patch && !look && !bigWord && !spokenColor) throw new CommandError('caption.setStyle', 'nothing to change')
+  check(_p, given) {
+    if (!Object.values(given).some((v) => v !== undefined)) throw new CommandError('caption.setStyle', 'nothing to change')
   },
-  apply(p, { patch, look, bigWord, spokenColor }): void {
+  apply(p, { patch, look, bigWord, spokenColor, card, tailColor, stripColor, caretColor }): void {
     const style = p.captionStyle
     if (look) Object.assign(style, lookPatch(LOOKS.get(look)!))
     if (bigWord) {
       // (One colour given: that one, flat; two: top to bottom.)
-      const { colorTo, ...own } = bigWord
+      const { colorTo, colors, boxColor, sideColor, ...own } = bigWord
       const now = style.keyWord ?? KEY_WORD_DEFAULT
       const from = own.color ?? (now.gradient?.enabled ? now.gradient.from : now.color)
       const fill = colorTo ? { color: colorTo, gradient: { enabled: true, from, to: colorTo } } : own.color ? { gradient: { enabled: false, from: own.color, to: own.color } } : {}
       const glow = colorTo ?? own.color
       style.keyWord = { ...now, enabled: true, ...(glow ? { glowColor: glow } : {}), ...(own as Partial<typeof now>), ...fill }
+      if (colors) style.keyWord.palette = { smooth: true, ...now.palette, enabled: colors.length > 0, colors }
+      else if (own.color && now.palette) style.keyWord.palette = { ...now.palette, enabled: false }
+      if (boxColor) {
+        // (A glow in the box's colour belongs to the box: it follows it.)
+        if (now.box && now.glowColor === now.box.color && !own.glowColor) style.keyWord.glowColor = boxColor
+        style.keyWord.box = { ...BOX_DEFAULT, ...now.box, enabled: true, color: boxColor }
+      }
+      if (sideColor) style.keyWord.depth = { size: 0.09, ...now.depth, enabled: true, color: sideColor }
     }
     if (spokenColor) style.highlight = { scale: 1, ...style.highlight, enabled: true, color: spokenColor }
+    if (card) style.card = { ...CARD_DEFAULT, ...style.card, enabled: true, ...card }
+    if (tailColor) style.tail = { ...TAIL_DEFAULT, ...style.tail, enabled: true, color: tailColor }
+    if (stripColor) style.strips = { ...STRIPS_DEFAULT, ...style.strips, enabled: true, color: stripColor, other: stripColor }
+    if (caretColor) style.caret = { shape: 'line', ...style.caret, enabled: true, color: caretColor }
     if (patch) Object.assign(style, patch as Partial<CaptionStyle>)
   }
 })

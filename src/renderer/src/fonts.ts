@@ -19,6 +19,26 @@ import playfair from './assets/fonts/PlayfairDisplay-Variable.ttf'
 import poppinsExtraBold from './assets/fonts/Poppins-ExtraBold.ttf'
 import poppinsSemiBold from './assets/fonts/Poppins-SemiBold.ttf'
 import rockSalt from './assets/fonts/RockSalt-Regular.ttf'
+import abrilFatface from './assets/fonts/AbrilFatface-Regular.ttf'
+import alfaSlab from './assets/fonts/AlfaSlabOne-Regular.ttf'
+import baloo from './assets/fonts/Baloo2-Variable.ttf'
+import cabinSketch from './assets/fonts/CabinSketch-Bold.ttf'
+import caveat from './assets/fonts/Caveat-Variable.ttf'
+import cinzel from './assets/fonts/Cinzel-Variable.ttf'
+import cormorant from './assets/fonts/CormorantGaramond-Italic-Variable.ttf'
+import courierPrime from './assets/fonts/CourierPrime-Bold.ttf'
+import greatVibes from './assets/fonts/GreatVibes-Regular.ttf'
+import kaushan from './assets/fonts/KaushanScript-Regular.ttf'
+import leagueSpartan from './assets/fonts/LeagueSpartan-Variable.ttf'
+import michroma from './assets/fonts/Michroma-Regular.ttf'
+import patrickHand from './assets/fonts/PatrickHand-Regular.ttf'
+import jetBrains from './ui/fonts/JetBrainsMono-latin.woff2'
+import pixelify from './assets/fonts/PixelifySans-Variable.ttf'
+import poiret from './assets/fonts/PoiretOne-Regular.ttf'
+import righteous from './assets/fonts/Righteous-Regular.ttf'
+import wetPaint from './assets/fonts/RubikWetPaint-Regular.ttf'
+import specialElite from './assets/fonts/SpecialElite-Regular.ttf'
+import tiltNeon from './assets/fonts/TiltNeon-Variable.ttf'
 // Snipp's own heavy display face, drawn in code (scripts/make-display-font.py).
 import snippDisplay from './assets/fonts/SnippDisplay.ttf'
 import { fontChoices, fontInstalledBy, uiPlatform, windowMeasure, type FontChoice } from './os-platform'
@@ -35,7 +55,7 @@ import { fontChoices, fontInstalledBy, uiPlatform, windowMeasure, type FontChoic
  * control appeared to do nothing at all. Declaring the axis range is what
  * makes the other weights exist.
  */
-const VARIABLE = new Set(['Inter', 'Merriweather', 'Montserrat', 'Oswald', 'Playfair Display'])
+const VARIABLE = new Set(['Inter', 'Merriweather', 'Montserrat', 'Oswald', 'Playfair Display', 'JetBrains Mono', 'Baloo 2', 'Caveat', 'Cinzel', 'Cormorant Garamond', 'League Spartan', 'Pixelify Sans'])
 
 const BUNDLED: [string, string][] = [
   ['Snipp Display', snippDisplay],
@@ -54,7 +74,27 @@ const BUNDLED: [string, string][] = [
   ['Poppins', poppinsExtraBold],
   ['Luckiest Guy', luckiestGuy],
   ['Permanent Marker', permanentMarker],
-  ['Rock Salt', rockSalt]
+  ['Rock Salt', rockSalt],
+  ['Abril Fatface', abrilFatface],
+  ['Alfa Slab One', alfaSlab],
+  ['Baloo 2', baloo],
+  ['Cabin Sketch', cabinSketch],
+  ['Caveat', caveat],
+  ['Cinzel', cinzel],
+  ['Cormorant Garamond', cormorant],
+  ['Courier Prime', courierPrime],
+  ['Great Vibes', greatVibes],
+  ['JetBrains Mono', jetBrains],
+  ['Kaushan Script', kaushan],
+  ['League Spartan', leagueSpartan],
+  ['Michroma', michroma],
+  ['Patrick Hand', patrickHand],
+  ['Pixelify Sans', pixelify],
+  ['Poiret One', poiret],
+  ['Righteous', righteous],
+  ['Rubik Wet Paint', wetPaint],
+  ['Special Elite', specialElite],
+  ['Tilt Neon', tiltNeon]
 ]
 
 /** The further faces of a family above: its true italic, its other weight. */

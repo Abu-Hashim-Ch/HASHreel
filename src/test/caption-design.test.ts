@@ -7,7 +7,7 @@
 import './dom-stub'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { bigWordLines, bigWords, KEY_WORD_DEFAULT, POPUPS, toggleBigWords } from '../renderer/src/subtitles/key-line'
+import { BOX_DEFAULT, bigWordLines, bigWords, CARD_DECOS, CARD_DEFAULT, KEY_WORD_DEFAULT, POPUPS, STRIPS_DEFAULT, TAIL_DEFAULT, toggleBigWords } from '../renderer/src/subtitles/key-line'
 import { DESIGN_LOOKS } from '../renderer/src/subtitles/design-looks'
 import { gridLooks, styleWithLook, wearsLook } from '../renderer/src/subtitles/caption-looks'
 import { DESIGN_MOTIONS, hasDesign } from '../renderer/src/playback/draw/caption-design'
@@ -30,6 +30,7 @@ test('the big word: your choice, else the strong one, else the longest, else by 
   assert.deepEqual(bigWords(line, { pick: 'last', count: 2 }), [3, 4])
   assert.deepEqual(bigWords(line, { pick: 'first', count: 9 }), [0, 1, 2, 3, 4])
   assert.deepEqual(bigWords([], auto), [])
+  assert.deepEqual(bigWords(line, { pick: 'first', count: 99 }, [1]), [0, 1, 2, 3, 4], 'every word, whatever is marked')
 })
 
 test('the big word stands on a line of its own, or inside its line', () => {
@@ -74,7 +75,7 @@ function fakeCanvas(): { ctx: OffscreenCanvasRenderingContext2D; depth: () => nu
         if (k === 'save') depth++
         if (k === 'restore') depth--
         assert.ok(depth >= 0, 'restored more than saved')
-        if (k === 'fillText') texts.push(String(a[0]))
+        if (k === 'fillText' || k === 'strokeText') texts.push(String(a[0]))
         if (k === 'measureText') {
           const size = Number(/(\d+(?:\.\d+)?)px/.exec(String(o.font))?.[1] ?? 10)
           return { width: String(a[0]).length * size * 0.55, actualBoundingBoxAscent: size * 0.72, actualBoundingBoxDescent: size * 0.1 }
@@ -107,7 +108,8 @@ test('every look draws at every moment: real numbers, the canvas given back, the
     }
     const f = fakeCanvas()
     drawCaptions(f.ctx, [cap('yeh sabse zaroori baat hai', { end: 6 })], style, 4, 1080, 1920)
-    const said = f.texts.join(' ').toLowerCase()
+    // (A word in several colours is drawn letter by letter, a hollow one by its edge.)
+    const said = f.texts.join('').toLowerCase()
     for (const w of style.oneWord ? ['hai'] : ['yeh', 'sabse', 'zaroori', 'baat', 'hai']) assert.ok(said.includes(w), `${id}: ${w}`)
   }
 })
@@ -164,6 +166,23 @@ test('an agent puts on a look by name and changes its big word, with the place a
   run({ look: 'plain', spokenColor: '#ffd23f' })
   assert.equal(p.captionStyle.keyWord, undefined)
   assert.equal(p.captionStyle.highlight?.color, '#ffd23f')
+  // The card, the box and the rest: the field given changes, the look stays.
+  const big = (): CaptionStyle['keyWord'] => p.captionStyle.keyWord
+  run({ look: 'breakingtyper', card: { label: 'NEW', accent: '#123456' }, caretColor: '#00ff00' })
+  assert.deepEqual([p.captionStyle.card?.label, p.captionStyle.card?.accent, p.captionStyle.card?.color, p.captionStyle.card?.deco], ['NEW', '#123456', '#ffffff', 'chip'])
+  assert.deepEqual(p.captionStyle.caret, { enabled: true, shape: 'line', color: '#00ff00' })
+  run({ look: 'lightbox', bigWord: { boxColor: '#00aaff', tilt: 5 } })
+  assert.deepEqual([p.captionStyle.card, p.captionStyle.caret], [undefined, undefined], 'nothing of the look before')
+  assert.deepEqual([big()?.box?.color, big()?.glowColor, big()?.tilt], ['#00aaff', '#00aaff', 5], 'the glow of the box follows it')
+  run({ look: 'champion', bigWord: { colors: ['#ff0000', '#0000ff'], sideColor: '#111111' } })
+  assert.deepEqual(big()?.palette, { enabled: true, smooth: true, colors: ['#ff0000', '#0000ff'] })
+  assert.equal(big()?.depth?.color, '#111111')
+  run({ bigWord: { color: '#ffffff' } })
+  assert.equal(big()?.palette?.enabled, false, 'one colour given: that one shows')
+  run({ look: 'splitflap', stripColor: '#333333' })
+  assert.deepEqual([p.captionStyle.strips?.kind, p.captionStyle.strips?.color, p.captionStyle.strips?.other], ['flap', '#333333', '#333333'])
+  run({ look: 'coverline', tailColor: '#ff8800' })
+  assert.deepEqual([p.captionStyle.tail?.color, p.captionStyle.tail?.fontFamily], ['#ff8800', 'Oswald'])
   const bad: string[] = []
   setCaptionStyle.params.check({ look: 'nope' }, '', bad)
   assert.equal(bad.length, 1)
@@ -175,4 +194,35 @@ test('the looks are in the operation\'s help, not in the list sent every time', 
   const help = opsHelp(['caption.setStyle'])
   for (const w of ['look', 'mango', 'bigWord', 'spokenColor']) assert.ok(help.includes(w), w)
   assert.equal(editOperations().includes('mango'), false)
+})
+
+test('the looks use only fonts the program carries, and colours in their lists are colours', async () => {
+  const { readFileSync } = await import('node:fs')
+  const fonts = readFileSync('src/renderer/src/fonts.ts', 'utf8')
+  for (const [id, look] of DESIGN_LOOKS) {
+    for (const f of [look.fontFamily, look.keyWord?.fontFamily, look.tail?.fontFamily]) if (f) assert.ok(fonts.includes(`['${f}', `), `${id}: ${f}`)
+    for (const c of [...(look.keyWord?.palette?.colors ?? []), ...(look.confetti?.colors ?? [])]) assert.match(c, /^#[0-9a-f]{6}$/, id)
+  }
+})
+
+test('every decoration of the card, every strip, cursor and stack draws at every moment', () => {
+  const base = defaultCaptionStyle()
+  const styles: Partial<CaptionStyle>[] = [
+    ...CARD_DECOS.map((deco) => ({ card: { ...CARD_DEFAULT, deco, label: 'NEWS', tilt: 3, borderWidth: 0.05 } })),
+    ...(['words', 'line', 'flap'] as const).map((kind) => ({ strips: { ...STRIPS_DEFAULT, kind } })),
+    ...(['line', 'block', 'under', 'dot'] as const).map((shape) => ({ caret: { enabled: true, shape, color: '#ffffff' } })),
+    { stack: 'tower' }, { stack: 'steps' }, { confetti: { enabled: true, colors: ['#ff0000'] } }, { confetti: { enabled: true, colors: [] } },
+    { keyWord: { ...KEY_WORD_DEFAULT, palette: { enabled: true, smooth: true, colors: ['#ff0000'] }, hollow: true, tilt: 8, box: BOX_DEFAULT, rules: { enabled: true, color: '#ffffff' } }, tail: TAIL_DEFAULT }
+  ]
+  for (const more of styles) {
+    const style = { ...base, ...more } as CaptionStyle
+    assert.ok(hasDesign(cap('a b'), style), JSON.stringify(more))
+    for (const c of [cap('yeh sabse zaroori baat hai dosto suno'), cap('haan'), cap('no timed words', { words: undefined })]) {
+      for (let t = 0; t < 2.9; t += 0.06) {
+        const f = fakeCanvas()
+        drawCaptions(f.ctx, [c], style, t, 1080, 1920)
+        assert.equal(f.depth(), 0)
+      }
+    }
+  }
 })

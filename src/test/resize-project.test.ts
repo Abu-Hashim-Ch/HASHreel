@@ -2,6 +2,7 @@
 // Copyright (C) 2026 SnippStudio contributors
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { fitFraction, insideFrame, SUBTITLE_WIDTH } from '../renderer/src/playback/draw/caption-fit'
 import { resizeProjectCanvas } from '../renderer/src/project/resize'
 import type { Caption, Clip } from '../renderer/src/types'
 import { defaultCaptionMotion, defaultProject } from '../renderer/src/types'
@@ -72,4 +73,42 @@ test('invalid or unchanged canvas sizes are ignored', () => {
   assert.equal(resizeProjectCanvas(project, 1920, 1080), false)
   assert.equal(resizeProjectCanvas(project, 0, 1080), false)
   assert.deepEqual(project.settings, { width: 1920, height: 1080, fps: 60 })
+})
+
+/** A style's letters on the frame, in pixels (drawn for a frame 1080 high). */
+const px = (p: ReturnType<typeof defaultProject>, size = p.captionStyle.fontSize): number => (size * p.settings.height) / 1080
+
+test('a subtitle follows the canvas shape: bigger on a phone than its width says, smaller on a wide one, the same share at 4K', () => {
+  const wide = defaultProject('16:9')
+  const before = px(wide)
+  resizeProjectCanvas(wide, 3840, 2160)
+  assert.ok(Math.abs(px(wide) - before * 2) < 1e-9, '4K: twice the pixels, the same share of the picture')
+  resizeProjectCanvas(wide, 1080, 1920)
+  assert.ok(px(wide) > before * 1.2 && px(wide) < before * 1.35, `vertical: ${px(wide)}`)
+  resizeProjectCanvas(wide, 1080, 1080)
+  assert.ok(px(wide) > before * 0.8 && px(wide) < before, `square: ${px(wide)}`)
+  resizeProjectCanvas(wide, 1920, 1080)
+  assert.ok(Math.abs(px(wide) - before) < 1e-9, 'back where it was, whatever lay between')
+})
+
+test('a title keeps its width rule, and its share of the picture at 4K', () => {
+  const project = defaultProject('16:9')
+  const title: Caption = { id: 't', start: 0, end: 2, text: 'Title', manual: true, style: { ...structuredClone(project.captionStyle), fontSize: 100 } }
+  project.captions.push(title)
+  resizeProjectCanvas(project, 3840, 2160)
+  assert.equal(title.style!.fontSize, 100)
+  resizeProjectCanvas(project, 1920, 1080)
+  resizeProjectCanvas(project, 1080, 1920)
+  assert.equal(title.style!.fontSize, 56.25)
+})
+
+test('a subtitle stays inside the frame, a title where it was put', () => {
+  const sub = { manual: false }
+  assert.equal(insideFrame(sub, 900, 100, 1080), 900, 'room enough: not moved')
+  assert.ok(Math.abs(insideFrame(sub, 1060, 200, 1080) - (1080 - 21.6 - 100)) < 1e-9)
+  assert.equal(insideFrame(sub, 900, 2000, 1080), 540)
+  assert.equal(insideFrame({ manual: true }, 1060, 200, 1080), 1060)
+  assert.equal(fitFraction(sub, {}), SUBTITLE_WIDTH)
+  assert.equal(fitFraction(sub, { fitWidth: 0.5 }), 0.5)
+  assert.equal(fitFraction({ manual: true }, {}), 0)
 })

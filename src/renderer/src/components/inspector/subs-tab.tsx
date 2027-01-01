@@ -17,7 +17,7 @@ import { UndoSlider, UndoSliderNum } from './sliders'
 import { KEY_MARK_DEFAULT, keyWordPlan } from '../../subtitles/keywords'
 import { FontSelect, BoilControls, AddFontButton, weightOptions } from './fonts'
 import { ManualTextEditor } from './text-editor'
-import { BigWordSection, WholeLineSection } from './caption-design'
+import { BigWordSection, ExtrasSection, WholeLineSection } from './caption-design'
 import { POPUPS } from '../../subtitles/key-line'
 import { BareButton } from '../../ui/Button'
 import { fmtPct } from '../../ui/format'
@@ -163,6 +163,7 @@ export function SubsTab(): JSX.Element {
 
       <BigWordSection style={style} setCaptionStyle={setCaptionStyle} />
       <WholeLineSection style={style} setCaptionStyle={setCaptionStyle} />
+      <ExtrasSection style={style} setCaptionStyle={setCaptionStyle} />
       <KeyWordsSection style={style} setCaptionStyle={setCaptionStyle} captions={captions} />
 
       <Section id="Emoji decoration" icon="sticky-note" title={t('insp.emoji.title')}>
@@ -298,7 +299,7 @@ export function SubsTab(): JSX.Element {
 
 /** A preset from before the designed looks has none of their fields: applied,
  *  it takes the ones now on off too. */
-const NO_DESIGN: Partial<CaptionStyle> = { italic: undefined, keyWord: undefined, enter: undefined, unsaid: undefined, said: undefined, oneWord: undefined }
+const NO_DESIGN: Partial<CaptionStyle> = { italic: undefined, keyWord: undefined, enter: undefined, unsaid: undefined, said: undefined, oneWord: undefined, tail: undefined, card: undefined, strips: undefined, stack: undefined, caret: undefined, confetti: undefined }
 
 export const PRESETS_KEY = 'autocut-caption-presets'
 

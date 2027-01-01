@@ -16,7 +16,7 @@ import { DESIGN_LOOKS, type LookGroup } from './design-looks'
 export const LOOK_FIELDS = [
   'fontFamily', 'fontWeight', 'color', 'outlineColor', 'outlineWidth', 'bgColor', 'bgOpacity', 'uppercase', 'popup', 'boil', 'shadow',
   'lineHeight', 'letterSpacing', 'bgRadius', 'bgPadX', 'bgPadY', 'bgBorder', 'highlight', 'gradient', 'blend',
-  'italic', 'keyWord', 'enter', 'unsaid', 'said', 'oneWord'
+  'italic', 'keyWord', 'enter', 'unsaid', 'said', 'oneWord', 'tail', 'card', 'strips', 'stack', 'caret', 'confetti'
 ] as const satisfies readonly (keyof CaptionStyle)[]
 
 type LookField = (typeof LOOK_FIELDS)[number]
@@ -104,6 +104,7 @@ export const CAPTION_ONLY_LOOKS: [id: string, look: CaptionLook][] = [
   ...DESIGN_LOOKS.map(([id, look]): [string, CaptionLook] => [id, look as CaptionLook])
 ]
 
+const GROUPS: readonly GridLook['group'][] = ['basic', 'everyday', 'glow', 'sticker', 'card', 'retro', 'elegant', 'script', 'impact', 'saved']
 const GROUP_OF = new Map<string, LookGroup>(DESIGN_LOOKS.map(([id, , group]) => [id, group]))
 
 export interface GridLook {
@@ -130,6 +131,9 @@ export function gridLooks(builtIn: readonly [key: string, look: Partial<CaptionS
   for (const [key, look] of builtIn) out.push({ id: key.split('.').pop()!, key, look: look as CaptionLook, group: 'basic' })
   for (const [id, look] of CAPTION_ONLY_LOOKS) out.push({ id, key: `caps.look.${id}`, look, group: GROUP_OF.get(id) ?? 'basic' })
   for (const [name, look] of Object.entries(saved)) out.push({ id: `saved:${name}`, name, look: look as CaptionLook, saved: true, group: 'saved' })
+  // (The headings in one order, whatever file a look comes from.)
+  const at = (g: GridLook): number => GROUPS.indexOf(g.group)
+  out.sort((a, b) => at(a) - at(b))
   const seen = new Set<string>()
   return out.filter((g) => {
     const k = g.key ?? `saved:${g.name}`

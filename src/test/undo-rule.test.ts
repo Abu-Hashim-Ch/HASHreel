@@ -72,6 +72,12 @@ const STYLE: Required<CaptionStyle> = {
     glow: 0.5, glowColor: '#00ff00', outlineWidth: 2, outlineColor: '#000000', motion: 'slam', duration: 0.2
   },
   enter: { style: 'punch', duration: 0.3, color: '#ffffff' },
+  tail: { enabled: true, fontFamily: 'Caveat', fontWeight: 700, uppercase: false, scale: 1, color: '#ff8800' },
+  card: { enabled: true, color: '#ffffff', opacity: 1, borderColor: '#000000', borderWidth: 0.05, radius: 0.2, padX: 0.5, padY: 0.4, tilt: -2, align: 'left', deco: 'chip', accent: '#ff0000', label: 'NEWS' },
+  strips: { enabled: true, kind: 'words', color: '#111111', other: '#222222', tilt: 2 },
+  stack: 'tower',
+  caret: { enabled: true, shape: 'block', color: '#ffffff' },
+  confetti: { enabled: true, colors: ['#ff0000', '#00ff00'] },
   unsaid: { enabled: true, opacity: 0.3 },
   said: { enabled: true, from: '#ff0000', to: '#00ff00' },
   oneWord: true

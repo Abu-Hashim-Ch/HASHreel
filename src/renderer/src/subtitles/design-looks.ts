@@ -5,25 +5,10 @@
 // One look for each idea: where several were alike, the clearest was kept.
 // Only fonts the program carries (fonts.ts). Pure data; the names are in
 // ui/strings-caption-looks.ts.
-import type { CaptionStyle } from '../types'
-import { KEY_WORD_DEFAULT, type KeyWordLook } from './key-line'
+import { big, spoken, text, words, type Look, type LookGroup } from './look-parts'
+import { TYPE_LOOKS } from './type-looks'
 
-export type LookGroup = 'everyday' | 'glow' | 'elegant' | 'script' | 'impact'
-type Look = Partial<CaptionStyle>
-type Motion = NonNullable<CaptionStyle['popup']['style']>
-
-const SOFT = { enabled: true, color: '#000000', blur: 14, dx: 0, dy: 3 }
-const words = (style: Motion, duration: number, intensity = 1): CaptionStyle['popup'] => ({ enabled: true, duration, intensity, style })
-/** Ordinary words: a face, white, no outline, a soft shadow. */
-const text = (fontFamily: string, fontWeight: number, more: Look = {}): Look => ({
-  fontFamily, fontWeight, color: '#ffffff', outlineWidth: 0, shadow: SOFT, popup: words('lift', 0.22), ...more
-})
-const spoken = (color: string, scale = 1): CaptionStyle['highlight'] => ({ enabled: true, color, scale })
-/** The big word: a face, a size, a two-colour fill with its glow, a motion. */
-const big = (fontFamily: string, fontWeight: number, scale: number, fill: [string, string], motion: KeyWordLook['motion'], duration: number, more: Partial<KeyWordLook> = {}): KeyWordLook => ({
-  ...KEY_WORD_DEFAULT, fontFamily, fontWeight, scale, color: fill[1], gradient: { enabled: fill[0] !== fill[1], from: fill[0], to: fill[1] },
-  glow: 0.5, glowColor: fill[1], motion, duration, ...more
-})
+export type { LookGroup } from './look-parts'
 
 export const DESIGN_LOOKS: [id: string, look: Look, group: LookGroup][] = [
   // ---- every word alike ---------------------------------------------------------------
@@ -71,5 +56,7 @@ export const DESIGN_LOOKS: [id: string, look: Look, group: LookGroup][] = [
   ['gaming', text('Montserrat', 900, { uppercase: true, outlineColor: '#000000', outlineWidth: 13, popup: words('plain', 0.16), enter: { style: 'shake', duration: 0.2, color: '#ffffff' } }), 'impact'],
   ['comic', text('Bangers', 400, { uppercase: true, color: '#ffe12e', outlineColor: '#000000', outlineWidth: 12, letterSpacing: 2, popup: { enabled: false, duration: 0.16, intensity: 1, style: 'pop' }, highlight: spoken('#ff5147', 1.06), enter: { style: 'bounce', duration: 0.34, color: '#ffffff' } }), 'impact'],
   ['blockwipe', text('Poppins', 800, { popup: { enabled: false, duration: 0.16, intensity: 1, style: 'pop' }, enter: { style: 'block', duration: 0.6, color: '#25d0c2' } }), 'impact'],
-  ['doubleblock', text('Poppins', 800, { popup: { enabled: false, duration: 0.16, intensity: 1, style: 'pop' }, enter: { style: 'blocks', duration: 0.5, color: '#e5322d' } }), 'impact']
+  ['doubleblock', text('Poppins', 800, { popup: { enabled: false, duration: 0.16, intensity: 1, style: 'pop' }, enter: { style: 'blocks', duration: 0.5, color: '#e5322d' } }), 'impact'],
+  // ---- cards, stickers, solid letters and more ------------------------------------------------
+  ...TYPE_LOOKS
 ]

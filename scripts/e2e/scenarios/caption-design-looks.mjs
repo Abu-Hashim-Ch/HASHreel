@@ -14,7 +14,7 @@ export async function run({ c, app, media, lib }) {
   const shot = async (n) => { if (shots) await c.shot(join(shots, n + '.png')) }
   const [talk] = await lib.seedAssets(app, c, [media.talk])
   await lib.seedTimeline(c, [talk.id])
-  await lib.openCards(c, ['Caption looks', 'Big word', 'Whole line'])
+  await lib.openCards(c, ['Caption looks', 'Big word', 'Whole line', 'Card and extras'])
   await lib.dockPage(c, 'captions')
   c.chooseFiles([media.srt])
   await c.click('subs.import-srt')
@@ -28,7 +28,7 @@ export async function run({ c, app, media, lib }) {
   }).length)
   assert.equal(empty, 0, 'every tile drawn')
   const ids = await c.run(() => [...document.querySelectorAll('[data-testid^="captions.look."]')].map((e) => e.dataset.testid))
-  assert.ok(ids.length >= 50, `${ids.length} looks`)
+  assert.ok(ids.length >= 130, `${ids.length} looks`)
   await shot('gallery-1')
   for (const [i, id] of ['captions.look.ruby', 'captions.look.pinknight', 'captions.look.blockwipe'].entries()) {
     await c.run((x) => document.querySelector(`[data-testid="${x}"]`).scrollIntoView({ block: 'center' }), id)
@@ -56,6 +56,16 @@ export async function run({ c, app, media, lib }) {
   await c.waitFor('the big word off', async () => (await style()).keyWord.enabled === false, 3000)
   await c.click('subs.big.on')
   await c.waitFor('and on, as it was', async () => { const k = (await style()).keyWord; return k.enabled && k.fontFamily === 'Archivo Expanded' }, 3000)
+
+  // A card look: its small words and its colour are the user's to change.
+  await c.click('captions.look.breakingtyper')
+  await c.waitFor('the card worn', async () => (await style()).card?.label === 'BREAKING', 3000)
+  await c.run(() => document.querySelector('[data-testid="captions.look-edit"]').scrollIntoView({ block: 'center' }))
+  await shot('card-edit')
+  await c.click('subs.card.on')
+  await c.waitFor('the card off', async () => (await style()).card.enabled === false, 3000)
+  await c.click('captions.look.champion')
+  await c.waitFor('the card gone with its look', async () => { const s = await style(); return !s.card && s.keyWord.depth?.enabled }, 3000)
 
   // A title added now is plain text, whatever the subtitles wear.
   await lib.seek(c, 6)

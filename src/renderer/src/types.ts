@@ -845,6 +845,13 @@ export interface CaptionStyle {
       | 'flicker'
       | 'slice'
       | 'shine'
+      | 'spin'
+      | 'stretch'
+      | 'swing'
+      | 'zoom'
+      | 'scramble'
+      | 'glitch'
+      | 'echo'
   }
   /** The big word: one word (or a few) of each subtitle in a second font,
    *  size and colour, with an entrance of its own. Which one: `pick`, or the
@@ -878,7 +885,51 @@ export interface CaptionStyle {
     /** Seconds. */
     duration: number
     underline?: { enabled: boolean; color: string }
+    /** Several colours in place of the fill: one to a letter, or run together
+     *  from left to right (`smooth`). */
+    palette?: { enabled: boolean; colors: string[]; smooth: boolean }
+    /** Degrees, the big word with its box. */
+    tilt?: number
+    /** A box behind it. Sizes here and below are parts of the letter size. */
+    box?: { enabled: boolean; color: string; opacity: number; radius: number; padX: number; padY: number; borderColor: string; borderWidth: number }
+    /** Solid letters: their side, and how deep. */
+    depth?: { enabled: boolean; color: string; size: number }
+    /** Only the letters' edge, in the fill colour. */
+    hollow?: boolean
+    /** A thin line above and below it. */
+    rules?: { enabled: boolean; color: string }
   }
+  /** The words after the big one in a look of their own. */
+  tail?: { enabled: boolean; fontFamily: string; fontWeight: number; italic?: boolean; uppercase: boolean; scale: number; color: string }
+  /** One card behind the whole subtitle, there from its start. Sizes are
+   *  parts of the subtitle's letter size. */
+  card?: {
+    enabled: boolean
+    color: string
+    opacity: number
+    borderColor: string
+    borderWidth: number
+    radius: number
+    padX: number
+    padY: number
+    /** Degrees: the whole subtitle with its card. */
+    tilt: number
+    align: 'left' | 'center'
+    /** What is drawn on it, in the accent colour. */
+    deco: 'none' | 'rules' | 'double' | 'diamond' | 'tape' | 'bar' | 'top' | 'bulbs' | 'handles' | 'quote' | 'chip' | 'message' | 'chat' | 'search' | 'code' | 'paper'
+    accent: string
+    /** The small words of 'chip', 'message', 'chat', 'handles', 'code' and 'paper'. */
+    label: string
+  }
+  /** Strips behind the small words: one to a word, one to a line, or the
+   *  tiles of a station board. */
+  strips?: { enabled: boolean; kind: 'words' | 'line' | 'flap'; color: string; other: string; tilt: number }
+  /** One word under the other: straight, or each a step to the right. */
+  stack?: 'none' | 'tower' | 'steps'
+  /** What blinks after the last word. */
+  caret?: { enabled: boolean; shape: 'line' | 'block' | 'under' | 'dot'; color: string }
+  /** Small coloured pieces round the subtitle. */
+  confetti?: { enabled: boolean; colors: string[] }
   /** Entrance of the whole subtitle at once (the words' own goes on inside it). */
   enter?: { style: 'none' | 'fade' | 'punch' | 'shake' | 'bounce' | 'block' | 'blocks'; duration: number; color: string }
   /** The words not said yet stand there dimmed. */

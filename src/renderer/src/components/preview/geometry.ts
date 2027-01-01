@@ -4,6 +4,7 @@
 // and grips for masks, shapes, texts and templates, a manual text's box.
 // Moved out of PreviewCanvas.tsx in HASHreel phase 2B (no change).
 import { captionMotionAt, shortsWindowAt, trackerPosAt } from '../../playback/render'
+import { fitFraction, insideFrame } from '../../playback/draw/caption-fit'
 import { captionFont } from '../../playback/draw/captions'
 import { knobAt } from '../../ui/handles'
 import type { Caption, Clip, Project, TemplateBlock } from '../../types'
@@ -238,7 +239,7 @@ export function manualCaptionBox(
   }
   // Fit-to-width shrinks the drawn text, so the box has to shrink with it or
   // the handles would sit where the text used to be.
-  const fitFrac = style.fitWidth ?? 0
+  const fitFrac = fitFraction(cap, style)
   let drawSize = fontSize
   if (fitFrac > 0) {
     const widest = Math.max(1, ...lines.map((l) => measureCtx.measureText(l).width))
@@ -252,7 +253,7 @@ export function manualCaptionBox(
   const wpx = Math.max(20, ...lines.map((l) => measureCtx.measureText(l).width))
   const h = Math.max(lineHeight, lines.length * lineHeight)
   const cx = (style.posX ?? 0.5) * W + m.x + trackX
-  const cy = style.posY * H + m.y + trackY
+  const cy = insideFrame(cap, style.posY * H, h, H) + m.y + trackY
   const bw = wpx * m.scale
   const bh = h * m.scale
   return { l: cx - bw / 2, t: cy - bh / 2, r: cx + bw / 2, b: cy + bh / 2, fontSize: drawSize * m.scale }

@@ -31,6 +31,12 @@ export async function run({ c, app, media, lib }) {
   assert.equal(style.keyWord.motion, 'letters')
   assert.equal(style.fontSize, size, 'the size stays')
   assert.equal(await lib.undoDepth(c), depth + 1, 'one undo step')
+  // A card look with its own words and colours.
+  const next = versionOf((await ag.call('project')).text)
+  await ag.call('edit', { ops: [{ op: 'caption.setStyle', look: 'breakingtyper', card: { label: 'NEW TODAY', accent: '#282b4a' }, bigWord: { boxColor: '#ffd23f' } }], base: next })
+  await c.run(() => window.__agent.accept())
+  const carded = await c.waitFor('the card on', async () => { const s = await c.st((x) => x.project.captionStyle); return s.card ? s : null })
+  assert.deepEqual([carded.card.label, carded.card.accent, carded.keyWord.box.color, carded.keyWord.fontFamily], ['NEW TODAY', '#282b4a', '#ffd23f', 'Abril Fatface'])
   await lib.seek(c, 7)
   if (process.env.CAPTION_SHOTS) await c.shot(join(process.env.CAPTION_SHOTS, 'agent-look.png'))
 }

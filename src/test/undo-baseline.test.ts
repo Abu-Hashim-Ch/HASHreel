@@ -967,7 +967,11 @@ const ON_PURPOSE: Record<string, Partial<Row>> = {
   // Decision 2: "Keyframe all" gives its five keys one set id (the keys,
   // their ids, times and values as recorded: the hash without the set id is
   // the recorded 'a7c42575463d2340').
-  'addClipKeyframe': { after: '03b3545f90528327' }
+  'addClipKeyframe': { after: '03b3545f90528327' },
+  // == 2 January 2027: text sizes on another canvas (project/resize.ts) ==
+  // 1080p -> 720p is the same shape: letter sizes are for a frame 1080 high
+  // and drawn times its height, so they stay (they were shrunk twice).
+  'setSettings size': { after: 'ba78f9a0a1cc9e99' }
 }
 
 test('undo equivalence: every edit action and gesture makes the steps and the project it did before the command layer (but the rows changed on purpose)', () => {

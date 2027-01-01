@@ -8,6 +8,7 @@ import { captionMarker } from '../../subtitles/keywords'
 import type { Caption, CaptionStyle, Project } from '../../types'
 import { captionMotionAt } from '../pose'
 import { drawDesign, hasDesign } from './caption-design'
+import { fitFraction, insideFrame } from './caption-fit'
 import { trackerPosAt } from './core'
 import type { Ctx2D } from './core'
 import { speedRamp } from './timing'
@@ -379,7 +380,9 @@ export function drawCaptions(
     // Fit-to-width: shrink until the widest line is inside the given fraction
     // of the frame. Measured with the SAME wrap rule both draw paths use, so
     // the size the words are laid out at is the size that was measured.
-    const fitFrac = style.fitWidth ?? 0
+    // (A subtitle always has one: it never runs out of the frame.)
+    const fitFrac = fitFraction(caption, style)
+    let blockH = 0
     if (fitFrac > 0) {
       const src = style.uppercase ? caption.text.toUpperCase() : caption.text
       const testLines = src
@@ -392,6 +395,7 @@ export function drawCaptions(
         ctx.font = captionFont(style, fontSize)
         lineHeight = fontSize * (style.lineHeight ?? 1.25)
       }
+      blockH = testLines.length * lineHeight
     }
     // Per-caption horizontal anchor (manual text is draggable in the preview),
     // plus the motion-tracker ride when attached.
@@ -611,7 +615,9 @@ export function drawCaptions(
       }
     }
     const popup = (popupOn || style.highlight?.enabled) && caption.words && caption.words.length > 0
-    const centerY = style.posY * outH + capDy + motion.y
+    const designed = hasDesign(caption, style)
+    // (A designed one keeps itself inside: its lines have their own sizes.)
+    const centerY = (designed ? style.posY * outH : insideFrame(caption, style.posY * outH, blockH, outH)) + capDy + motion.y
     // Static rotation, applied around the caption's own anchor so the text
     // turns in place. Wraps everything below — word-by-word popup included.
     // Blend mode for the whole caption. Reset at both exits below — a leaked
@@ -633,7 +639,7 @@ export function drawCaptions(
 
     // A designed subtitle (a big word, a whole-line entrance, …) has a layout
     // and animations of its own; all others go on as they always did.
-    if (hasDesign(caption, style)) {
+    if (designed) {
       ctx.save()
       drawDesign(ctx, {
         caption,

@@ -7,8 +7,8 @@ import { KF_CHANNELS } from '../types'
  * Resize the live project canvas without rebuilding the project.
  *
  * Project-space positions use independent X/Y ratios. Visual scale follows
- * the width ratio: that keeps the apparent width of footage and text stable
- * relative to the canvas and, importantly, makes landscape -> portrait ->
+ * the width ratio: that keeps the apparent width of footage stable relative
+ * to the canvas and, importantly, makes landscape -> portrait ->
  * landscape exactly reversible. Media-local data (crop and mask geometry) is
  * deliberately untouched.
  */
@@ -31,7 +31,15 @@ export function resizeProjectCanvas(project: Project, width: number, height: num
   const ry = height / oldHeight
   const scale = rx
 
-  const resizeStyle = (style: CaptionStyle): void => {
+  // Letter sizes are for a frame 1080 high and drawn times the frame's height,
+  // so a canvas of the same shape (1080p -> 4K) needs no change at all.
+  // A subtitle follows the SHAPE, between the width and the height: readable
+  // on a phone after wide -> vertical, not huge the other way round, and back
+  // to the very same size after a round trip. A title keeps its width rule.
+  const subtitleScale = Math.pow(rx / ry, 0.3)
+  const titleScale = Math.abs(rx / ry - 1) < 1e-6 ? 1 : rx
+
+  const resizeStyle = (style: CaptionStyle, scale: number): void => {
     style.fontSize *= scale
     style.outlineWidth *= scale
     if (style.letterSpacing !== undefined) style.letterSpacing *= scale
@@ -40,8 +48,8 @@ export function resizeProjectCanvas(project: Project, width: number, height: num
     if (style.keyWord) style.keyWord.outlineWidth *= scale
     if (style.shadow) {
       style.shadow.blur *= scale
-      style.shadow.dx *= rx
-      style.shadow.dy *= ry
+      style.shadow.dx *= scale
+      style.shadow.dy *= scale
     }
   }
 
@@ -73,9 +81,9 @@ export function resizeProjectCanvas(project: Project, width: number, height: num
 
   // Caption anchors are fractions of the frame, but their motion offsets and
   // typographic sizes are project pixels.
-  resizeStyle(project.captionStyle)
+  resizeStyle(project.captionStyle, subtitleScale)
   for (const caption of project.captions) {
-    if (caption.style) resizeStyle(caption.style)
+    if (caption.style) resizeStyle(caption.style, caption.manual ? titleScale : subtitleScale)
     if (caption.motion) {
       caption.motion.x *= rx
       caption.motion.y *= ry

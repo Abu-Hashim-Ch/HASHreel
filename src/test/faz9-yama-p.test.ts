@@ -108,7 +108,8 @@ test('P2: the font table says the licence each font file says (Luckiest Guy is A
     const n = fontNames(join(dir, f))
     if (n[1] === 'Snipp Display') continue // the project's own, drawn in code
     const family = n[1].replace(/ Light$/, '')
-    const says = /SIL Open Font License, Version 1\.1/.test(n[13] ?? '') ? 'OFL-1.1' : /Apache License, Version 2\.0/.test(n[13] ?? '') ? 'Apache-2.0' : n[13]
+    const licence = (n[13] ?? '').replace(/\s+/g, ' ') // (Righteous breaks the line inside the name)
+    const says = /SIL Open Font License, Version 1\.1/.test(licence) ? 'OFL-1.1' : /Apache License, Version 2\.0/.test(licence) ? 'Apache-2.0' : licence
     assert.equal(rows.get(family), says, `${f} (${family})`)
   }
 })
