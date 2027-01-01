@@ -58,6 +58,8 @@ export async function run({ c, lib }) {
     await focusOn('kit.button.primary')
     await c.key('Tab')
     assert.equal(await lib.focused(c), 'kit.button.secondary')
+    // (The ring fades in: measured once it is whole.)
+    await c.waitFor('the whole focus ring', () => c.ev(`document.activeElement.getAnimations().length === 0`))
     const ring = await c.ev(`(() => { const s = getComputedStyle(document.activeElement); return { w: s.outlineWidth, c: s.outlineColor, style: s.outlineStyle, shadow: s.boxShadow } })()`)
     assert.equal(ring.w, '1px')
     assert.equal(ring.c, 'rgb(255, 122, 89)')

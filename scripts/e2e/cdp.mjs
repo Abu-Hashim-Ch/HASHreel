@@ -46,6 +46,8 @@ export async function connect(port) {
       msg.error ? rej(new Error(msg.error.message)) : res(msg.result)
     } else if (msg.method === 'Runtime.exceptionThrown') {
       consoleErrors.push(msg.params.exceptionDetails?.exception?.description ?? msg.params.exceptionDetails?.text)
+    } else if (msg.method === 'Debugger.paused') {
+      onPaused?.(msg.params)
     } else if (msg.method === 'Page.fileChooserOpened') {
       // The page asked for files (an <input type=file>): the next files the
       // test queued, or none (cancelled).
@@ -54,6 +56,7 @@ export async function connect(port) {
       if (files.length && msg.params.backendNodeId) void send('DOM.setFileInputFiles', { files, backendNodeId: msg.params.backendNodeId }).catch(() => undefined)
     }
   })
+  let onPaused = null
   const chooserFiles = []
   const choosersOpened = []
   const send = (method, params = {}) =>
@@ -74,13 +77,35 @@ export async function connect(port) {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
   /** The connection's helpers; `lastStep` says what a scenario last waited
    *  for (the runner names it when a scenario runs out of time). */
-  const api = { lastStep: '' }
+  const api = { lastStep: '', lastCall: '' }
 
   /** Evaluates an expression in the page (promises awaited, value returned):
    *  scripts/page-eval.mjs, which says why a promise is awaited through a
    *  handle. A promise that never settles never answers: the scenario's time
    *  limit says where it stood. */
-  const ev = (expression) => cdpEvaluate(send, expression, { userGesture: true })
+  const ev = (expression) => {
+    api.lastCall = expression.replace(/\s+/g, ' ').slice(0, 300)
+    return cdpEvaluate(send, expression, { userGesture: true })
+  }
+  // (SNIPP_E2E_DEBUGGER=1, the GitHub check: a page already stuck cannot be
+  // given a debugger any more, so it has one from the start.)
+  if (process.env.SNIPP_E2E_DEBUGGER === '1') await send('Debugger.enable')
+  /** What a page that ran out of time is doing: whether it still answers,
+   *  and, with the debugger, the functions it is in. Ends by itself. */
+  const stuck = async () => {
+    const within = (p, ms) => Promise.race([p.catch((e) => 'error: ' + e.message), sleep(ms).then(() => null)])
+    const said = [`last asked of the page: ${api.lastCall}`]
+    const alive = await within(send('Runtime.evaluate', { expression: '1', returnByValue: true }), 3000)
+    said.push(alive ? 'the page still answers' : 'the page does not answer')
+    if (!alive && process.env.SNIPP_E2E_DEBUGGER === '1') {
+      const paused = new Promise((res) => (onPaused = res))
+      send('Debugger.pause').catch(() => undefined)
+      const at = await within(paused, 5000)
+      said.push(at ? 'it is in:\n' + at.callFrames.slice(0, 15).map((f) => `  ${f.functionName || '(no name)'} ${f.url.split('/').pop()}:${f.location.lineNumber + 1}:${f.location.columnNumber}`).join('\n') : 'not in JavaScript (the browser itself is waiting)')
+      if (at) send('Debugger.resume').catch(() => undefined)
+    }
+    return said.join('\n')
+  }
   /** Runs `fn` (a function, serialised) in the page with JSON args. */
   const run = (fn, ...args) => ev(`(${fn.toString()})(...${JSON.stringify(args)})`)
   /** The store's state, picked by a function run in the page: st((s) => s.project.name). */
@@ -286,7 +311,7 @@ export async function connect(port) {
   Object.assign(api, {
     chooseFiles, choosersOpened,
     send, ev, run, st, sleep, waitFor, box, count, has, ids, attr, value, waitId, waitGone, byRole, waitRole,
-    mouse, clickAt, dragAt, click, clickRole, drag, key, type, fill, select, setInput, shot, capture, close, consoleErrors
+    mouse, clickAt, dragAt, click, clickRole, drag, key, type, fill, select, setInput, shot, capture, close, consoleErrors, stuck
   })
   return api
 }

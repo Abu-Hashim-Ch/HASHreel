@@ -110,6 +110,8 @@ jobs:
           # The test material outside the checkout (scripts/e2e/harness-paths.mjs).
           # (Here, not on the job: GitHub knows `runner` only inside a step.)
           SNIPP_TESTDATA: ${{ runner.temp }}/testdata
+          # A page that freezes: the log says which functions it was in.
+          SNIPP_E2E_DEBUGGER: '1'
         run: |
           mkdir -p "$SNIPP_TESTDATA"
           if [ "$RUNNER_OS" = "Linux" ]; then

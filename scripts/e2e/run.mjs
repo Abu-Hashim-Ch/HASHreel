@@ -144,6 +144,8 @@ async function runScenarios(round) {
         // screenshot needs: none then.)
         if (!err?.timedOut) {
           try { await app.cdp.shot(join(OUT, `HATA-${s.name.replace(/[^\w.-]+/g, '_')}.png`)) } catch { /* window gone */ }
+        } else {
+          try { console.log(`${s.name}: ${await app.cdp.stuck()}\nthe app's last lines:\n${app.log().split('\n').slice(-25).join('\n')}`) } catch { /* window gone */ }
         }
         // A broken window must not break the next scenario.
         await relaunch()
