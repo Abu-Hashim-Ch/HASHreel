@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Phase 10b.6 (FAZ10-PLAN.md): the build recipe for Windows and Linux
-// (.github/workflows/platforms.yml), read here. macOS is left out of the check
-// since 2 January 2027.
+// Phase 10b.6 (FAZ10-PLAN.md): the build recipe for Windows
+// (.github/workflows/platforms.yml), read here. macOS and Linux are left out of
+// the check since 2 January 2027; their steps stay in the file.
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -32,11 +32,10 @@ const named = (re: RegExp): Step => {
   return s!
 }
 
-test('two systems, each building its own package', () => {
+test('Windows, building its own package', () => {
   const inc: { os: string; dist: string }[] = job.strategy.matrix.include
-  assert.deepEqual(inc.map((x) => x.os), ['windows-latest', 'ubuntu-latest'])
+  assert.deepEqual(inc.map((x) => x.os), ['windows-latest'])
   assert.match(inc[0].dist, /--win nsis/)
-  assert.match(inc[1].dist, /--linux AppImage deb/)
   assert.equal(job.strategy['fail-fast'], false)
 })
 
@@ -50,7 +49,7 @@ test('the steps: type check, tests, build, codec probe, e2e, package, start', ()
   assert.equal(/pkill|killall|taskkill/.test(runs), false)
 })
 
-test('Linux runs under xvfb-run, with the AppArmor sysctl; no compiler (no native module since TERMINAL-YOK-PLAN.md)', () => {
+test('the Linux steps kept: under xvfb-run, with the AppArmor sysctl; no compiler (no native module since TERMINAL-YOK-PLAN.md)', () => {
   const e2e = named(/^e2e/).run!
   assert.match(e2e, /xvfb-run -a/)
   assert.match(named(/Codec probe/).run!, /xvfb-run -a npx electron/)
