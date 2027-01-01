@@ -8,15 +8,16 @@ import test from 'node:test'
 import { filterRecentEntries, isSafeOutput } from '../main/security'
 import { PROJECT_FILE } from '../main/project-scan'
 import { PROJECT_EXT } from '../shared/product'
+import { windowsRules } from './windows-rules'
 
-test('the new and the old project types are both project files', () => {
+test('the new and the old project types are both project files', windowsRules(() => {
   assert.equal(PROJECT_EXT, 'hashreel')
   for (const ext of ['hashreel', 'HASHREEL', 'snipp', 'autocut']) {
     assert.match(`film.${ext}`, PROJECT_FILE)
     assert.equal(isSafeOutput(`C:\\Work\\film.${ext}`), true, ext)
     assert.equal(filterRecentEntries([{ path: `C:\\Work\\film.${ext}` }], () => true)?.length, 1, ext)
   }
-})
+}))
 
 test('no check in the app knows .snipp and forgets .hashreel', () => {
   const root = join(process.cwd(), 'src')

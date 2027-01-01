@@ -76,7 +76,8 @@ test('D3: versions only for the open project\'s own anim\\<name>; another folder
     assert.equal(keep(elsewhere, proj), null, 'outside the project')
     assert.equal(keep(elsewhere), null, 'no project named')
     assert.equal(keep(own, null), null, 'an unsaved project keeps no versions')
-    const k = keep(own, proj.toUpperCase())
+    // (Windows takes either case for the same file; Linux and macOS's rules keep it.)
+    const k = keep(own, process.platform === 'win32' ? proj.toUpperCase() : proj)
     assert.ok(k, 'the project\'s own folder (the path compared, not the name)')
     // A folder of the user's that is not the project's: nothing written into it.
     writeFileSync(path.join(elsewhere, 'index.html'), 'b')

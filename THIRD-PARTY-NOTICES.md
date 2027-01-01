@@ -142,7 +142,7 @@ Every package `package-lock.json` installs for production (93), made by `scripts
 | @img/sharp-webcontainers-wasm32 | 0.35.4 | Apache-2.0 | https://www.npmjs.com/package/@img/sharp-webcontainers-wasm32 (platform package; not installed on Windows x64) |
 | @img/sharp-win32-arm64 | 0.35.4 | Apache-2.0 AND LGPL-3.0-or-later | https://www.npmjs.com/package/@img/sharp-win32-arm64 (platform package; not installed on Windows x64) |
 | @img/sharp-win32-ia32 | 0.35.4 | Apache-2.0 AND LGPL-3.0-or-later | https://www.npmjs.com/package/@img/sharp-win32-ia32 (platform package; not installed on Windows x64) |
-| @img/sharp-win32-x64 | 0.35.4 | Apache-2.0 AND LGPL-3.0-or-later | https://github.com/lovell/sharp |
+| @img/sharp-win32-x64 | 0.35.4 | Apache-2.0 AND LGPL-3.0-or-later | https://www.npmjs.com/package/@img/sharp-win32-x64 |
 | @isaacs/fs-minipass | 4.0.1 | ISC | https://github.com/npm/fs-minipass |
 | @mediabunny/mp3-encoder | 1.50.8 | MPL-2.0 | https://github.com/Vanilagy/mediabunny |
 | @protobufjs/aspromise | 1.1.2 | BSD-3-Clause | https://github.com/dcodeIO/protobuf.js |

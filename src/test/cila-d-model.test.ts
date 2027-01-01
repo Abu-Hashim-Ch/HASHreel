@@ -22,6 +22,7 @@ import { STRINGS_3C } from '../renderer/src/ui/strings-3c'
 import { STRINGS_3C3 } from '../renderer/src/ui/strings-3c3'
 import { STRINGS_CILA_D } from '../renderer/src/ui/strings-cila-d'
 import type { Clip, Project } from '../renderer/src/types'
+import { windowsRules } from './windows-rules'
 
 type S = EditorState
 const s = (): S => useStore.getState()
@@ -208,7 +209,7 @@ test('paste attributes carries the LUT’s intensity, the colour dials and the f
 
 // ---- the project's LUT files -----------------------------------------------------------
 
-test('a LUT file is an asset of the project: one undo step, its relative path with each save, kept through the file', () => {
+test('a LUT file is an asset of the project: one undo step, its relative path with each save, kept through the file', windowsRules(() => {
   start(12)
   const past0 = s().past.length
   s().addProjectLut({ name: 'Kodak', path: 'D:\\Film\\proj\\luts\\Kodak.cube', size: 1234, mtime: 99 }, 'cb')
@@ -238,7 +239,7 @@ test('a LUT file is an asset of the project: one undo step, its relative path wi
   const back = parseProjectFile(JSON.stringify(saved))
   assert.deepEqual(back.luts, [{ name: 'Kodak', path: 'D:\\Film\\proj\\luts\\Kodak.cube', size: 1234, mtime: 99, relPath: 'luts/Kodak.cube' }])
   assert.equal(back.clips.cb.lut, 'Kodak')
-})
+}))
 
 test('a project file from before: read and written with none of the new fields', () => {
   const p = fixture()

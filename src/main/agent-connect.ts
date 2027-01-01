@@ -49,10 +49,10 @@ export function knownDirs(env: Record<string, string | undefined>, platform: str
   if (platform !== 'win32') return posixKnownDirs(env, platform)
   const home = env.USERPROFILE ?? env.HOME ?? ''
   const out: string[] = []
-  if (env.APPDATA) out.push(path.join(env.APPDATA, 'npm'))
-  if (home) out.push(path.join(home, '.local', 'bin'), path.join(home, '.claude', 'local'), path.join(home, '.codex', 'bin'))
-  if (home) out.push(path.join(home, '.opencode', 'bin'), path.join(home, 'scoop', 'shims'))
-  if (env.LOCALAPPDATA) out.push(path.join(env.LOCALAPPDATA, 'Programs', 'claude'), path.join(env.LOCALAPPDATA, 'Programs', 'codex'), path.join(env.LOCALAPPDATA, 'Microsoft', 'WinGet', 'Links'), path.join(env.LOCALAPPDATA, 'agy', 'bin'))
+  if (env.APPDATA) out.push(path.win32.join(env.APPDATA, 'npm'))
+  if (home) out.push(path.win32.join(home, '.local', 'bin'), path.win32.join(home, '.claude', 'local'), path.win32.join(home, '.codex', 'bin'))
+  if (home) out.push(path.win32.join(home, '.opencode', 'bin'), path.win32.join(home, 'scoop', 'shims'))
+  if (env.LOCALAPPDATA) out.push(path.win32.join(env.LOCALAPPDATA, 'Programs', 'claude'), path.win32.join(env.LOCALAPPDATA, 'Programs', 'codex'), path.win32.join(env.LOCALAPPDATA, 'Microsoft', 'WinGet', 'Links'), path.win32.join(env.LOCALAPPDATA, 'agy', 'bin'))
   return out
 }
 
@@ -116,9 +116,8 @@ function posixKnownDirs(env: Record<string, string | undefined>, platform: strin
 export function findAgents(env: Record<string, string | undefined>, exists: (p: string) => boolean, platform = process.platform, readlink?: (p: string) => string | null, listDir?: (p: string) => string[]): AgentFound[] {
   const sep = platform === 'win32' ? ';' : ':'
   const dirs = [...(env.PATH ?? env.Path ?? '').split(sep).filter(Boolean), ...knownDirs(env, platform), ...(readlink ? codexAppDirs(env, readlink, platform) : []), ...(listDir ? codexBinDirs(env, listDir, platform) : [])]
-  // (Windows: path.join as before; a POSIX platform's paths joined with '/'
-  // wherever the tests run.)
-  const join = platform === 'win32' ? path.join : path.posix.join
+  // (Each platform's paths joined its own way, wherever the tests run.)
+  const join = platform === 'win32' ? path.win32.join : path.posix.join
   const exts = platform === 'win32' ? ['.exe', '.cmd', '.bat'] : ['']
   const found: AgentFound[] = []
   for (const id of AGENT_IDS) {

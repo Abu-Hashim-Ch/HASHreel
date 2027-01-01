@@ -23,6 +23,7 @@ import {
   type RecentRecord
 } from '../main/recents-store'
 import { scanForProjects, skipDir } from '../main/project-scan'
+import { windowsRules } from './windows-rules'
 
 const tmp = (): string => mkdtempSync(path.join(tmpdir(), 'snipp-recents-test-'))
 
@@ -49,16 +50,16 @@ const project = (name: string, extra: Record<string, unknown> = {}): string =>
     ...extra
   })
 
-test('one entry per file: case and slashes do not make a second one', () => {
+test('one entry per file: case and slashes do not make a second one', windowsRules(() => {
   assert.equal(recentKey('C:/Users/A/Film.snipp'), recentKey('c:\\users\\a\\FILM.snipp'))
   const list = mergeRecents([rec('C:\\A\\film.snipp', 1, { thumbnail: 'data:image/jpeg;base64,AA' })], [rec('c:/a/FILM.snipp', 5)])
   assert.equal(list.length, 1)
   assert.equal(list[0].lastOpened, 5)
   // A save without a fresh picture keeps the old one.
   assert.equal(list[0].thumbnail, 'data:image/jpeg;base64,AA')
-})
+}))
 
-test('touch moves to the top; fill adds only what is not listed', () => {
+test('touch moves to the top; fill adds only what is not listed', windowsRules(() => {
   const base = [rec('C:\\a.snipp', 30), rec('C:\\b.snipp', 20)]
   const touched = mergeRecents(base, [rec('C:\\b.snipp', 40)], 'touch')
   assert.deepEqual(touched.map((e) => e.path), ['C:\\b.snipp', 'C:\\a.snipp'])
@@ -69,7 +70,7 @@ test('touch moves to the top; fill adds only what is not listed', () => {
   const renamed = renameRecentPath(filled, 'C:\\a.snipp', 'C:\\new name.snipp', 'new name')
   assert.equal(renamed[0].path, 'C:\\new name.snipp')
   assert.equal(renamed[0].name, 'new name')
-})
+}))
 
 test('pictures are kept for the newest entries only, entries are not dropped', () => {
   const many = Array.from({ length: THUMBS_MAX + 15 }, (_, i) => rec(`C:\\p\\${i}.snipp`, 1000 - i, { thumbnail: 'data:image/jpeg;base64,AA' }))
@@ -79,7 +80,7 @@ test('pictures are kept for the newest entries only, entries are not dropped', (
   assert.ok(list[0].thumbnail && !list[list.length - 1].thumbnail)
 })
 
-test('an entry must be a local project path; anything else is not taken', () => {
+test('an entry must be a local project path; anything else is not taken', windowsRules(() => {
   for (const p of ['\\\\server\\share\\x.snipp', 'relative.snipp', 'C:\\x.exe', 'C:\\x.snipp:stream', 42]) assert.equal(cleanRecent({ path: p }), null, String(p))
   const e = cleanRecent({ path: 'C:/Users/T/Film.snipp', name: '', width: 'x', thumbnail: 'javascript:alert(1)', extra: 1 })
   assert.ok(e)
@@ -88,9 +89,9 @@ test('an entry must be a local project path; anything else is not taken', () => 
   assert.equal(e.width, 1920)
   assert.equal(e.thumbnail, undefined)
   assert.equal((e as unknown as Record<string, unknown>).extra, undefined)
-})
+}))
 
-test('changes from many writers at once all land (no write over another)', async () => {
+test('changes from many writers at once all land (no write over another)', windowsRules(async () => {
   const dir = tmp()
   try {
     const file = path.join(dir, 'recents.json')
@@ -108,9 +109,9 @@ test('changes from many writers at once all land (no write over another)', async
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
-})
+}))
 
-test('a list that cannot be read is not written over; a broken one is kept aside', async () => {
+test('a list that cannot be read is not written over; a broken one is kept aside', windowsRules(async () => {
   const dir = tmp()
   try {
     // Unreadable (a folder where the file should be): nothing is written.
@@ -139,9 +140,9 @@ test('a list that cannot be read is not written over; a broken one is kept aside
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
-})
+}))
 
-test('entries whose file is gone stay listed (a drive may just be disconnected)', async () => {
+test('entries whose file is gone stay listed (a drive may just be disconnected)', windowsRules(async () => {
   const dir = tmp()
   try {
     const file = path.join(dir, 'recents.json')
@@ -151,9 +152,9 @@ test('entries whose file is gone stay listed (a drive may just be disconnected)'
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
-})
+}))
 
-test('a project file read for its entry: its name, frame, length and media size', () => {
+test('a project file read for its entry: its name, frame, length and media size', windowsRules(() => {
   const e = summarizeProject(project('Moon', { stage: { enabled: true, events: [{ at: 50, dur: 2 }] } }), 'C:\\Films\\moon.snipp', 123)
   assert.ok(e)
   assert.equal(e.name, 'Moon')
@@ -168,7 +169,7 @@ test('a project file read for its entry: its name, frame, length and media size'
   assert.equal(summarizeProject(project('Untitled'), 'C:\\Films\\moon-same-face-v2.snipp', 1)?.name, 'moon-same-face-v2')
   assert.equal(summarizeProject('{"hello": 1}', 'C:\\x.snipp', 1), null)
   assert.equal(summarizeProject('not json', 'C:\\x.snipp', 1), null)
-})
+}))
 
 test('Find projects: the picked folders, without node_modules, release, .git, hidden or system folders, links or recovery files', async () => {
   const dir = tmp()
@@ -225,7 +226,7 @@ test('Find projects: the picked folders, without node_modules, release, .git, hi
   }
 })
 
-test('the inbox: taken in once, and a project the user removed does not come back', async () => {
+test('the inbox: taken in once, and a project the user removed does not come back', windowsRules(async () => {
   const dir = tmp()
   try {
     const inbox = path.join(dir, 'inbox')
@@ -249,7 +250,7 @@ test('the inbox: taken in once, and a project the user removed does not come bac
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
-})
+}))
 
 test('registering saved films: a safe merge into the list and one inbox file', async () => {
   const dir = tmp()
@@ -260,7 +261,9 @@ test('registering saved films: a safe merge into the list and one inbox file', a
     writeFileSync(a, project('Untitled'))
     writeFileSync(path.join(films, 'notes.snipp'), 'not a project')
     const file = path.join(dir, 'recents.json')
-    writeFileSync(file, JSON.stringify([rec('C:\\Users\\T\\Desktop\\other.snipp', 5, { thumbnail: 'data:image/jpeg;base64,AA' })]))
+    // (Real files: this computer's own path rules, so the other entry too.)
+    const other = path.join(dir, 'Desktop', 'other.snipp')
+    writeFileSync(file, JSON.stringify([rec(other, 5, { thumbnail: 'data:image/jpeg;base64,AA' })]))
     const r = await registerProjects([a, path.join(films, 'notes.snipp'), path.join(films, 'missing.snipp')], {
       recentsFile: file,
       inboxDir: path.join(dir, 'inbox')
@@ -270,7 +273,7 @@ test('registering saved films: a safe merge into the list and one inbox file', a
     assert.equal(r.listWritten, true)
     const list = (await readRecentsFile(file)).list
     assert.equal(list.length, 3)
-    assert.ok(list.some((e) => e.path === 'C:\\Users\\T\\Desktop\\other.snipp' && e.thumbnail))
+    assert.ok(list.some((e) => e.path === other && e.thumbnail))
     assert.equal(list.find((e) => e.path === a)?.name, 'moon-same-face-v2')
     assert.ok(r.inboxFile && existsSync(r.inboxFile))
   } finally {

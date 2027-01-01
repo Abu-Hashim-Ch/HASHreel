@@ -48,15 +48,19 @@ function repoOf(pkgJson) {
 }
 
 /** The production packages of the lock file: name, version, licence, source,
- *  whether this checkout has it installed (platform-only packages may not be). */
+ *  whether Windows x64 installs it (platform-only packages may not be). */
 export function productionPackages(lock = JSON.parse(readFileSync(join(APP, 'package-lock.json'), 'utf8'))) {
   const out = []
   for (const [key, v] of Object.entries(lock.packages ?? {})) {
     if (!key || v.dev || v.link) continue
     const name = v.name ?? key.replace(/^.*node_modules\//, '')
     const dir = join(APP, key)
-    const installed = existsSync(join(dir, 'package.json'))
-    const pj = installed ? JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) : null
+    const here = existsSync(join(dir, 'package.json'))
+    // A package for some systems only is described the same wherever this runs:
+    // installed or not as on Windows x64, its source npm's page.
+    const limited = !!v.optional && !!(v.os || v.cpu)
+    const installed = limited ? (v.os ?? ['win32']).includes('win32') && (v.cpu ?? ['x64']).includes('x64') : here
+    const pj = here && !limited ? JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) : null
     const license = v.license ?? (typeof pj?.license === 'string' ? pj.license : pj?.license?.type) ?? null
     out.push({ name, version: v.version ?? '', license, source: repoOf(pj) || `https://www.npmjs.com/package/${name}`, installed, optional: !!v.optional })
   }

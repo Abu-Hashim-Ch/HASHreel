@@ -18,6 +18,7 @@ import { openProjectByPath, serializeProject, setLastProjectPath } from '../rend
 import { relinkTheRest, type PickedFile, type RelinkDeps } from '../renderer/src/media/relink'
 import { useStore } from '../renderer/src/state/store'
 import type { Asset } from '../renderer/src/types'
+import { windowsRules } from './windows-rules'
 
 const isMedia = (p: string): boolean => /\.(mp4|wav|png)$/i.test(p)
 const root = (): string => mkdtempSync(path.join(tmpdir(), 'snipp-portable-'))
@@ -65,7 +66,7 @@ test('a moved folder with Turkish letters and a path longer than 260 characters'
   assert.equal(found?.path, path.join(moved, 'media', 'konuşma çekimi.mp4'))
 })
 
-test('withRelativePaths: written beside every absolute path; none for another drive; a stale one removed; other text untouched', () => {
+test('withRelativePaths: written beside every absolute path; none for another drive; a stale one removed; other text untouched', windowsRules(() => {
   const json = JSON.stringify({ version: 1, assets: [
     { id: 'a', path: 'D:\\Film\\proj\\media\\a.mp4' },
     { id: 'b', path: 'D:\\Film\\shared\\b.wav' },
@@ -76,7 +77,7 @@ test('withRelativePaths: written beside every absolute path; none for another dr
   assert.deepEqual(out.assets.map((a: { relPath?: string }) => a.relPath ?? null), ['media/a.mp4', '../shared/b.wav', null, 'films/intro'])
   assert.equal(withRelativePaths('not json', 'D:\\x.snipp'), 'not json')
   assert.equal(withRelativePaths('{"a":1}', 'D:\\x.snipp'), '{"a":1}')
-})
+}))
 
 test('findInFolder: only plain file names, only media', async () => {
   const r = root()

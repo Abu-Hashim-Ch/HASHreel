@@ -69,7 +69,10 @@ export async function locateMedia(asset: { path?: unknown; relPath?: unknown; si
   const tries: [string, MediaFound['via']][] = []
   const rel = typeof asset.relPath === 'string' && asset.relPath && asset.relPath.length <= 4096 && !pathApi().isAbsolute(asset.relPath) ? asset.relPath : null
   if (rel) tries.push([pathApi().join(dir, rel), 'rel'])
-  const base = abs ? pathApi().basename(abs) : rel ? pathApi().basename(rel) : ''
+  // (A project made on Windows, opened on macOS or Linux: its C:\… path is no
+  // path here, but it still names the file.)
+  const made = !abs && currentPlatform() !== 'win32' && isLocalFilePath(asset.path, 'win32') ? pathApi('win32').basename(asset.path) : ''
+  const base = abs ? pathApi().basename(abs) : made ? made : rel ? pathApi().basename(rel) : ''
   if (base) tries.push([pathApi().join(dir, 'media', base), 'name'], [pathApi().join(dir, base), 'name'])
   for (const [p, via] of tries) {
     const found = await fileAt(p, o, via)

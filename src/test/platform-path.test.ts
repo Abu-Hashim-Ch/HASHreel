@@ -11,7 +11,7 @@ import test from 'node:test'
 import { currentPlatform, foldKey, isInside, isLocalFilePath, pathApi, pathKey, setPlatformForTests, type Platform } from '../main/platform-path'
 import { cleanRecent, isLocalFilePath as recentsLocal, mergeRecents, pathRoot, recentKey, removeRecentPath, renameRecentPath, setRecentsPlatformForTests, type RecentRecord } from '../main/recents-store'
 import { filmPathFor, FilmRegistry, isInside as filmInside } from '../main/codefilm'
-import { relativeMediaPath } from '../main/project-media'
+import { locateMedia, relativeMediaPath } from '../main/project-media'
 import { codeFilmMix } from '../renderer/src/state/store'
 import { defaultProject, type Asset } from '../renderer/src/types'
 
@@ -181,4 +181,21 @@ test('a code film\'s sound is found by its path with either separator (P6)', () 
   const winMix = { ...mix, id: 'm2', path: 'C:\\Films\\f\\audio\\mix.wav' } as Asset
   p.assets.push(win, winMix)
   assert.equal(codeFilmMix(p, win)?.id, 'm2')
+})
+
+test('a project made on Windows and opened on Linux or macOS: its media is found by name beside it, when the size confirms it', async () => {
+  const disk: Record<string, number> = { '/home/u/proj/media/a.mp4': 5, '/home/u/proj/b.mp4': 7 }
+  const stat = async (p: string): Promise<{ isFile(): boolean; size: number; mtimeMs: number } | null> => (p in disk ? { isFile: () => true, size: disk[p], mtimeMs: 1 } : null)
+  for (const platform of ['linux', 'darwin'] as const) {
+    setPlatformForTests(platform)
+    try {
+      const at = async (path: string, size: number): Promise<string | undefined> => (await locateMedia({ path, size }, '/home/u/proj/p.snipp', { stat }))?.path
+      assert.equal(await at('D:\\Film\\a.mp4', 5), '/home/u/proj/media/a.mp4')
+      assert.equal(await at('D:/Film/b.mp4', 7), '/home/u/proj/b.mp4')
+      assert.equal(await at('D:\\Film\\a.mp4', 6), undefined, 'another size: not taken')
+      assert.equal(await at('\\\\server\\share\\a.mp4', 5), undefined, 'a network path: not its name either')
+    } finally {
+      setPlatformForTests(null)
+    }
+  }
 })

@@ -13,10 +13,11 @@ import { arrive, clearPlan, forget, gridAfter, markOld, newPlan, noteAsked, pick
 import { codeFilmMix, useStore } from '../renderer/src/state/store'
 import { defaultProject, isPictureAsset, type Asset, type Project } from '../renderer/src/types'
 import { preflight } from '../renderer/src/export/preflight'
+import { windowsRules } from './windows-rules'
 
 const ROOT = 'C:\\Films\\videohub'
 
-test('a snippfilm path stays inside its film folder', () => {
+test('a snippfilm path stays inside its film folder', windowsRules(() => {
   assert.equal(filmPathFor(ROOT, '/'), 'C:\\Films\\videohub\\index.html')
   assert.equal(filmPathFor(ROOT, '/index.html'), 'C:\\Films\\videohub\\index.html')
   assert.equal(filmPathFor(ROOT, '/img/notes/n01.jpg'), 'C:\\Films\\videohub\\img\\notes\\n01.jpg')
@@ -27,7 +28,7 @@ test('a snippfilm path stays inside its film folder', () => {
   // A sibling folder whose name starts the same is outside.
   assert.equal(isInside(ROOT, 'C:\\Films\\videohub2\\x.js'), false)
   assert.equal(isInside(ROOT, 'C:\\Films\\VideoHub\\x.js'), true)
-})
+}))
 
 test('film files get the types a web page needs', () => {
   assert.match(filmMime('a.js'), /javascript/)
@@ -37,7 +38,7 @@ test('film files get the types a web page needs', () => {
   assert.equal(filmMime('x.unknown'), 'application/octet-stream')
 })
 
-test('a film host is 16 hex characters, and the registry keeps one id per folder', () => {
+test('a film host is 16 hex characters, and the registry keeps one id per folder', windowsRules(() => {
   assert.equal(isFilmHost('0123456789abcdef'), true)
   assert.equal(isFilmHost('0123456789ABCDEF'), false)
   assert.equal(isFilmHost('evil.example'), false)
@@ -48,7 +49,7 @@ test('a film host is 16 hex characters, and the registry keeps one id per folder
   assert.equal(reg.root(id), ROOT)
   assert.notEqual(reg.idFor('C:\\Films\\other'), id)
   assert.equal(reg.root('ffffffffffffffff'), undefined)
-})
+}))
 
 test('the firewall lets a film folder through and nothing that looks like one', () => {
   assert.equal(isAllowedAppRequest('snippfilm://0123456789abcdef/index.html'), true)
@@ -90,13 +91,13 @@ test('changes outside a film\'s code and sound are not reloads', () => {
   for (const f of ['s1_hub.js', 'img/notes/n01.jpg', 'audio/mix.wav', 'index.html', 'cues.json']) assert.equal(ignoredChange(f), false, f)
 })
 
-test('VideoHub hands a film over on the command line; its project sits beside it', () => {
+test('VideoHub hands a film over on the command line; its project sits beside it', windowsRules(() => {
   assert.equal(filmFolderArg(['Snipp.exe', '--code-film=C:\\films\\videohub']), 'C:\\films\\videohub')
   assert.equal(filmFolderArg(['Snipp.exe', '--code-film', '"C:\\a b\\film"']), 'C:\\a b\\film')
   assert.equal(filmFolderArg(['Snipp.exe', 'C:\\x.snipp']), null)
   assert.equal(filmFolderArg(['Snipp.exe', '--code-film=']), null)
   assert.equal(filmProjectPath('C:\\films\\videohub'), 'C:\\films\\videohub\\snipp\\videohub.snipp')
-})
+}))
 
 test('the host page reads a film\'s size as VideoHub does', () => {
   // (A canvas's box is its size in CSS pixels: phase 5a.)

@@ -79,12 +79,15 @@ jobs:
 
       - name: Codec probe (what WebCodecs offers on this system)
         shell: bash
+        timeout-minutes: 5
         run: |
+          # (A page from a file: a data: page is no secure context and has no WebCodecs.)
+          echo '<!doctype html><p>probe' > "$RUNNER_TEMP/probe.html"
           cat > "$RUNNER_TEMP/probe.cjs" <<'EOF'
           const { app, BrowserWindow } = require('electron')
           app.whenReady().then(async () => {
             const w = new BrowserWindow({ show: false })
-            await w.loadURL('data:text/html,<p>probe')
+            await w.loadFile(require('path').join(__dirname, 'probe.html'))
             const r = await w.webContents.executeJavaScript(`(async () => {
               const v = async (codec) => (await VideoEncoder.isConfigSupported({ codec, width: 1920, height: 1080, bitrate: 8e6, framerate: 30 })).supported
               const a = async (codec) => (await AudioEncoder.isConfigSupported({ codec, sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 })).supported
@@ -94,6 +97,9 @@ jobs:
             })()`)
             console.log('CODEC-PROBE', process.platform, process.arch, JSON.stringify(r))
             app.quit()
+          }).catch((e) => {
+            console.error('CODEC-PROBE failed', e)
+            app.exit(1)
           })
           EOF
           if [ "$RUNNER_OS" = "Linux" ]; then xvfb-run -a npx electron "$RUNNER_TEMP/probe.cjs"; else npx electron "$RUNNER_TEMP/probe.cjs"; fi

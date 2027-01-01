@@ -139,15 +139,22 @@ export function scanFile(file: string, text?: string): Finding[] {
 export function importCaseMismatch(file: string, spec: string): string | null {
   const base = resolve(ROOT, dirname(file), spec.split('?')[0])
   const tries = [base, ...['.ts', '.tsx', '.mjs', '.js', '.json', '.css'].map((e) => base + e), ...['index.ts', 'index.tsx'].map((i) => join(base, i))]
-  const hit = tries.find((p) => existsSync(p) && statSync(p).isFile())
-  if (!hit) return null
-  // Walk up from the file, comparing each part with its folder's listing.
-  const rel = relative(ROOT, hit).split(/[\\/]/)
-  let dir = ROOT
-  for (const part of rel) {
-    const names = readdirSync(dir)
-    if (!names.includes(part)) return names.find((x) => x.toLowerCase() === part.toLowerCase()) ?? part
-    dir = join(dir, part)
+  for (const p of tries) {
+    // Down from the root, each part looked up in its folder's listing without
+    // regard to case: a wrong spelling is found on a case-sensitive disk too.
+    let dir = ROOT
+    let wrong: string | null = null
+    for (const part of relative(ROOT, p).split(/[\\/]/)) {
+      const names = existsSync(dir) && statSync(dir).isDirectory() ? readdirSync(dir) : []
+      const name = names.includes(part) ? part : names.find((x) => x.toLowerCase() === part.toLowerCase())
+      if (name === undefined) {
+        dir = ''
+        break
+      }
+      if (name !== part) wrong ??= name
+      dir = join(dir, name)
+    }
+    if (dir && statSync(dir).isFile()) return wrong
   }
   return null
 }
