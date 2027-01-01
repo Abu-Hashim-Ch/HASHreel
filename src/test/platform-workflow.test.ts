@@ -74,6 +74,14 @@ test('secrets only through env:, never written into a command; no personal path'
   assert.deepEqual(Object.keys(wf.on).sort(), ['pull_request', 'workflow_dispatch'])
 })
 
+test('the job itself uses only values GitHub allows there (a wrong one makes the whole file invalid)', () => {
+  const used = (v: unknown): string[] => [...JSON.stringify(v ?? '').matchAll(/\$\{\{\s*([a-z]+)[.(]/gi)].map((m) => m[1])
+  // (GitHub docs, "Context availability".)
+  for (const c of used(job.env)) assert.ok(['github', 'needs', 'strategy', 'matrix', 'vars', 'secrets', 'inputs'].includes(c), `job env: ${c}`)
+  for (const c of used(job['runs-on'])) assert.ok(['github', 'needs', 'strategy', 'matrix', 'vars', 'inputs'].includes(c), `runs-on: ${c}`)
+  for (const c of [...used(wf.env), ...used(wf.concurrency)]) assert.ok(['github', 'inputs', 'vars', 'secrets'].includes(c), `workflow: ${c}`)
+})
+
 test('the e2e subset names scenarios that exist and need no outside material', () => {
   const only = new RegExp(job.env.E2E_ONLY)
   const names = readdirSync(join(ROOT, 'scripts', 'e2e', 'scenarios'))
@@ -84,6 +92,6 @@ test('the e2e subset names scenarios that exist and need no outside material', (
   const listed = job.env.E2E_ONLY.replace(/^\^\(|\)\$$/g, '').split('|')
   assert.deepEqual([...picked].sort(), [...listed].sort(), 'every listed scenario exists')
   assert.ok(picked.includes('faz10-export-no-aac'))
-  assert.match(job.env.SNIPP_TESTDATA, /runner\.temp/)
+  assert.match(named(/^e2e/).env!.SNIPP_TESTDATA, /runner\.temp/)
   assert.ok(existsSync(join(ROOT, 'scripts', 'e2e', 'harness-paths.mjs')))
 })

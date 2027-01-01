@@ -39,8 +39,6 @@ jobs:
     env:
       ELECTRON_CACHE: ${{ github.workspace }}/.cache/electron
       ELECTRON_BUILDER_CACHE: ${{ github.workspace }}/.cache/electron-builder
-      # The test material outside the checkout (scripts/e2e/harness-paths.mjs).
-      SNIPP_TESTDATA: ${{ runner.temp }}/testdata
       # e2e scenarios that make their own media with ffmpeg and need no model.
       E2E_ONLY: '^(import-media-to-timeline|edit-split-move-trim-delete-undo|captions-add-and-style|text-edit-delete-range|cut-marks-delete|shapes-add|transition-add|template-insert|save-close-open|legacy-project-opens-as-copy|export-mp4|faz10-export-no-aac|agent-server-tools-v2|candidate-while-playing|run-batch-and-adopt-candidate|ui-kit-keyboard-focus)$'
     steps:
@@ -102,6 +100,10 @@ jobs:
 
       - name: e2e (the scenarios that need no outside material)
         shell: bash
+        env:
+          # The test material outside the checkout (scripts/e2e/harness-paths.mjs).
+          # (Here, not on the job: GitHub knows `runner` only inside a step.)
+          SNIPP_TESTDATA: ${{ runner.temp }}/testdata
         run: |
           mkdir -p "$SNIPP_TESTDATA"
           if [ "$RUNNER_OS" = "Linux" ]; then
