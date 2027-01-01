@@ -150,8 +150,8 @@ async function probe({ c, lib, out, bad }, size, lang) {
   await check('2 near the middle it rests on it exactly; both guides are drawn; the bar steps aside', async () => {
     const q = me(i)
     if (Math.abs(q.posX - 0.5) > 1e-9 || Math.abs(q.posY - 0.5) > 1e-9) return `at ${q.posX}, ${q.posY}`
-    const lime = (px) => px && px[1] > 200 && px[0] > 140 && px[0] < 215 && px[2] < 150
-    if (!lime(guide?.[0]) || !lime(guide?.[1])) return `guide pixels ${JSON.stringify(guide)}`
+    const coral = (px) => px && px[0] > 225 && px[1] > 90 && px[1] < 155 && px[2] > 55 && px[2] < 125 // #FF7A59, the guides' colour
+    if (!coral(guide?.[0]) || !coral(guide?.[1])) return `guide pixels ${JSON.stringify(guide)}`
     if (barMid) return 'the quick bar stayed while dragging'
     return i.bar ? null : 'the quick bar did not come back'
   })
