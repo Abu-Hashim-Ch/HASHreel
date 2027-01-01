@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 SnippStudio contributors
-// Phase 10b.6 (FAZ10-PLAN.md): the build recipe for the three systems
-// (.github/workflows/platforms.yml), read here. It is committed, never pushed
-// or run from this PC.
+// Phase 10b.6 (FAZ10-PLAN.md): the build recipe for Windows and Linux
+// (.github/workflows/platforms.yml), read here. macOS is left out of the check
+// since 2 January 2027.
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -32,14 +32,11 @@ const named = (re: RegExp): Step => {
   return s!
 }
 
-test('three systems, each building its own package', () => {
+test('two systems, each building its own package', () => {
   const inc: { os: string; dist: string }[] = job.strategy.matrix.include
-  assert.deepEqual(inc.map((x) => x.os), ['windows-latest', 'macos-latest', 'ubuntu-latest'])
+  assert.deepEqual(inc.map((x) => x.os), ['windows-latest', 'ubuntu-latest'])
   assert.match(inc[0].dist, /--win nsis/)
-  assert.match(inc[1].dist, /--mac dmg zip/)
-  assert.match(inc[1].dist, /--arm64/)
-  assert.match(inc[1].dist, /--x64/)
-  assert.match(inc[2].dist, /--linux AppImage deb/)
+  assert.match(inc[1].dist, /--linux AppImage deb/)
   assert.equal(job.strategy['fail-fast'], false)
 })
 

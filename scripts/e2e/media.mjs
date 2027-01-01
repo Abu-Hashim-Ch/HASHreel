@@ -29,6 +29,11 @@ export const VOICEOVER = materialDir(TESTDATA, 'voiceover')
 export const E2E_MEDIA = join(TESTDATA, 'e2e')
 export const ffmpegBin = (name) => ffmpegTool(name)
 
+/** The sound of a `seconds` long film at 48 kHz, ended on a whole AAC block (1024
+ *  samples) just before the picture's end: some ffmpeg versions write the last,
+ *  partly filled block at its full length, and the film came out 11 ms longer. */
+const wholeBlocks = (seconds) => ['-af', `atrim=end_sample=${Math.floor((seconds * 48000) / 1024) * 1024}`]
+
 function ff(args) {
   const r = spawnSync(ffmpegBin('ffmpeg'), ['-v', 'error', '-y', ...args], { encoding: 'utf8', windowsHide: true })
   if (r.status !== 0) throw new Error('ffmpeg failed: ' + args.join(' ') + '\n' + r.stderr)
@@ -71,11 +76,11 @@ export function makeE2eMedia(force = false) {
   const talk = join(d, 'talk.mp4')
   if (force || !existsSync(talk)) {
     const on = SPEECH.map(([a, b]) => `between(t,${a},${b})`).join('+')
-    ff(['-f', 'lavfi', '-i', 'testsrc2=size=640x360:rate=30:duration=12', '-f', 'lavfi', '-i', `aevalsrc='0.35*sin(2*PI*220*t)*(0.6+0.4*sin(2*PI*4*t))*(${on})':s=48000:d=12`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-shortest', talk])
+    ff(['-f', 'lavfi', '-i', 'testsrc2=size=640x360:rate=30:duration=12', '-f', 'lavfi', '-i', `aevalsrc='0.35*sin(2*PI*220*t)*(0.6+0.4*sin(2*PI*4*t))*(${on})':s=48000:d=12`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', ...wholeBlocks(12), talk])
   }
   const other = join(d, 'other.mp4')
   if (force || !existsSync(other)) {
-    ff(['-f', 'lavfi', '-i', 'smptebars=size=640x360:rate=30:duration=6', '-f', 'lavfi', '-i', 'sine=frequency=330:sample_rate=48000:duration=6', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-shortest', other])
+    ff(['-f', 'lavfi', '-i', 'smptebars=size=640x360:rate=30:duration=6', '-f', 'lavfi', '-i', 'sine=frequency=330:sample_rate=48000:duration=6', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', ...wholeBlocks(6), other])
   }
   for (let i = 1; i <= 6; i++) {
     const f = join(d, 'numbered', `${i}.png`)
@@ -107,7 +112,7 @@ export function makeE2eMedia(force = false) {
   const talk1080 = join(d, 'talk1080.mp4')
   if (force || !existsSync(talk1080)) {
     const on = SPEECH.map(([a, b]) => `between(t,${a},${b})`).join('+')
-    ff(['-f', 'lavfi', '-i', 'testsrc2=size=1920x1080:rate=30:duration=12', '-f', 'lavfi', '-i', `aevalsrc='0.35*sin(2*PI*220*t)*(0.6+0.4*sin(2*PI*4*t))*(${on})':s=48000:d=12`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '32', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-shortest', talk1080])
+    ff(['-f', 'lavfi', '-i', 'testsrc2=size=1920x1080:rate=30:duration=12', '-f', 'lavfi', '-i', `aevalsrc='0.35*sin(2*PI*220*t)*(0.6+0.4*sin(2*PI*4*t))*(${on})':s=48000:d=12`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '32', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', ...wholeBlocks(12), talk1080])
   }
   // Phase 5b: a VP9 WebM with an alpha channel. Transparent, an opaque blue
   // square whose left edge is at x = 22 + 2 × (frame number from 0; the

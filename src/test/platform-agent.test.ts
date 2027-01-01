@@ -13,10 +13,10 @@ test('knownDirs: Windows as before; macOS and Linux their own places, absolute o
   const winEnv = { APPDATA: 'C:\\Users\\u\\AppData\\Roaming', LOCALAPPDATA: 'C:\\Users\\u\\AppData\\Local', USERPROFILE: 'C:\\Users\\u' }
   const home = 'C:\\Users\\u'
   assert.deepEqual(knownDirs(winEnv, 'win32'), [
-    path.join(winEnv.APPDATA, 'npm'),
-    path.join(home, '.local', 'bin'), path.join(home, '.claude', 'local'), path.join(home, '.codex', 'bin'),
-    path.join(home, '.opencode', 'bin'), path.join(home, 'scoop', 'shims'),
-    path.join(winEnv.LOCALAPPDATA, 'Programs', 'claude'), path.join(winEnv.LOCALAPPDATA, 'Programs', 'codex'), path.join(winEnv.LOCALAPPDATA, 'Microsoft', 'WinGet', 'Links'), path.join(winEnv.LOCALAPPDATA, 'agy', 'bin')
+    path.win32.join(winEnv.APPDATA, 'npm'),
+    path.win32.join(home, '.local', 'bin'), path.win32.join(home, '.claude', 'local'), path.win32.join(home, '.codex', 'bin'),
+    path.win32.join(home, '.opencode', 'bin'), path.win32.join(home, 'scoop', 'shims'),
+    path.win32.join(winEnv.LOCALAPPDATA, 'Programs', 'claude'), path.win32.join(winEnv.LOCALAPPDATA, 'Programs', 'codex'), path.win32.join(winEnv.LOCALAPPDATA, 'Microsoft', 'WinGet', 'Links'), path.win32.join(winEnv.LOCALAPPDATA, 'agy', 'bin')
   ])
   const mac = knownDirs({ HOME: '/Users/a' }, 'darwin')
   for (const d of ['/Users/a/.local/bin', '/Users/a/.claude/local', '/Users/a/.npm-global/bin', '/opt/homebrew/bin', '/usr/local/bin']) assert.ok(mac.includes(d), d)

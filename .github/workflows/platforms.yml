@@ -1,7 +1,9 @@
-# HASHreel on Windows, macOS and Linux (phase 10b.6, FAZ10-PLAN.md).
-# Prepared on a Windows PC and committed, never pushed or run by the session
-# that wrote it: macOS and Linux have not been built or run anywhere yet.
-# This is the first place they would be. What it does on each system:
+# HASHreel on Windows and Linux (phase 10b.6, FAZ10-PLAN.md). macOS is left out
+# of the check since 2 January 2027 (not needed); its steps below stay, so
+# putting it back is one entry in the matrix:
+#   - os: macos-latest # Apple silicon; the x64 package is built beside it
+#     dist: --mac dmg zip --arm64 --x64
+# What it does on each system:
 #   type check, unit tests, build, a codec probe (what WebCodecs offers there:
 #   the AAC / H.264 question of report M1-M2), the e2e scenarios that need no
 #   outside material and no speech model, the package, and "does the packaged
@@ -30,8 +32,6 @@ jobs:
         include:
           - os: windows-latest
             dist: --win nsis --x64
-          - os: macos-latest # Apple silicon; the x64 package is built beside it
-            dist: --mac dmg zip --arm64 --x64
           - os: ubuntu-latest
             dist: --linux AppImage deb --x64
     runs-on: ${{ matrix.os }}

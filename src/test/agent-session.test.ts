@@ -16,12 +16,12 @@ const win = (p: string): string => p.replace(/\//g, '\\')
 
 test('agents are found in PATH first, then the known install places; Claude Code before Codex', () => {
   const env = { PATH: 'C:\\Windows;C:\\tools', APPDATA: 'C:\\Users\\u\\AppData\\Roaming', USERPROFILE: 'C:\\Users\\u', LOCALAPPDATA: 'C:\\Users\\u\\AppData\\Local' }
-  const disk = new Set([path.join('C:\\Users\\u\\AppData\\Roaming', 'npm', 'claude.cmd'), path.join('C:\\tools', 'codex.exe'), path.join('C:\\Users\\u', '.local', 'bin', 'claude.exe')])
+  const disk = new Set([path.win32.join('C:\\Users\\u\\AppData\\Roaming', 'npm', 'claude.cmd'), path.win32.join('C:\\tools', 'codex.exe'), path.win32.join('C:\\Users\\u', '.local', 'bin', 'claude.exe')])
   const found = findAgents(env, (p) => disk.has(p), 'win32')
   assert.deepEqual(found.map((f) => f.id), ['claude', 'codex'])
   // (The npm folder comes before ~\.local\bin in the known places.)
-  assert.equal(win(found[0].path), win(path.join('C:\\Users\\u\\AppData\\Roaming', 'npm', 'claude.cmd')))
-  assert.equal(win(found[1].path), win(path.join('C:\\tools', 'codex.exe')))
+  assert.equal(win(found[0].path), win(path.win32.join('C:\\Users\\u\\AppData\\Roaming', 'npm', 'claude.cmd')))
+  assert.equal(win(found[1].path), win(path.win32.join('C:\\tools', 'codex.exe')))
   assert.deepEqual(findAgents({ PATH: 'C:\\x' }, () => false, 'win32'), [])
   assert.deepEqual(findAgents({ PATH: '.;relative' }, () => true, 'win32'), [])
 })

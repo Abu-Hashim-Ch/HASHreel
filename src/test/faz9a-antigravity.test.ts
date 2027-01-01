@@ -23,11 +23,11 @@ test('Antigravity is the fourth agent: found as agy, never started, experimental
   assert.equal(AGENT_NAME.antigravity, 'agent.name.antigravity')
   // Its official install place (%LOCALAPPDATA%\agy\bin) and PATH, by its program name.
   const local = 'C:\\Users\\u\\AppData\\Local'
-  const at = new Set([path.join(local, 'agy', 'bin', 'agy.exe')])
-  assert.deepEqual(findAgents({ PATH: '', LOCALAPPDATA: local, USERPROFILE: 'C:\\Users\\u' }, (p) => at.has(p), 'win32'), [{ id: 'antigravity', path: path.join(local, 'agy', 'bin', 'agy.exe') }])
-  assert.deepEqual(findAgents({ PATH: 'C:\\tools' }, (p) => p === path.join('C:\\tools', 'agy.cmd'), 'win32'), [{ id: 'antigravity', path: path.join('C:\\tools', 'agy.cmd') }])
+  const at = new Set([path.win32.join(local, 'agy', 'bin', 'agy.exe')])
+  assert.deepEqual(findAgents({ PATH: '', LOCALAPPDATA: local, USERPROFILE: 'C:\\Users\\u' }, (p) => at.has(p), 'win32'), [{ id: 'antigravity', path: path.win32.join(local, 'agy', 'bin', 'agy.exe') }])
+  assert.deepEqual(findAgents({ PATH: 'C:\\tools' }, (p) => p === path.win32.join('C:\\tools', 'agy.cmd'), 'win32'), [{ id: 'antigravity', path: path.win32.join('C:\\tools', 'agy.cmd') }])
   // A file named after the agent, not its program, is not it.
-  assert.deepEqual(findAgents({ PATH: 'C:\\tools' }, (p) => p === path.join('C:\\tools', 'antigravity.exe'), 'win32'), [])
+  assert.deepEqual(findAgents({ PATH: 'C:\\tools' }, (p) => p === path.win32.join('C:\\tools', 'antigravity.exe'), 'win32'), [])
 })
 
 test('the help names both of Antigravity\'s MCP config files, in both languages', () => {
