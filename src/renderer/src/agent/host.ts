@@ -32,6 +32,8 @@ import { changesText, projectText, rangeContext, sec, transcriptText } from './f
 import { acceptPreview, callsMoving, changesFor, currentDraft, heldBy, draftState, forgetAgentSession, forgetOwnWrites, forgetSessionNews, landing, liveToken, markDisconnected, rejectDraft, removeRange, reviveOp, takeNews, view, watchLive, type AcceptPlan } from './drafts'
 import { jobById, jobText, markStep, startJob, startTranscribeChecked, undoStep, waitFor, type StepMark } from './jobs'
 import { cancelAgentJobs, startTranscribe, transcribeJobNow } from './transcribe-job'
+import { startStudioJob } from './studio-jobs'
+import { isStudioJob } from './studio-names'
 import { analysisQueue, queueAnalysis } from './queue'
 import { acceptSaved, ensureRestorePoint, forgetRestoreSession, matchesPoint, onRestoreNotice, restorePoints, restoreTo } from './restore'
 import { useAgentStore } from './store'
@@ -382,7 +384,19 @@ async function jobTool(args: Record<string, unknown>, s: Session, cancelled: () 
     if (num(args.wait)) await waitFor(job, num(args.wait)!, cancelled)
     return text(jobText(job))
   }
-  if (typeof args.id !== 'string') throw new Error('Give start:"transcribe", or the id of a job to wait for.')
+  if (isStudioJob(args.start)) {
+    const v = view(undefined, s.client)
+    const epoch = offEpoch
+    const ps = projectSession()
+    const job = startStudioJob(args.start, args.with, {
+      session: s.id, client: s.client, project: v.project, token: v.token, results: s.results,
+      nextId: () => `r${++s.resultSeq}`,
+      stopped: () => epoch !== offEpoch || !sessions.has(s.id) || projectSession() !== ps
+    })
+    if (num(args.wait)) await waitFor(job, num(args.wait)!, cancelled)
+    return text(jobText(job))
+  }
+  if (typeof args.id !== 'string') throw new Error('Give start, or the id of a job to wait for.')
   const job = jobById(args.id)
   if (!job) throw new Error(`There is no job "${args.id}".`)
   await waitFor(job, num(args.wait) ?? 0, cancelled)

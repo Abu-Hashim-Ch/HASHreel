@@ -100,6 +100,8 @@ export async function run({ c, app, media, lib }) {
   await c.waitId('subs.style.size')
   await dragOnce('subs.style.size', () => state((s) => s.project.captionStyle.fontSize))
   await dragOnce('subs.style.position', () => state((s) => s.project.captionStyle.posY))
+  await dragOnce('subs.style.position-x', () => state((s) => s.project.captionStyle.posX ?? 0.5), 0.5, 0.8)
+  await dragOnce('subs.style.rotate', () => state((s) => s.project.captionStyle.rotate ?? 0), 0.5, 0.6)
   await dragOnce('subs.style.line-height', () => state((s) => s.project.captionStyle.lineHeight ?? 1.25))
   await dragOnce('subs.style.bg-radius', () => state((s) => s.project.captionStyle.bgRadius ?? 0), 0.05, 0.6)
 

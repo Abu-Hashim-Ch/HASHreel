@@ -81,6 +81,12 @@ function what(project: Project, c: Clip): string {
   return `${a.name}${a.kind === 'code' ? ' (code clip)' : ''}${a.missing ? ' (FILE MISSING)' : ''}`
 }
 
+const SET_ON = ['flipH', 'flipV', 'disabled', 'grade', 'tone', 'lut', 'blur', 'sharpen', 'vignette', 'grain', 'chromaAb', 'bloom', 'halation', 'mosaic', 'isolate', 'duotone', 'videoFx', 'ambientFx', 'crop', 'chroma', 'mask', 'anim', 'idle', 'audioFx', 'look', 'moves', 'cleaned'] as const
+function setOn(c: Clip): string[] {
+  const keyed = [...Object.entries(c.channels ?? {}), ...Object.entries(c.fxKeys ?? {}), ['volume', c.volumeKeyframes] as const].filter(([, v]) => v?.length).map(([k]) => `keys.${k}`)
+  return [...SET_ON.filter((k) => c[k]), ...(c.blendMode && c.blendMode !== 'normal' ? ['blend'] : []), ...(c.motionFx ? ['motion'] : []), ...(c.cameraLook ? ['look'] : []), ...(c.autoDucking ? ['lowered under speech'] : []), ...(c.trackerId ? [`follows ${c.trackerId}`] : []), ...keyed]
+}
+
 function runLine(project: Project, r: Run): string {
   const first = r.clips[0]
   const last = r.clips[r.clips.length - 1]
@@ -102,6 +108,10 @@ function runLine(project: Project, r: Run): string {
   else if (sound && !clipAudible(first)) extras.push(`no sound (heard only at ${heard})`)
   else if (sound && curve && (curve[0] < AUDIBLE_MIN - 1e-9 || curve[1] > AUDIBLE_MAX + 1e-9)) extras.push(`no sound where its speed is outside ${heard}`)
   if (last.transitionOut) extras.push(`→${last.transitionOut.type}`)
+  // (What is set on it, by clip.set's own field names, so an agent sees what
+  // the user's sliders, or an edit before, have put there.)
+  const set = [...new Set(r.clips.flatMap(setOn))]
+  if (set.length) extras.push(`set: ${set.join(',')}`)
   // (The user locked it against agents: an op on it is not applied.)
   if (r.clips.some((c) => c.agentLock === true)) extras.push('agent-locked')
   if (r.clips.length === 1) {
@@ -118,7 +128,7 @@ function runLine(project: Project, r: Run): string {
 
 // (D22: a track whose magnet is on says so — its clips stay joined from 0, a
 // shift of them is refused — where an agent learned it only from the refusal.)
-const flags = (t: Track): string => [t.hidden && 'hidden', t.muted && 'muted', t.locked && 'locked', t.autoPack && 'magnet'].filter(Boolean).join(',')
+const flags = (t: Track): string => [t.hidden && 'hidden', t.muted && 'muted', t.solo && 'solo', t.locked && 'locked', t.autoPack && 'magnet'].filter(Boolean).join(',')
 
 /** Rows of the project answer and of its pages. */
 const MEDIA_ROWS = 40
@@ -186,6 +196,7 @@ export function projectText(project: Project, info: ProjectInfo, track?: string)
   lines.push(`Spoken language: ${spokenCode(project)}`)
   const texts = project.captions.filter((c) => !isSubtitle(c))
   if (texts.length) lines.push(`Titles/shapes: ${texts.slice(0, 12).map(titleRow).join(', ')}${texts.length > 12 ? ` +${texts.length - 12}: project {"track":"titles"}` : ''}`)
+  if (project.trackers?.length) lines.push(`Motion trackers: ${project.trackers.slice(0, 20).map((k) => `${k.id} "${k.name}" (${k.keyframes.length} keys)`).join(', ')}`)
   const markers = project.markers ?? []
   if (markers.length) lines.push(`Markers (id time): ${markers.slice(0, 20).map(markerRow).join(', ')}${markers.length > 20 ? ` +${markers.length - 20}: project {"track":"markers"}` : ''}`)
   if (project.templates?.length) lines.push(`G lane: ${project.templates.length}`)

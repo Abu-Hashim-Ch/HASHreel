@@ -8,6 +8,7 @@
 // to the tools the app serves: src/test/d22-c-activity.test.ts). Pure; the
 // page says it with t(). An edit that is done says what it changed in the
 // user's words (ToolEvent.said: agent/said.ts), not again here.
+import { STUDIO_JOBS, type StudioJob } from './studio-names'
 import type { Words } from './draft-words'
 import { mmss } from './draft-words'
 import type { ToolEvent } from './store'
@@ -58,7 +59,7 @@ export function activityWords(e: ToolEvent, draft: boolean): Words {
     case 'notes':
       return { key: 'd22c.act.notes', params: {} }
     case 'job':
-      return e.kind === 'wait' ? { key: 'd22c.act.jobWait', params: {} } : e.kind === 'transcribe' ? { key: 'd22c.act.transcribe', params: {} } : { key: 'd22c.act.job', params: { kind: e.kind ?? '' } }
+      return e.kind === 'wait' ? { key: 'd22c.act.jobWait', params: {} } : e.kind === 'transcribe' ? { key: 'd22c.act.transcribe', params: {} }  : (STUDIO_JOBS as readonly string[]).includes(e.kind ?? '') ? { key: `d22c.act.studio.${{ clean_voice: 'clean', lower_music: 'music', record: 'record' }[e.kind as StudioJob]}`, params: {} } : { key: 'd22c.act.job', params: { kind: e.kind ?? '' } }
     case 'wait':
       return { key: 'agent.tool.wait', params: {} }
     default:

@@ -10,6 +10,10 @@
 // Ten tools in all (the most): `code_clip` (phase 5e) and `wait` (the user's
 // sends from the app, GONDER-PLAN.md) took the two places kept for later.
 import { AGENT_COMMANDS, type Command, type JsonSchema, type Schema } from '../commands'
+import { styleFields } from '../commands/captions'
+import { SET_LISTED } from '../commands/clips'
+import { s } from '../commands/schema'
+import { STUDIO_JOBS } from './studio-names'
 
 export interface AgentTool {
   name: string
@@ -191,6 +195,13 @@ export const FULL_OPS: readonly string[] = [
 
 export const isFullOp = (name: string): boolean => FULL_OPS.some((f) => (f.endsWith('.*') ? name.startsWith(f.slice(0, -1)) : f === name))
 
+/** Operations listed with a part of their fields: the rest is in their help
+ *  ({"op":"help"}), not sent with every list. */
+const LISTED: Readonly<Record<string, Schema<unknown>>> = {
+  'caption.setStyle': s.object({ patch: styleFields }) as Schema<unknown>,
+  'clip.set': SET_LISTED as Schema<unknown>
+}
+
 /** The legend of the short signatures. */
 const LEGEND = 't time (s), [a,b] range (s; both may be word addresses), n number (n0-4: 0 to 4), s text.'
 
@@ -198,7 +209,7 @@ const LEGEND = 't time (s), [a,b] range (s; both may be word addresses), n numbe
  *  (the full ones); then the others by name. */
 export function editOperations(): string {
   const cmds = editCommands()
-  const full = cmds.filter((c) => isFullOp(c.name))
+  const full = cmds.filter((c) => isFullOp(c.name)).map((c) => (LISTED[c.name] ? { ...c, params: LISTED[c.name] as typeof c.params } : c))
   const named = sharedParts(full.filter((c) => !FROM_RESULT[c.name] && !BY_HAND[c.name] && !LINE[c.name]))
   const lines = full.map((c) => {
     if (BY_HAND[c.name] ?? LINE[c.name]) return BY_HAND[c.name] ?? LINE[c.name]
@@ -368,11 +379,13 @@ export function agentTools(): AgentTool[] {
       name: 'job',
       title: 'Jobs',
       description:
-        'start:"transcribe": subtitles by the app\'s speech model (language auto = the project\'s spoken language, tr, en); it REPLACES all lines (if there are some, only with replace:true). Answers a job id (+ wait: waits for it). id + wait (s) waits for any job (also a long analyze), gives its result; results kept.',
+        'start:"transcribe": subtitles by the app\'s speech model (language auto = the project\'s spoken language, tr, en); it REPLACES all lines (if there are some, only with replace:true). Answers a job id (+ wait: waits for it). id + wait (s): any job\'s result (also a long analyze); results kept. ' +
+        'with: clean_voice{clipId,noise?,ess?}, lower_music{voice,music} (tracks): a result to apply; record{script?,at?,seconds?}: asks the user first.',
       inputSchema: {
         type: 'object',
         properties: {
-          start: { type: 'string', enum: ['transcribe'] },
+          start: { type: 'string', enum: ['transcribe', ...STUDIO_JOBS] },
+          with: { type: 'object' },
           language: { type: 'string', enum: ['auto', 'tr', 'en'] },
           replace: { type: 'boolean' },
           id: { type: 'string' },

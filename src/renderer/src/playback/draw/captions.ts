@@ -7,6 +7,7 @@ import { markerCoversWord, markerRevealProgress } from '../../subtitles/marker'
 import { captionMarker } from '../../subtitles/keywords'
 import type { Caption, CaptionStyle, Project } from '../../types'
 import { captionMotionAt } from '../pose'
+import { drawDesign, hasDesign } from './caption-design'
 import { trackerPosAt } from './core'
 import type { Ctx2D } from './core'
 import { speedRamp } from './timing'
@@ -628,6 +629,30 @@ export function drawCaptions(
       if (capRotate !== 0) ctx.rotate(capRotate)
       if (motion.scale !== 1) ctx.scale(motion.scale, motion.scale)
       ctx.translate(-capX, -centerY)
+    }
+
+    // A designed subtitle (a big word, a whole-line entrance, …) has a layout
+    // and animations of its own; all others go on as they always did.
+    if (hasDesign(caption, style)) {
+      ctx.save()
+      drawDesign(ctx, {
+        caption,
+        style,
+        time,
+        cx: capX,
+        cy: centerY,
+        fontSize: style.fontSize * scale,
+        scale,
+        renderScale,
+        frameW: region?.width ?? outW,
+        frameH: outH,
+        decorate,
+        markerRuns: (words, middle) => void drawMarkerRuns(words, middle)
+      })
+      ctx.restore()
+      if (capXf) ctx.restore()
+      if (blend) ctx.globalCompositeOperation = 'source-over'
+      continue
     }
 
     if (!popup) {

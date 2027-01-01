@@ -66,7 +66,15 @@ const STYLE: Required<CaptionStyle> = {
   gradient: { enabled: true, from: '#ff0000', to: '#0000ff', angle: 45 },
   blend: 'screen',
   highlight: { enabled: true, color: '#00ff00', scale: 1.2 },
-  emoji: { enabled: true, rules: 'money=$' }
+  emoji: { enabled: true, rules: 'money=$' },
+  keyWord: {
+    enabled: true, pick: 'last', count: 2, ownLine: true, fontFamily: 'Anton', fontWeight: 400, uppercase: true, scale: 2, color: '#ff0000',
+    glow: 0.5, glowColor: '#00ff00', outlineWidth: 2, outlineColor: '#000000', motion: 'slam', duration: 0.2
+  },
+  enter: { style: 'punch', duration: 0.3, color: '#ffffff' },
+  unsaid: { enabled: true, opacity: 0.3 },
+  said: { enabled: true, from: '#ff0000', to: '#00ff00' },
+  oneWord: true
 }
 
 test('the list of style fields here is every field of CaptionStyle (read from types.ts)', () => {

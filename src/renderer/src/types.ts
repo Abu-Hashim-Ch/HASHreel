@@ -828,7 +828,65 @@ export interface CaptionStyle {
       | 'shimmer'
       | 'marker'
       | 'flip'
+      // Drawn by playback/draw/caption-design.ts (subtitles only).
+      | 'drop'
+      | 'lean'
+      | 'rush'
+      | 'slam'
+      | 'hit'
+      | 'bounce'
+      | 'blurrise'
+      | 'maskup'
+      | 'wipe'
+      | 'letters'
+      | 'letterfade'
+      | 'sprout'
+      | 'spread'
+      | 'flicker'
+      | 'slice'
+      | 'shine'
   }
+  /** The big word: one word (or a few) of each subtitle in a second font,
+   *  size and colour, with an entrance of its own. Which one: `pick`, or the
+   *  words chosen on the line itself (Caption.marks). See subtitles/key-line. */
+  keyWord?: {
+    enabled: boolean
+    /** 'auto': the number, name or strong word of the line, else its longest. */
+    pick: 'auto' | 'last' | 'first'
+    /** How many words with 'last' / 'first'. */
+    count: number
+    /** On a line of its own (else inside the line). */
+    ownLine: boolean
+    fontFamily: string
+    fontWeight: number
+    italic?: boolean
+    uppercase: boolean
+    /** Times the subtitle's size (shrunk when it would leave the frame). */
+    scale: number
+    color: string
+    /** Top to bottom; used instead of `color`. */
+    gradient?: { enabled: boolean; from: string; to: string }
+    /** 0 = none, 0.5 = a clear glow, 1 = strong. */
+    glow: number
+    glowColor: string
+    outlineWidth: number
+    outlineColor: string
+    /** Parts of the letter size (0.1 = airy). */
+    letterSpacing?: number
+    /** 'same': as the other words. */
+    motion: 'same' | NonNullable<CaptionStyle['popup']['style']>
+    /** Seconds. */
+    duration: number
+    underline?: { enabled: boolean; color: string }
+  }
+  /** Entrance of the whole subtitle at once (the words' own goes on inside it). */
+  enter?: { style: 'none' | 'fade' | 'punch' | 'shake' | 'bounce' | 'block' | 'blocks'; duration: number; color: string }
+  /** The words not said yet stand there dimmed. */
+  unsaid?: { enabled: boolean; opacity: number }
+  /** The words already said keep a colour (top to bottom). */
+  said?: { enabled: boolean; from: string; to: string }
+  /** Only the word being said, alone. */
+  oneWord?: boolean
   /** Subtitle grouping: positive = fixed word count, 0 = automatic,
    *  -1 = sentence/clause cues split at punctuation plus smart length limits,
    *  -2 = the same rules while also respecting pauses in word timings. */

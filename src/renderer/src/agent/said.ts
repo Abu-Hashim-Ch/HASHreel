@@ -16,7 +16,10 @@ import { changeCount, draftChanges, type DraftChange, type Words } from './draft
  *  sentence). */
 const SPAN = /^(\d+)(?:\.(\d+))? s$/
 function local(params: Record<string, string | number>): Record<string, string | number> {
-  if (getLang() !== 'tr') return params
+  // (Always a copy: the callers write into it. It was the change's own
+  // object in English, so a label drawn twice looked its words up by the
+  // words and the timeline panel failed.)
+  if (getLang() !== 'tr') return { ...params }
   const out: Record<string, string | number> = {}
   for (const [k, v] of Object.entries(params)) {
     const m = typeof v === 'string' ? SPAN.exec(v) : null

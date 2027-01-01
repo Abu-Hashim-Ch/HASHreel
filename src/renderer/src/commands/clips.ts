@@ -18,6 +18,7 @@ import { CommandError, defineCommand } from './core'
 import { headRoom, tailRoom, takePart } from '../timeline/media-time'
 import { TRANSITION_LIMITS, transitionsOfCopy } from '../timeline/transition-links'
 import { s, type Infer, type Schema } from './schema'
+import { EXTRA_FIELDS, applyExtras, checkExtras, dropRekeyed, hasExtras, rekeyed, type ClipExtras } from './clip-extras'
 import { assetRef, requireAsset, requireClip, requireFreshId, requireTrack } from './require'
 import { EDGE_MIN, EPS } from '../timeline/eps'
 import { SPEED_MAX, SPEED_MIN, clampSpeed, fastestFor } from '../timeline/speed'
@@ -442,7 +443,7 @@ type TrimHeadParams = Infer<typeof trimHeadParams> & { base?: TrimBase; linkAV?:
 
 export const trimHead = defineCommand<TrimHeadParams, void>({
   name: 'clip.trimHead',
-  summary: 'Move the start edge of a clip to a timeline time: later trims its head, earlier reveals earlier media (stops at the previous clip).',
+  summary: 'Move a clip\'s start edge to a time: later trims its head, earlier reveals earlier media (stops at the previous clip).',
   params: trimHeadParams as Schema<TrimHeadParams>,
   check(p, { clipId, linkAV }) {
     requireClip(p, clipId, 'clip.trimHead')
@@ -496,7 +497,7 @@ type TrimEndParams = Infer<typeof trimEndParams> & { linkAV?: boolean }
 
 export const trimEnd = defineCommand<TrimEndParams, void>({
   name: 'clip.trimEnd',
-  summary: 'Lengthen or shorten the end of a clip by `delta` seconds (stops at the media end and at the next clip unless the track is packed).',
+  summary: 'Move a clip\'s end by `delta` (it stops at the media end and at the next clip unless the track is packed).',
   params: trimEndParams as Schema<TrimEndParams>,
   check(p, { clipId, linkAV }) {
     requireClip(p, clipId, 'clip.trimEnd')
@@ -613,7 +614,7 @@ export const splitsAnything = (p: Project, ids: readonly string[], time: number,
 
 export const splitClips = defineCommand({
   name: 'clip.split',
-  summary: 'Cut clips in two at a timeline time (with linkAV their linked partners too; clips on locked tracks, a pair with a partner on one, and cuts within 0.05 s of an edge are skipped). Returns the right pieces.',
+  summary: 'Cut clips in two at a time (with linkAV their linked partners too; clips on locked tracks, a pair with a partner on one, and cuts within 0.05 s of an edge are skipped). Returns the right pieces.',
   params: s.object({ clipIds: s.array(s.id(), { min: 1 }), time: s.time(), linkAV }),
   check(p, { clipIds, linkAV }) {
     for (const id of clipIds) requireClip(p, id, 'clip.split')
@@ -913,6 +914,11 @@ export function curveable(p: Project, clip: Clip): boolean {
   return !!asset && (asset.kind === 'video' || asset.kind === 'audio') && !clip.nested && clip.freeze === undefined && !clip.adjustment
 }
 
+const speedCurve = s.object({
+  points: s.array(s.object({ u: s.number({ min: 0, max: 1 }), v: s.number({ min: SPEED_MIN, max: SPEED_MAX }) }), { min: 1, max: CURVE_MAX_KEYS }),
+  linear: s.optional(s.boolean())
+})
+
 export const setSpeedCurve = defineCommand({
   name: 'clip.setSpeedCurve',
   // The inspector's curve editor (core polish C). An agent reads a curve
@@ -922,10 +928,7 @@ export const setSpeedCurve = defineCommand({
   summary: 'Give a clip a speed that changes along it (points: u 0..1 along the clip as it plays, v the speed there), or one speed again (null: its average).',
   params: s.object({
     clipId: s.id(),
-    curve: s.nullable(s.object({
-      points: s.array(s.object({ u: s.number({ min: 0, max: 1 }), v: s.number({ min: SPEED_MIN, max: SPEED_MAX }) }), { min: 1, max: CURVE_MAX_KEYS }),
-      linear: s.optional(s.boolean())
-    })),
+    curve: s.nullable(speedCurve),
     linkAV
   }),
   check(p, { clipId, linkAV }) {
@@ -992,7 +995,7 @@ const transition = s.object({
 
 export const setTransition = defineCommand({
   name: 'clip.setTransition',
-  summary: 'Set (or remove, with null) the transition from a clip into the clip that follows it.',
+  summary: 'Set (null: remove) a clip\'s transition into the clip that follows it.',
   params: s.object({ clipId: s.id(), transition: s.nullable(transition) }),
   check: clipOk('clip.setTransition'),
   apply(p, { clipId, transition }): void {
@@ -1011,7 +1014,7 @@ export const setTransition = defineCommand({
   }
 })
 
-type SetClipArgs = {
+type SetClipArgs = ClipExtras & {
   clipId: string
   transform?: Partial<ClipTransform>
   opacity?: number
@@ -1021,11 +1024,13 @@ type SetClipArgs = {
   fadeIn?: number
   fadeOut?: number
   transitionOut?: unknown
+  speedCurve?: unknown
 }
 /** The channels of `clip` that `clip.set` with `a` would set but that are
  *  keyed (and so are not set). */
-export function setClipKeyed(clip: Clip, a: { transform?: object; opacity?: number }): KfChannel[] {
-  return keyedOf(clip, [...(a.transform ? transformChannels(a.transform) : []), ...(a.opacity !== undefined ? (['opacity'] as const) : [])])
+export function setClipKeyed(clip: Clip, a: { transform?: object; opacity?: number; keys?: ClipExtras['keys'] }): KfChannel[] {
+  const redone = rekeyed(a)
+  return keyedOf(clip, [...(a.transform ? transformChannels(a.transform) : []), ...(a.opacity !== undefined ? (['opacity'] as const) : [])].filter((ch) => !redone.includes(ch)))
 }
 /** `a` without the keyed channels; null when nothing else is left to set
  *  (then the call is refused whole). Ç2c patch, item 8: one keyed channel
@@ -1035,36 +1040,50 @@ function setClipRest<A extends SetClipArgs>(clip: Clip, a: A): A | null {
   if (keyed.length === 0) return a
   const t = a.transform ? Object.fromEntries(Object.entries(a.transform).filter(([k]) => !(keyed as string[]).includes(k))) : undefined
   const rest = { ...a, transform: t && transformChannels(t).length ? t : undefined, opacity: keyed.includes('opacity') ? undefined : a.opacity }
-  const left = rest.transform !== undefined || [rest.opacity, rest.volume, rest.muted, rest.speed, rest.fadeIn, rest.fadeOut, rest.transitionOut].some((v) => v !== undefined)
+  const left = rest.transform !== undefined || [rest.opacity, rest.volume, rest.muted, rest.speed, rest.fadeIn, rest.fadeOut, rest.transitionOut, rest.speedCurve].some((v) => v !== undefined) || hasExtras(rest)
   return left ? rest : null
 }
+
+/** The fields the tool list shows; the rest are read with help. */
+const SET_FIELDS = {
+  clipId: s.id(),
+  transform: s.optional(s.object({ x: s.optional(s.number({ description: 'px' })), y: s.optional(s.number({ description: 'px' })), scale: s.optional(s.number({ min: 0 })), rotation: s.optional(s.number({ description: 'radians' })) })),
+  opacity: s.optional(s.number({ min: 0, max: 1 })),
+  volume: s.optional(s.number({ min: 0, max: 4 })),
+  muted: s.optional(s.boolean()),
+  speed: s.optional(s.number({ min: SPEED_MIN, max: SPEED_MAX })),
+  fadeIn: s.optional(s.number({ min: 0, description: 'seconds' })),
+  fadeOut: s.optional(s.number({ min: 0, description: 'seconds' })),
+  transitionOut: s.optional(s.nullable(transition)),
+  linkAV
+}
+export const SET_LISTED = s.object(SET_FIELDS)
 
 /** Several settings of one clip at once, in a fixed order. */
 export const setClip = defineCommand({
   name: 'clip.set',
-  summary: 'Change several settings of one clip at once: transform, opacity, volume, muted, speed, fades, transition out.',
+  summary: 'Set a clip, its effects and keys (help). Only the fields sent change; null takes one off. keys replace a channel\'s, at: seconds into the clip. mask: px from the picture\'s center. lut: preset:tealOrange…, or a project LUT. fit: fill or fit the frame.',
   params: s.object({
-    clipId: s.id(),
-    transform: s.optional(s.object({ x: s.optional(s.number({ description: 'px' })), y: s.optional(s.number({ description: 'px' })), scale: s.optional(s.number({ min: 0 })), rotation: s.optional(s.number({ description: 'radians' })) })),
-    opacity: s.optional(s.number({ min: 0, max: 1 })),
-    volume: s.optional(s.number({ min: 0, max: 4 })),
-    muted: s.optional(s.boolean()),
-    speed: s.optional(s.number({ min: SPEED_MIN, max: SPEED_MAX })),
-    fadeIn: s.optional(s.number({ min: 0, description: 'seconds' })),
-    fadeOut: s.optional(s.number({ min: 0, description: 'seconds' })),
-    transitionOut: s.optional(s.nullable(transition)),
-    linkAV
+    ...SET_FIELDS,
+    speedCurve: s.optional(s.nullable(speedCurve)),
+    ...EXTRA_FIELDS
   }),
   check(p, a) {
     const clip = requireClip(p, a.clipId, 'clip.set')
     // (A keyed channel is not set, the rest is; refused whole, before
     // anything is set, when nothing else is left: report K13.)
     if (!setClipRest(clip, a)) refuseKeyed('clip.set', clip, setClipKeyed(clip, a))
+    checkExtras(p, clip, a, 'clip.set')
+    if ((a.speed !== undefined || a.speedCurve !== undefined) && (a.keys || a.mask?.keys)) throw new CommandError('clip.set', 'a new speed changes the clip\'s length: send its keys in a second clip.set after it')
+    if (a.speed !== undefined && a.speedCurve) throw new CommandError('clip.set', 'send speed or speedCurve, not both')
+    if (a.speedCurve !== undefined && !curveable(p, clip)) throw new CommandError('clip.set', `clip "${a.clipId}" cannot have a speed curve (only a video or a sound can)`)
+    if (a.speedCurve !== undefined) setSpeedCurve.check?.(p, { clipId: a.clipId, curve: a.speedCurve, linkAV: a.linkAV })
   },
   apply(p, args, env): void {
     if (!p.clips[args.clipId]) throw new CommandError('clip.set', `there is no clip ${args.clipId}`)
     const a = setClipRest(p.clips[args.clipId], args)
     if (!a) return refuseKeyed('clip.set', p.clips[args.clipId], setClipKeyed(p.clips[args.clipId], args))
+    dropRekeyed(p.clips[a.clipId], a)
     if (a.transform) setTransform.apply(p, { clipId: a.clipId, transform: a.transform }, env)
     if (a.opacity !== undefined) setOpacity.apply(p, { clipId: a.clipId, opacity: a.opacity }, env)
     if (a.volume !== undefined) setVolume.apply(p, { clipId: a.clipId, volume: a.volume }, env)
@@ -1072,5 +1091,8 @@ export const setClip = defineCommand({
     if (a.speed !== undefined) setSpeed.apply(p, { clipId: a.clipId, speed: a.speed, linkAV: a.linkAV }, env)
     if (a.fadeIn !== undefined || a.fadeOut !== undefined) setFades.apply(p, { clipId: a.clipId, fadeIn: a.fadeIn, fadeOut: a.fadeOut }, env)
     if (a.transitionOut !== undefined) setTransition.apply(p, { clipId: a.clipId, transition: a.transitionOut }, env)
+    if (a.speedCurve !== undefined) setSpeedCurve.apply(p, { clipId: a.clipId, curve: a.speedCurve, linkAV: a.linkAV }, env)
+    // (Last: its keys lie inside the clip's new length.)
+    applyExtras(p, p.clips[a.clipId], a, env)
   }
 })

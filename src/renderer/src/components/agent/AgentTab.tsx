@@ -21,6 +21,7 @@ import { AGENT_FRAME_WIDTHS, sessionTokens, useAgentStore, type ToolEvent } from
 import { textTokens, imageTokens } from '../../agent/tokens'
 import { AgentSwitch } from './AgentTop'
 import { AgentsCard } from './AgentsCard'
+import { ReadyJobs } from './ReadyJobs'
 import { openSettings } from '../settings/open'
 import { useInbox, type Delivered } from '../../agent/inbox'
 import { agentDisplayName } from '../../agent/holder'
@@ -407,9 +408,10 @@ function Meter(): JSX.Element | null {
   )
 }
 
-export function AgentTab(): JSX.Element {
+export function AgentTab({ onTranscribe }: { onTranscribe: () => void }): JSX.Element {
   return (
     <div className="agent-tab" data-testid="agent.tab">
+      <ReadyJobs onTranscribe={onTranscribe} />
       <Connection />
       <AgentsCard />
       <Inbox />

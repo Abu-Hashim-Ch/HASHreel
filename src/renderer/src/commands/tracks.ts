@@ -88,6 +88,30 @@ export const setMagnet = defineCommand({
   }
 })
 
+export const setTrack = defineCommand({
+  name: 'track.set',
+  summary: 'Set a track as its header does: hidden (a video track is not drawn), muted, solo (only soloed tracks are heard), its name. Locking stays the user\'s.',
+  params: s.object({ trackId: s.id(), hidden: s.optional(s.boolean()), muted: s.optional(s.boolean()), solo: s.optional(s.boolean()), name: s.optional(s.string({ min: 1, max: 40 })) }),
+  check(p, { trackId, hidden, muted, solo, name }) {
+    const t = requireTrack(p, trackId, 'track.set', { edit: true })
+    if ([hidden, muted, solo, name].every((v) => v === undefined)) throw new CommandError('track.set', 'nothing to change: send hidden, muted, solo or name')
+    if (hidden !== undefined && t.kind !== 'video') throw new CommandError('track.set', `track "${trackId}" is an audio track: mute it instead of hiding it`)
+    if (name !== undefined && !name.trim()) throw new CommandError('track.set', 'a track needs a name')
+    // (A clip the user locked against agents stays seen and heard as it is.)
+    const held = p.tracks.find((x) => ((x === t && (hidden !== undefined || muted !== undefined)) || solo !== undefined) && x.clipIds.some((id) => p.clips[id]?.agentLock === true))
+    if (held) throw new CommandError('track.set', `track "${held.id}" (${held.name}) holds a clip the user locked against agents: only its name can be set`)
+  },
+  apply(p, { trackId, hidden, muted, solo, name }): void {
+    const track = findTrack(p, trackId)
+    if (!track) return
+    for (const [k, v] of Object.entries({ hidden, muted, solo }) as ['hidden' | 'muted' | 'solo', boolean | undefined][]) {
+      if (v) track[k] = true
+      else if (v === false) delete track[k]
+    }
+    if (name?.trim()) track.name = name.trim().slice(0, 40)
+  }
+})
+
 export const renameTrack = defineCommand({
   name: 'track.rename',
   // The track header's (double-click the name); not offered to an agent.

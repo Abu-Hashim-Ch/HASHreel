@@ -2,13 +2,22 @@
 // Copyright (C) 2026 SnippStudio contributors
 import anton from './assets/fonts/Anton-Regular.ttf'
 import archivoBlack from './assets/fonts/ArchivoBlack-Regular.ttf'
+import archivoExpanded from './assets/fonts/ArchivoExpanded-Black.ttf'
 import bangers from './assets/fonts/Bangers-Regular.ttf'
 import bebasNeue from './assets/fonts/BebasNeue-Regular.ttf'
+import instrumentSerifItalic from './assets/fonts/InstrumentSerif-Italic.ttf'
+import instrumentSerif from './assets/fonts/InstrumentSerif-Regular.ttf'
 import inter from './assets/fonts/Inter-Variable.ttf'
 import luckiestGuy from './assets/fonts/LuckiestGuy-Regular.ttf'
 import merriweather from './assets/fonts/Merriweather-Variable.ttf'
+import montserrat from './assets/fonts/Montserrat-Variable.ttf'
 import oswald from './assets/fonts/Oswald-Variable.ttf'
+import pacifico from './assets/fonts/Pacifico-Regular.ttf'
 import permanentMarker from './assets/fonts/PermanentMarker-Regular.ttf'
+import playfairItalic from './assets/fonts/PlayfairDisplay-Italic-Variable.ttf'
+import playfair from './assets/fonts/PlayfairDisplay-Variable.ttf'
+import poppinsExtraBold from './assets/fonts/Poppins-ExtraBold.ttf'
+import poppinsSemiBold from './assets/fonts/Poppins-SemiBold.ttf'
 import rockSalt from './assets/fonts/RockSalt-Regular.ttf'
 // Snipp's own heavy display face, drawn in code (scripts/make-display-font.py).
 import snippDisplay from './assets/fonts/SnippDisplay.ttf'
@@ -26,21 +35,36 @@ import { fontChoices, fontInstalledBy, uiPlatform, windowMeasure, type FontChoic
  * control appeared to do nothing at all. Declaring the axis range is what
  * makes the other weights exist.
  */
-const VARIABLE = new Set(['Inter', 'Merriweather', 'Oswald'])
+const VARIABLE = new Set(['Inter', 'Merriweather', 'Montserrat', 'Oswald', 'Playfair Display'])
 
 const BUNDLED: [string, string][] = [
   ['Snipp Display', snippDisplay],
   ['Anton', anton],
   ['Archivo Black', archivoBlack],
+  ['Archivo Expanded', archivoExpanded],
   ['Bangers', bangers],
   ['Bebas Neue', bebasNeue],
+  ['Instrument Serif', instrumentSerif],
   ['Inter', inter],
   ['Merriweather', merriweather],
+  ['Montserrat', montserrat],
   ['Oswald', oswald],
+  ['Pacifico', pacifico],
+  ['Playfair Display', playfair],
+  ['Poppins', poppinsExtraBold],
   ['Luckiest Guy', luckiestGuy],
   ['Permanent Marker', permanentMarker],
   ['Rock Salt', rockSalt]
 ]
+
+/** The further faces of a family above: its true italic, its other weight. */
+const MORE_FACES: [string, string, FontFaceDescriptors][] = [
+  ['Instrument Serif', instrumentSerifItalic, { style: 'italic' }],
+  ['Playfair Display', playfairItalic, { style: 'italic', weight: '400 900' }],
+  ['Poppins', poppinsSemiBold, { weight: '100 699' }]
+]
+/** The weights a face of BUNDLED stands for when its family has another. */
+const FACE_WEIGHT: Record<string, string> = { Poppins: '700 900', 'Playfair Display': '400 900' }
 
 /**
  * The handwritten pair, grouped under a heading of their own.
@@ -191,9 +215,9 @@ let loaded: Promise<void> | null = null
 export function loadBundledFonts(): Promise<void> {
   if (!loaded) {
     loaded = Promise.all(
-      BUNDLED.map(async ([family, url]) => {
+      [...BUNDLED.map(([family, url]) => [family, url, VARIABLE.has(family) || FACE_WEIGHT[family] ? { weight: FACE_WEIGHT[family] ?? '100 900' } : {}] as const), ...MORE_FACES].map(async ([family, url, as]) => {
         try {
-          const face = new FontFace(family, `url(${url})`, VARIABLE.has(family) ? { weight: '100 900' } : {})
+          const face = new FontFace(family, `url(${url})`, as)
           await face.load()
           document.fonts.add(face)
         } catch (err) {

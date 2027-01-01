@@ -226,7 +226,7 @@ export function Inspector({ onTranscribe }: { onTranscribe: () => void }): JSX.E
         {tab === 'project' && <ProjectTabs part={part} onPart={setPart} />}
         {tab === 'tmpl' && <TemplateInspector />}
         {tab === 'notes' && <NotesPanel />}
-        {tab === 'agent' && <AgentTab />}
+        {tab === 'agent' && <AgentTab onTranscribe={onTranscribe} />}
       </div>
       {/* The command box: always there (phase 4B.2). */}
       <CommandBox onTranscribe={onTranscribe} />

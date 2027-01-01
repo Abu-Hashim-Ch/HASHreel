@@ -37,6 +37,7 @@ export function resizeProjectCanvas(project: Project, width: number, height: num
     if (style.letterSpacing !== undefined) style.letterSpacing *= scale
     if (style.bgRadius !== undefined) style.bgRadius *= scale
     if (style.bgBorder) style.bgBorder.width *= scale
+    if (style.keyWord) style.keyWord.outlineWidth *= scale
     if (style.shadow) {
       style.shadow.blur *= scale
       style.shadow.dx *= rx

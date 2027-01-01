@@ -39,22 +39,26 @@ const writePinned = (on: boolean): void => {
 }
 
 const one = (n: number): string => (Math.round(n * 10) / 10).toFixed(1)
-const READY_ICON: Record<ReadyId, 'scissors' | 'search' | 'eraser' | 'captions' | 'volume-2' | 'image'> = {
+export const READY_ICON: Record<ReadyId, 'scissors' | 'search' | 'eraser' | 'captions' | 'volume-2' | 'image' | 'image-plus' | 'maximize-2'> = {
   silences: 'scissors',
   repeats: 'search',
   fillers: 'eraser',
   subtitles: 'captions',
   loudness: 'volume-2',
-  images: 'image'
+  images: 'image',
+  broll: 'image-plus',
+  brollFull: 'maximize-2'
 }
 
-const READY_KEY: Record<ReadyId, StringKey> = {
+export const READY_KEY: Record<ReadyId, StringKey> = {
   silences: 'agent.ready.silences',
   repeats: 'agent.ready.repeats',
   fillers: 'agent.ready.fillers',
   subtitles: 'agent.ready.subtitles',
   loudness: 'agent.ready.loudness',
-  images: 'agent.ready.images'
+  images: 'agent.ready.images',
+  broll: 'agent.ready.broll',
+  brollFull: 'agent.ready.brollFull'
 }
 
 /** A ready command, from its button. */
@@ -77,7 +81,7 @@ export async function doReady(id: ReadyId, onTranscribe: () => void): Promise<bo
       if (r.skipped) notify({ text: tt('agent.ready.loudness.skipped', { n: r.skipped }) })
       return true
     case 'none':
-      notify({ text: tt('agent.ready.none', { what }) })
+      notify({ text: id === 'broll' || id === 'brollFull' ? tt('agent.ready.broll.none') : tt('agent.ready.none', { what }) })
       return true
     case 'busy':
       notify({ text: tt('agent.ready.busy'), kind: 'error' })
@@ -286,7 +290,7 @@ export function CommandBox({ onTranscribe }: { onTranscribe: () => void }): JSX.
       {/* The ready commands: done here, 0 tokens (their names and that in the tooltips). */}
       <div className="agent-box-ready" role="group" aria-labelledby="agent-box-label">
         {READY.map((id) => (
-          <ToolButton key={id} size="sm" icon={readyBusy === id ? 'loader-circle' : READY_ICON[id]} label={t(READY_KEY[id])} hint={t('agent.ready.title')} disabled={readyBusy !== null} onClick={() => void ready(id)} testid={`agent.ready.${id}`} />
+          <ToolButton key={id} size="sm" icon={readyBusy === id ? 'loader-circle' : READY_ICON[id]} label={t(READY_KEY[id])} hint={id === 'broll' || id === 'brollFull' ? t('agent.ready.broll.hint') : t('agent.ready.title')} disabled={readyBusy !== null} onClick={() => void ready(id)} testid={`agent.ready.${id}`} />
         ))}
       </div>
       <Status />

@@ -40,6 +40,28 @@ let timer = 0
 let unmute: (() => void) | null = null
 let startAt = 0
 
+/** How a take an agent asked for ended. */
+export type TakeEnd = { clipId: string; start: number; seconds: number } | { error: string }
+let report: ((r: TakeEnd) => void) | null = null
+const ended = (r: TakeEnd): void => {
+  const f = report
+  report = null
+  f?.(r)
+}
+/** A take with its end told (agent/studio-jobs.ts, after the user said yes);
+ *  `limit`: it stops itself after so many seconds. */
+export function askedTake(limit?: number): Promise<TakeEnd> {
+  if (useTake.getState().phase !== 'idle') return Promise.resolve({ error: 'a recording is running already' })
+  return new Promise((resolve) => {
+    report = resolve
+    void startTake(limit)
+  })
+}
+/** Agent access went off: the take it asked for ends (what was said is kept). */
+export function leaveAskedTake(): void {
+  if (report) leaveTake()
+}
+
 /** The list of microphones again (after a permission, a device plugged in). */
 export async function refreshMics(): Promise<void> {
   useTake.setState({ mics: await listMics() })
@@ -90,11 +112,12 @@ function closeSession(): void {
 const micErrorText = (why: string): string => t(`vo.err.${why}` as Parameters<typeof t>[0])
 
 /** Record pressed: the microphone, the countdown, the take. */
-export async function startTake(): Promise<void> {
+export async function startTake(limit = Infinity): Promise<void> {
   const take = useTake.getState()
   if (take.phase !== 'idle') return
   if (!api?.voiceover) {
     notify({ text: t('vo.desktopOnly'), kind: 'error' })
+    ended({ error: 'recording needs the desktop app' })
     return
   }
   const st = useStore.getState()
@@ -105,6 +128,7 @@ export async function startTake(): Promise<void> {
   } catch (err) {
     useTake.setState({ phase: 'idle' })
     notify({ text: micErrorText(err instanceof MicOpenError ? err.why : 'failed'), kind: 'error' })
+    ended({ error: `the microphone could not be opened (${err instanceof MicOpenError ? err.why : 'failed'})` })
     return
   }
   session.onLevel = (peak) => useTake.setState({ peak })
@@ -126,6 +150,7 @@ export async function startTake(): Promise<void> {
   if (cancelled || !session) {
     closeSession()
     useTake.setState({ phase: 'idle', count: 0, peak: 0 })
+    ended({ error: 'the user stopped it before it began' })
     return
   }
 
@@ -138,7 +163,11 @@ export async function startTake(): Promise<void> {
   if (!session) return
   startAt = useStore.getState().currentTime
   session.start()
-  timer = window.setInterval(() => useTake.setState({ seconds: session?.seconds ?? 0 }), 200)
+  timer = window.setInterval(() => {
+    const seconds = session?.seconds ?? 0
+    useTake.setState({ seconds })
+    if (seconds >= limit) void stopTake()
+  }, 200)
 }
 
 /** Stop pressed (or the take is full): written, imported, placed. */
@@ -158,6 +187,7 @@ export async function stopTake(): Promise<void> {
     if (taken.frames < VOICEOVER_RATE * 0.3) {
       notify({ text: t('vo.tooShort'), kind: 'error' })
       st.setTime(startAt)
+      ended({ error: 'the recording was too short to keep' })
       return
     }
     const written = await api!.voiceover!.write(wavOfChunks(taken.chunks, taken.rate))
@@ -168,8 +198,10 @@ export async function stopTake(): Promise<void> {
     const placed = useStore.getState().addClipsAt([asset.id], null, startAt, { assets: [asset], newTrack: 'audio' })
     useStore.getState().setTime(startAt)
     if (placed.clipIds.length) useStore.getState().selectClips(placed.clipIds)
+    ended(placed.clipIds.length ? { clipId: placed.clipIds[0], start: startAt, seconds: taken.frames / taken.rate } : { error: 'the recording was saved to the media, not placed' })
     notify({ text: written.inProject ? t('vo.saved', { name: written.name }) : t('vo.savedProfile', { name: written.name }) })
   } catch (err) {
+    ended({ error: `the recording could not be saved: ${err instanceof Error ? err.message : String(err)}` })
     notify({ text: t('vo.err.save', { error: err instanceof Error ? err.message : String(err) }), kind: 'error' })
   } finally {
     useTake.setState({ phase: 'idle', seconds: 0, peak: 0 })

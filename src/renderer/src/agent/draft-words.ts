@@ -133,19 +133,23 @@ const times = (v: number): string => `${Number(v.toFixed(2))}`
 /** The settings of a clip, by what the user calls them. A field not listed
  *  is "its settings". */
 const SET_GROUPS: Readonly<Record<string, string>> = {
-  volume: 'volume', volumeKeyframes: 'volume', autoDucking: 'volume', channels: 'volume',
+  volume: 'volume', volumeKeyframes: 'volume', autoDucking: 'volume', audioFx: 'volume', keepPitch: 'volume', cleaned: 'volume', audioExtracted: 'volume',
   muted: 'muted',
-  speed: 'speed', speedCurve: 'speed', keepPitch: 'speed',
+  speed: 'speed', speedCurve: 'speed',
   opacity: 'opacity',
   transform: 'transform',
+  channels: 'keys', fxKeys: 'keys',
   fadeIn: 'fade', fadeOut: 'fade',
-  grade: 'grade', lut: 'grade', blendMode: 'grade',
+  grade: 'grade', tone: 'grade', lut: 'grade', lutAmount: 'grade', blendMode: 'grade',
   blur: 'effect', sharpen: 'effect', vignette: 'effect', grain: 'effect', glow: 'effect', chromaAb: 'effect', motionFx: 'effect', stillImageFx: 'effect', ambientFx: 'effect', idle: 'effect', mask: 'effect', crop: 'effect', chroma: 'effect', effects: 'effect',
+  bloom: 'effect', halation: 'effect', mosaic: 'effect', isolate: 'effect', duotone: 'effect', videoFx: 'effect', flipH: 'effect', flipV: 'effect', reversed: 'effect',
+  look: 'grade', cameraLook: 'grade', lookOver: 'grade',
+  moves: 'anim', trackerId: 'anim',
   anim: 'anim',
   disabled: 'disabled'
 }
 /** In the order they are said. */
-const GROUP_ORDER = ['speed', 'volume', 'muted', 'opacity', 'transform', 'fade', 'grade', 'effect', 'anim', 'disabled', 'other']
+const GROUP_ORDER = ['speed', 'volume', 'muted', 'opacity', 'transform', 'keys', 'fade', 'grade', 'effect', 'anim', 'disabled', 'other']
 
 /** The fields of a clip that are not where it lies. */
 function fieldsChanged(a: Clip, b: Clip): string[] {
@@ -181,6 +185,8 @@ function setChange(live: Project, l: Clip, c: Clip, fields: readonly string[]): 
           ? { key: 'd22c.change.scale', params: { name, was: pct(s0), now: pct(s1) }, badge: { key: 'd22c.badge.scale', params: { now: pct(s1) } } }
           : { key: 'd22c.change.transform', params: { name }, badge: { key: 'd22c.badge.transform', params: {} } }
       }
+      case 'keys':
+        return { key: 'd22c.change.keys', params: { name }, badge: { key: 'd22c.badge.keys', params: {} } }
       case 'fade':
         return { key: 'd22c.change.fade', params: { name }, badge: { key: 'd22c.badge.fade', params: {} } }
       case 'grade':
@@ -450,6 +456,7 @@ export function draftChanges(live: Project, draft: Project, removed: readonly [n
   const other: string[] = []
   if (!same(live.settings, draft.settings)) other.push('settings')
   if (!same(live.backdrop, draft.backdrop) || !same(live.look, draft.look) || !same(live.cameraLook, draft.cameraLook)) other.push('look')
+  if (!same(live.trackers, draft.trackers)) out.push({ key: 'd22c.change.trackers', params: {}, at: 0, kind: 'other', badge: { key: 'd22c.badge.film', params: {} } })
   if (other.length) out.push({ key: other.includes('settings') ? 'd22c.change.settings' : 'd22c.change.filmLook', params: {}, at: 0, kind: 'other', badge: { key: 'd22c.badge.film', params: {} } })
   return out.sort((a, b) => a.at - b.at)
 }

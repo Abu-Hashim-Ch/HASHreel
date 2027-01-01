@@ -4,13 +4,13 @@
 // blend, effects), animation, framing, speed, sound (volume, fades, keyframes,
 // cleaning, extracting, ducking) and pasted attributes. Moved out of
 // state/store.ts in HASHreel phase 2B (no change).
-import { planDuckingKeyframes } from '../../audio/ducking'
+import { clearDuckIn, duckIn, duckPlan, extractAudioIn, restoreSoundIn, useCleanedIn } from '../../commands/ops/studio'
 import { automationGainAt } from '../../audio/envelope'
-import type { Asset, Clip, FxKey } from '../../types'
+import type { Asset, FxKey } from '../../types'
 import { defaultAudioFx, defaultBloom, defaultHalation, defaultIsolate, neutralGrade, neutralTone, uid } from '../../types'
 import { fxAmountAt } from '../../playback/pose'
 import { setFxBase } from '../../timeline/slice'
-import { clone, freeTrackAt, sortTrack } from '../../commands/ops/base'
+import { clone } from '../../commands/ops/base'
 import { localAt, poseClip } from '../../commands/ops/keyframes'
 import { keyLocalAt, keyOnFrame } from '../../timeline/key-grid'
 import { setFades, setMuted, setOpacity, setSpeed, setSpeedCurve, setVolume } from '../../commands/clips'
@@ -491,144 +491,31 @@ export function clipActions(set: SetState, get: GetState, mutate: Mutate): ClipA
         if (!src) return
         const asset: Asset = { id: uid(), kind: 'audio', name: file.name, path: file.path, url: file.url, size: file.size, duration: src.duration, width: 0, height: 0, hasAudio: true, ...(src.folder ? { folder: src.folder } : {}) }
         p.assets.push(asset)
-        clip.assetId = asset.id
-        clip.cleaned = { from, noise: settings.noise, ess: settings.ess }
+        useCleanedIn(clip, asset.id, settings)
       }),
 
     restoreOriginalAudio: (clipId) =>
       mutate((p) => {
         const clip = p.clips[clipId]
-        if (!clip?.cleaned) return
-        if (p.assets.some((a) => a.id === clip.cleaned!.from)) clip.assetId = clip.cleaned.from
-        delete clip.cleaned
+        if (clip) restoreSoundIn(p, clip)
       }),
 
-    extractAudio: (clipId) =>
-      mutate((p) => {
-        const clip = p.clips[clipId]
-        const asset = clip ? p.assets.find((a) => a.id === clip.assetId) : undefined
-        if (!clip || !asset?.hasAudio) return
-        // A sibling asset for the same file, treated as pure audio.
-        let audioAsset = p.assets.find((a) => a.kind === 'audio' && a.path === asset.path && a.id !== asset.id)
-        if (!audioAsset) {
-          audioAsset = { ...asset, id: uid(), kind: 'audio', name: `${asset.name} (audio)`, thumbnail: undefined }
-          p.assets.push(audioAsset)
-        }
-        // An audio track free under the clip (a new one if none is): pushed
-        // onto the first one and cascaded, the extracted sound landed after
-        // the voice-over already there, out of sync with its picture, or moved
-        // the user's own audio along.
-        const track = freeTrackAt(p, 'audio', null, clip.start, clip.start + clip.duration)
-        const linkId = uid()
-        const audioClip: Clip = {
-          id: uid(),
-          assetId: audioAsset.id,
-          trackId: track.id,
-          start: clip.start,
-          inPoint: clip.inPoint,
-          duration: clip.duration,
-          transform: { x: 0, y: 0, scale: 1, rotation: 0 },
-          volume: clip.volume > 0 ? clip.volume : 1,
-          linkId,
-          // It plays what the video clip played: its speed, direction, fades
-          // and volume curve.
-          ...(clip.speed !== undefined ? { speed: clip.speed } : {}),
-          ...(clip.keepPitch === false ? { keepPitch: false as const } : {}),
-          ...(clip.speedCurve ? { speedCurve: clone(clip.speedCurve) } : {}),
-          ...(clip.reversed ? { reversed: true } : {}),
-          ...(clip.fadeIn ? { fadeIn: clip.fadeIn } : {}),
-          ...(clip.fadeOut ? { fadeOut: clip.fadeOut } : {}),
-          ...(clip.volumeKeyframes ? { volumeKeyframes: clone(clip.volumeKeyframes) } : {}),
-          ...(clip.muted ? { muted: true } : {})
-        }
-        p.clips[audioClip.id] = audioClip
-        track.clipIds.push(audioClip.id)
-        sortTrack(p, track)
-        // The video clip carries no sound anymore; the linked audio clip does.
-        clip.audioExtracted = true
-        clip.linkId = linkId
-      }),
+    extractAudio: (clipId) => mutate((p) => void extractAudioIn(p, clipId)),
 
     applyAutoDucking: (sourceTrackId, targetTrackId, activity, options) => {
-      const state = get()
-      const source = state.project.tracks.find((track) => track.id === sourceTrackId)
-      const target = state.project.tracks.find((track) => track.id === targetTrackId)
-      if (
-        !source ||
-        !target ||
-        source.id === target.id ||
-        source.kind !== 'audio' ||
-        target.kind !== 'audio' ||
-        target.locked ||
-        activity.length === 0
-      ) return 0
-
-      const updates = new Map<
-        string,
-        {
-          original: Clip['volumeKeyframes']
-          planned: ReturnType<typeof planDuckingKeyframes>
-        }
-      >()
-      let changed = 0
-      for (const clipId of target.clipIds) {
-        const clip = state.project.clips[clipId]
-        if (!clip) continue
-        const original = clip.autoDucking
-          ? clip.autoDucking.originalVolumeKeyframes?.map((keyframe) => ({ ...keyframe }))
-          : clip.volumeKeyframes?.map((keyframe) => ({ ...keyframe }))
-        const planned = planDuckingKeyframes(clip, activity, options, original)
-        if (planned) changed++
-        if (planned || clip.autoDucking) updates.set(clipId, { original, planned })
-      }
+      const plan = duckPlan(get().project, sourceTrackId, targetTrackId, activity, options)
       // No overlap and no older automatic envelope to clear: no dirty flag and
       // no empty Undo entry.
-      if (updates.size === 0) return 0
-
-      mutate((project) => {
-        for (const [clipId, update] of updates) {
-          const clip = project.clips[clipId]
-          if (!clip) continue
-          const { original, planned } = update
-          if (!planned) {
-            if (clip.autoDucking) {
-              if (original?.length) clip.volumeKeyframes = original.map((keyframe) => ({ ...keyframe }))
-              else delete clip.volumeKeyframes
-              delete clip.autoDucking
-            }
-            continue
-          }
-          clip.autoDucking = {
-            sourceTrackId,
-            originalVolumeKeyframes: original,
-            duckRatio: options.duckRatio,
-            attack: options.attack,
-            hold: options.hold,
-            release: options.release
-          }
-          clip.volumeKeyframes = planned.map((keyframe) => ({ ...keyframe, id: uid() }))
-        }
-      })
-      return changed
+      if (!plan) return 0
+      mutate((p) => duckIn(p, sourceTrackId, options, plan))
+      return plan.changed
     },
 
     clearAutoDucking: (targetTrackId) => {
-      const state = get()
-      const target = state.project.tracks.find((track) => track.id === targetTrackId)
+      const target = get().project.tracks.find((track) => track.id === targetTrackId)
       if (!target || target.kind !== 'audio' || target.locked) return 0
-      const count = target.clipIds.filter((id) => !!state.project.clips[id]?.autoDucking).length
-      if (count === 0) return 0
-      mutate((project) => {
-        const track = project.tracks.find((candidate) => candidate.id === targetTrackId)!
-        for (const clipId of track.clipIds) {
-          const clip = project.clips[clipId]
-          if (!clip?.autoDucking) continue
-          const original = clip.autoDucking.originalVolumeKeyframes
-          if (original?.length) clip.volumeKeyframes = original.map((keyframe) => ({ ...keyframe }))
-          else delete clip.volumeKeyframes
-          delete clip.autoDucking
-        }
-      })
+      const count = target.clipIds.filter((id) => !!get().project.clips[id]?.autoDucking).length
+      if (count) mutate((p) => clearDuckIn(p, targetTrackId))
       return count
     },
 

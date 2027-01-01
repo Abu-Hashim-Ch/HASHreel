@@ -8,6 +8,7 @@ import { transcribeIntoProject } from '../subtitles/run'
 import type { SpokenLanguage } from '../subtitles/models'
 import { cancelTranscription, type TranscribeProgress } from '../subtitles/transcribe'
 import { isSubtitle } from '../types'
+import { leaveAskedTake } from '../audio/voiceover-run'
 import { findJob, startJob, type Job } from './jobs'
 import { spokenCode } from './format'
 
@@ -22,6 +23,7 @@ let agentTranscribing = 0
  *  (the user's is left alone). */
 export function cancelAgentJobs(): void {
   if (agentTranscribing > 0) cancelTranscription()
+  leaveAskedTake()
 }
 
 /** The agent's transcription jobs, by project version: the same version

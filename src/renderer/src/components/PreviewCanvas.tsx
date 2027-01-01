@@ -22,6 +22,7 @@ import { atlasCamera, placeable, setAtlasKey } from '../templates/model'
 import { mapPointAt } from '../templates/map'
 import { markerCoversWord, remapMarkedWords, toggleMarkedWords, wordIndicesAtSelection } from '../subtitles/marker'
 import { captionMarker, toggleKeyWords } from '../subtitles/keywords'
+import { bigWords, captionWords, toggleBigWords } from '../subtitles/key-line'
 import { NoteDrawLayer } from './NoteDrawLayer'
 import { AgentPreviewLayer } from './agent/AgentLayers'
 import { NoteReviewBar } from './NoteReviewBar'
@@ -108,7 +109,13 @@ export function PreviewCanvas(): JSX.Element {
   // The marker the edited line shows: its own, or its key words.
   const allCaptions = useStore((state) => state.project.captions)
   const capBase = useStore((state) => activeCaptionStyle(state.project))
-  const timingMarker = timingCaption ? captionMarker(timingCaption, allCaptions, capBase) : undefined
+  // (With a big word on, the picker shows and chooses that one.)
+  const bigLook = timingCaption && !timingCaption.style && isSubtitle(timingCaption) && capBase.keyWord?.enabled ? capBase.keyWord : undefined
+  const timingMarker = !timingCaption
+    ? undefined
+    : bigLook
+      ? { enabled: true, color: bigLook.gradient?.enabled ? bigLook.gradient.to : bigLook.color, duration: 0, words: bigWords(captionWords(timingCaption), bigLook, timingCaption.marks) }
+      : captionMarker(timingCaption, allCaptions, capBase)
 
   /**
    * A double-click on a chip in the timeline asks for the same editor. Auto
@@ -289,6 +296,10 @@ export function PreviewCanvas(): JSX.Element {
     // A subtitle with key words on: your choice is kept on the line, and it
     // keeps the subtitles' own look.
     const base = activeCaptionStyle(store.project)
+    if (!current.style && isSubtitle(current) && base.keyWord?.enabled) {
+      store.updateCaption(capEdit.id, { marks: toggleBigWords(current, base.keyWord, targetIndices) })
+      return
+    }
     if (!current.style && isSubtitle(current) && base.keyMark?.enabled) {
       const now = captionMarker(current, store.project.captions, base)?.words ?? []
       store.updateCaption(capEdit.id, { marks: toggleKeyWords(now, targetIndices) })

@@ -363,6 +363,7 @@ export const STRINGS_3C3 = {
   'insp.bg.padY': { en: 'Bg pad Y', tr: 'Arka plan boşluğu Y' },
   'insp.fitWidth': { en: 'Fit to width', tr: 'Genişliğe sığdır' },
   'insp.position': { en: 'Position', tr: 'Konum' },
+  'insp.positionX': { en: 'Left–right position', tr: 'Sağ–sol konumu' },
   'insp.lineLength': { en: 'Line length', tr: 'Satır uzunluğu' },
   'insp.uppercase': { en: 'UPPERCASE', tr: 'BÜYÜK HARF' },
   'insp.lineHeight': { en: 'Line height', tr: 'Satır yüksekliği' },

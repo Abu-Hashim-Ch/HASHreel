@@ -123,6 +123,8 @@ test('a ready job\'s exact words are done here; anything else goes to the agent'
   assert.equal(matchReady('Sessizlikleri kes!'), 'silences')
   assert.equal(matchReady('cut the silences'), 'silences')
   assert.equal(matchReady('ALTYAZI ÜRET'), 'subtitles')
+  assert.equal(matchReady('Place B-roll'), 'broll')
+  assert.equal(matchReady('Place B-roll full screen'), 'brollFull')
   assert.equal(matchReady('cut the silences and add a title'), null)
   assert.equal(matchReady(''), null)
 })

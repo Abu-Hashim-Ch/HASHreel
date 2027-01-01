@@ -3,8 +3,9 @@
 // A note into the voice-over's script (REF-AB, worker S, item 8;
 // REF-AB-PLAN-S.md "Ajanla birleşme"): the agent writes a script the way it
 // already answers (a note of its own, or its reply on the user's note); the
-// note card's "Put in the script" carries it to the Voiceover page. Only the
-// interface does this, on the user's press: no agent tool reaches the script.
+// note card's "Put in the script" carries it to the Voiceover page. This is
+// the user's press; an agent's own way in is a recording the user says yes to
+// (agent/studio-jobs.ts).
 import type { WorkNote } from '../types'
 import { confirmDialog, t } from '../ui'
 import { requestShell } from '../components/app/requests'

@@ -34,6 +34,9 @@
   background: var(--bg-raised);
 }
 .agent-card-title { font-weight: 600; font-size: var(--fs-13); color: var(--text); }
+/* The ready jobs by name, one under the other. */
+.agent-jobs { display: flex; flex-direction: column; gap: var(--space-1); }
+.agent-jobs .ui-btn { width: 100%; justify-content: flex-start; }
 .agent-line { color: var(--text-2); font-size: var(--fs-12); overflow-wrap: anywhere; }
 .agent-line.is-warn { color: var(--agent-text); }
 .agent-line.is-danger { color: var(--danger-text); }

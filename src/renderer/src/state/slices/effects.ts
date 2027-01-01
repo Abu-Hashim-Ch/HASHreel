@@ -6,12 +6,12 @@
 // state/store.ts in HASHreel phase 2B (no change).
 import { generateMotionFx, removeMotionLayer } from '../../effects/cinematic'
 import type { Clip } from '../../types'
-import { isPictureAsset, neutralGrade, uid } from '../../types'
-import { sortTrack } from '../../commands/ops/base'
+import { isPictureAsset, uid } from '../../types'
 import { setTransition } from '../../commands/clips'
 import { cinematize, clearTransitions, gentlePan, mixTransitions, presetTransitions, risers, stillImageFx, transitionSfx } from '../../commands/effects'
 import { env, runKey } from '../shared'
 import type { EditorState } from '../editor-state'
+import { addLookIn } from '../../commands/ops/studio'
 import type { GetState, Mutate, SetState } from './types'
 
 export type EffectActions = Pick<EditorState, 
@@ -209,42 +209,7 @@ export function effectActions(set: SetState, get: GetState, mutate: Mutate): Eff
 
     addLookLayer: (look, start, end, over = 'below') => {
       const id = uid()
-      const a = Math.max(0, start)
-      const b = Math.max(a + 0.5, end)
-      mutate((p) => {
-        const free = (t: (typeof p.tracks)[number]): boolean =>
-          t.clipIds.every((cid) => {
-            const c = p.clips[cid]
-            return !c || c.start >= b - 1e-6 || c.start + c.duration <= a + 1e-6
-          })
-        // The top video track if that stretch of it is free (and it holds
-        // only layers), else a new track on top: it lies over the footage.
-        let track = p.tracks.find((t) => t.kind === 'video')
-        const onlyLayers = track ? track.clipIds.every((cid) => p.clips[cid]?.adjustment) : false
-        if (!track || track.locked || track.hidden || !free(track) || !onlyLayers) {
-          const count = p.tracks.filter((t) => t.kind === 'video').length
-          track = { id: uid(), kind: 'video', name: `V${count + 1}`, clipIds: [] }
-          p.tracks.unshift(track)
-        }
-        const { width, height } = p.settings
-        const clip: Clip = {
-          id,
-          assetId: '',
-          adjustment: true,
-          trackId: track.id,
-          start: a,
-          inPoint: 0,
-          duration: b - a,
-          transform: { x: width / 2, y: height / 2, scale: 1, rotation: 0 },
-          volume: 0,
-          grade: neutralGrade(),
-          ...(look ? { cameraLook: { ...look } } : {}),
-          ...(over !== 'below' ? { lookOver: over } : {})
-        }
-        p.clips[id] = clip
-        track.clipIds.push(id)
-        sortTrack(p, track)
-      })
+      mutate((p) => addLookIn(p, id, look, start, end, over))
       set({ selectedClipIds: [id], templateSel: null })
       return id
     },

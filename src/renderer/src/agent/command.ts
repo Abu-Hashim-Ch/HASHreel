@@ -33,8 +33,8 @@ export function selectionText(sel: Selection, max = 20): string {
 
 // ---- ready commands ----------------------------------------------------------
 
-export type ReadyId = 'silences' | 'repeats' | 'fillers' | 'subtitles' | 'loudness' | 'images'
-export const READY: readonly ReadyId[] = ['silences', 'repeats', 'fillers', 'subtitles', 'loudness', 'images']
+export type ReadyId = 'silences' | 'repeats' | 'fillers' | 'subtitles' | 'loudness' | 'images' | 'broll' | 'brollFull'
+export const READY: readonly ReadyId[] = ['silences', 'repeats', 'fillers', 'subtitles', 'loudness', 'images', 'broll', 'brollFull']
 
 /** Lower case (Turkish İ/I too), no accents, no punctuation, one space. */
 export function fold(s: string): string {
@@ -57,7 +57,9 @@ export const READY_PHRASES: Record<ReadyId, readonly string[]> = {
   fillers: ['dolgulari bul', 'dolgulari kes', 'find fillers', 'cut fillers', 'remove fillers', 'remove filler words'],
   subtitles: ['altyazi uret', 'altyazi olustur', 'altyazilari uret', 'make subtitles', 'generate subtitles', 'create subtitles', 'transcribe'],
   loudness: ['ses seviyesini esitle', 'sesi esitle', 'even out loudness', 'normalize loudness', 'normalize audio', 'level the audio'],
-  images: ['gorselleri seslendirmeye diz', 'gorselleri diz', 'place pictures on the narration', 'place images on the narration', 'place the images']
+  images: ['gorselleri seslendirmeye diz', 'gorselleri diz', 'place pictures on the narration', 'place images on the narration', 'place the images'],
+  broll: ['b roll yerlestir', 'b roll ekle', 'place b roll', 'add b roll', 'place the b roll'],
+  brollFull: ['b roll tam ekran', 'place b roll full screen', 'add b roll full screen', 'full screen b roll']
 }
 
 /** The ready command a typed request is, or null (then it goes to the agent). */

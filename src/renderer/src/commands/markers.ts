@@ -10,7 +10,7 @@ const COLORS = ['#ffd83d', '#4fa8ff', '#ff7ab0', '#7ade7a', '#b98cff']
 
 export const addMarker = defineCommand({
   name: 'marker.add',
-  summary: 'Put a marker on the ruler at a time. Returns its id.',
+  summary: 'Add a marker. Returns its id.',
   params: s.object({ time: s.time(), note: s.optional(s.string({ max: 500 })), id: s.optional(s.id('An id for the new marker')) }),
   check(p, { id }) {
     requireFreshId(p, id, 'marker.add')
@@ -26,7 +26,7 @@ export const addMarker = defineCommand({
 
 export const updateMarker = defineCommand({
   name: 'marker.update',
-  summary: 'Move a marker or change its note, label or colour.',
+  summary: 'Move or change a marker: its time, note, label or colour.',
   params: s.object({
     id: s.id(),
     patch: s.object({ time: s.optional(s.time()), color: s.optional(s.color()), note: s.optional(s.string({ max: 500 })), label: s.optional(s.string({ max: 80 })) })
@@ -43,7 +43,7 @@ export const updateMarker = defineCommand({
 
 export const deleteMarker = defineCommand({
   name: 'marker.delete',
-  summary: 'Remove a marker from the ruler.',
+  summary: 'Remove a marker.',
   params: s.object({ id: s.id() }),
   check(p, { id }) {
     requireMarker(p, id, 'marker.delete')

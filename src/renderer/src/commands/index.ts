@@ -12,7 +12,8 @@ import {
 import { cinematize, clearTransitions, gentlePan, mixTransitions, presetTransitions, risers, stillImageFx, transitionSfx } from './effects'
 import { addShape, addText, deleteCaptions, editLine, setCaptionOwnStyle, setCaptionShape, setCaptionStyle, updateCaption } from './captions'
 import { addMarker, deleteMarker, updateMarker } from './markers'
-import { addTrack, deleteTrack, moveTrack, renameTrack, setMagnet } from './tracks'
+import { addTrack, deleteTrack, moveTrack, renameTrack, setMagnet, setTrack } from './tracks'
+import { addLook, cleanVoice, duckMusic, extractAudio, freezeClip, setTracker } from './studio'
 import { placeTemplate } from './templates'
 import { placeBroll, placeImages } from './automation'
 import { addNote, deleteNote, setNoteStatus, updateNote } from './notes'
@@ -30,7 +31,8 @@ const LIST: Command<never, unknown>[] = [
   mixTransitions, presetTransitions, clearTransitions, cinematize, gentlePan, stillImageFx, transitionSfx, risers,
   addText, addShape, updateCaption, editLine, deleteCaptions, setCaptionStyle, setCaptionOwnStyle, setCaptionShape,
   addMarker, updateMarker, deleteMarker,
-  addTrack, deleteTrack, moveTrack, renameTrack, setMagnet,
+  addTrack, deleteTrack, moveTrack, renameTrack, setMagnet, setTrack,
+  freezeClip, extractAudio, cleanVoice, addLook, duckMusic, setTracker,
   placeTemplate, placeImages, placeBroll,
   addNote, updateNote, setNoteStatus, deleteNote,
   setCodeParams, setProjectLook, setCodeEdits,

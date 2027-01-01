@@ -34,7 +34,9 @@ export const FAMILIES: Readonly<Record<string, (params: P) => Family>> = {
   'clip.addMedia': S,
   'clip.append': S,
   'clip.duplicate': S,
-  'clip.set': (p) => (p.speed !== undefined ? 'structural' : 'record'),
+  // (Keys and animations lie at times of the whole clip, a generated motion is
+  // made for it: on a piece of the clip they would mean something else.)
+  'clip.set': (p) => (['speed', 'speedCurve', 'keys', 'anim', 'motion', 'ambientFx', 'moves'].some((k) => p[k] !== undefined) || (p.mask as P | null | undefined)?.keys !== undefined ? 'structural' : 'record'),
   'clip.setTransform': () => 'record',
   'clip.setOpacity': () => 'record',
   'clip.setVolume': () => 'record',
@@ -65,6 +67,13 @@ export const FAMILIES: Readonly<Record<string, (params: P) => Family>> = {
   'track.delete': S,
   'track.move': S,
   'track.setMagnet': S,
+  'track.set': S,
+  'studio.freeze': S,
+  'studio.extractAudio': S,
+  'studio.cleanVoice': S,
+  'studio.addLook': S,
+  'studio.duck': S,
+  'studio.tracker': S,
   'template.place': S,
   'automation.placeImages': S,
   'broll.place': S

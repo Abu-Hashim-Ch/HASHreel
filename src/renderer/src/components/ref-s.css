@@ -31,6 +31,8 @@
 .cap-source-warn { display: flex; gap: var(--space-2); align-items: flex-start; }
 .cap-source-warn > svg { flex: none; margin-top: 2px; color: var(--warn); }
 .cap-looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.cap-look-group { grid-column: 1 / -1; margin-top: var(--space-2); font-size: var(--fs-11); font-weight: 600; color: var(--text-2); }
+.cap-look-edit { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-3); }
 .cap-look.cap-look {
   display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-1); min-width: 0;
   border: var(--border-w) solid var(--line); border-radius: var(--r-card); background: var(--bg-app); color: var(--text-2); cursor: pointer;

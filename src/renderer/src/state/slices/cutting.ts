@@ -4,21 +4,20 @@
 // silence cuts, paste and duplicate, freeze frame, compound clips, the
 // adjustment layer. Moved out of state/store.ts in HASHreel phase 2B
 // (no change).
-import { automationOf, freshCopy, freshNestedIds, holdFxKeys, remapClipAutomation, slipAutomation } from '../../timeline/slice'
+import { automationOf, freshCopy, remapClipAutomation, slipAutomation } from '../../timeline/slice'
 import type { Asset, Clip, Project, Track } from '../../types'
-import { clipsOfTrack, instanceOf, neutralGrade, uid } from '../../types'
+import { clipsOfTrack, neutralGrade, uid } from '../../types'
 import { setTemplateCut } from '../../templates/model'
 import { applyAutoPack, clone, dropLoneLinks, findTrack, forgetClips, freeTrackAt, settleClipOnTrack, sortTrack } from '../../commands/ops/base'
-import { divideAutomation, divideClipExtras, targetClipAt } from '../../commands/ops/split'
-import { insertTimeElsewhere, lockedBehind, ripplePlan } from '../../commands/ops/ripple'
+import { targetClipAt } from '../../commands/ops/split'
+import { freezeIn } from '../../commands/ops/studio'
+import { lockedBehind, ripplePlan } from '../../commands/ops/ripple'
 import { notify } from '../../ui/toast-core'
 import { transitionsOfCopy } from '../../timeline/transition-links'
 import { t } from '../../ui/strings'
-import { localAtMedia, mediaAtLocal, partOf, takePart } from '../../timeline/media-time'
+import { localAtMedia, partOf, takePart } from '../../timeline/media-time'
 import { shiftCurve } from '../../timeline/speed-curve'
 import { minClipLength } from '../../timeline/speed'
-import { clipOpacityAt, clipTransformAt, maskGeomAt } from '../../playback/pose'
-import { automationGainAt } from '../../audio/envelope'
 import { applySilence, cutCaptionRange, cutRangeOnTrack, cutRanges, mergeCutRanges, rippleTrim, rippleTrimPlan, silenceByClip, silenceRanges, trackCutPlan } from '../../commands/timeline'
 import { addMarker, updateMarker } from '../../commands/markers'
 import { deletableClipIds, deleteClips, duplicateInto, keepRange, ownTrackClosePlan, rippleLeavesGap, slipClip, splitClips, splitsAnything, trimEnd, trimHead, unlinkClips } from '../../commands/clips'
@@ -489,87 +488,7 @@ export function cuttingActions(set: SetState, get: GetState, mutate: Mutate): Cu
         })?.id
       if (!clipId) return
       if (refusedByLock([clipId], s.linkAV)) return
-      mutate((p) => {
-        const clip = p.clips[clipId]
-        if (!clip) return
-        const track = findTrack(p, clip.trackId)
-        if (!track || track.locked) return
-        if (t <= clip.start + 0.05 || t >= clip.start + clip.duration - 0.05) return
-        const cutAt = t - clip.start
-        // The frame on screen at the playhead (a backwards clip shows its
-        // media from the end: timeline/media-time.ts).
-        const mediaT = mediaAtLocal(clip, cutAt)
-        const source = automationOf(clip)
-        // What its keys show at the playhead: the held frame keeps it (phase
-        // Ç2c.1, decision 5; report K5: it showed the clip's static pose, so
-        // the picture jumped into and out of the hold).
-        const held = {
-          transform: clipTransformAt(clip, cutAt),
-          opacity: clipOpacityAt(clip, cutAt),
-          mask: clip.mask ? maskGeomAt(clip.mask, cutAt) : null,
-          volume: automationGainAt(clip, cutAt)
-        }
-        // Split: left keeps the original id; right resumes after the hold.
-        const right: Clip = { ...clone(clip), id: uid(), instance: instanceOf(clip) }
-        // (A compound's children: ids of their own in each copy; phase 11b.)
-        freshNestedIds(right)
-        takePart(right, clip, cutAt, clip.duration)
-        right.duration = clip.start + clip.duration - t
-        right.start = t + holdSec
-        takePart(clip, clip, 0, cutAt)
-        clip.duration = cutAt
-        // The same division a normal split does (phase Ç2c.1, decision 1).
-        divideAutomation(clip, right, cutAt, source)
-        // The hold itself.
-        const hold: Clip = { ...clone(clip), id: uid() }
-        freshNestedIds(hold)
-        // The held frame is its own thing, not a piece of the footage.
-        delete hold.instance
-        hold.start = t
-        hold.duration = holdSec
-        hold.freeze = mediaT
-        delete hold.speedCurve
-        delete hold.transitionOut
-        // A held frame animates nothing. The legacy array was cleared and the
-        // per-channel one — the one clips actually use now — was not, so the
-        // hold played the whole move over a frozen picture.
-        delete hold.channels
-        holdFxKeys(hold, cutAt)
-        delete hold.volumeKeyframes
-        delete hold.autoDucking
-        if (hold.mask) delete hold.mask.keyframes
-        hold.transform = { ...held.transform }
-        hold.opacity = held.opacity
-        hold.volume = held.volume
-        if (hold.mask && held.mask) {
-          const { points, rot, ...geom } = held.mask
-          Object.assign(hold.mask, geom)
-          if (rot !== undefined) hold.mask.rot = rot
-          if (points) hold.mask.points = points.map((q) => ({ ...q }))
-        }
-        p.clips[right.id] = right
-        p.clips[hold.id] = hold
-        track.clipIds.push(right.id, hold.id)
-        divideClipExtras(p, clip, right, cutAt + right.duration, cutAt, cutAt)
-        // The hold is a still: no way in or out of its own.
-        delete hold.anim
-        delete hold.fadeIn
-        delete hold.fadeOut
-        delete hold.motionFx
-        // Everything after the split point shifts right by the hold.
-        for (const id of track.clipIds) {
-          const other = p.clips[id]
-          if (other && other.id !== clip.id && other.id !== hold.id && other.id !== right.id && other.start >= t) {
-            other.start += holdSec
-          }
-        }
-        sortTrack(p, track)
-        // And the rest of the timeline with it: the other tracks (the linked
-        // voice above all), markers, Shorts bands and the
-        // templates. Only this track moved before, so lip-sync was off by
-        // the hold from there on.
-        insertTimeElsewhere(p, t, holdSec, track.id, get().linkAV ? clip.linkId : undefined)
-      })
+      mutate((p) => void freezeIn(p, clipId, t, holdSec, get().linkAV))
     },
 
     compoundSelection: () => {

@@ -53,6 +53,7 @@ import { STRINGS_YAZI2 } from './strings-yazi2'
 import { STRINGS_REF_P } from './strings-ref-p'
 import { STRINGS_ZONES } from './strings-zones'
 import { STRINGS_REF_S } from './strings-ref-s'
+import { STRINGS_CAPTION_LOOKS } from './strings-caption-looks'
 import { STRINGS_D22_B } from './strings-d22-b'
 import { STRINGS_D22_A } from './strings-d22-a'
 import { STRINGS_D22_D } from './strings-d22-d'
@@ -233,6 +234,7 @@ export const STRINGS = {
   ...STRINGS_ZONES,
   // ---- REF-AB, worker S: voiceover, the subtitles' source and style grid (ui/strings-ref-s.ts)
   ...STRINGS_REF_S,
+  ...STRINGS_CAPTION_LOOKS,
   ...STRINGS_D22_B,
   // ---- D22, worker A: an agent's edit in the user's words (ui/strings-d22-a.ts)
   ...STRINGS_D22_A,
@@ -303,6 +305,12 @@ export const STRINGS = {
   'agent.ready.subtitles': { en: 'Make subtitles', tr: 'Altyazı üret' },
   'agent.ready.loudness': { en: 'Even out loudness', tr: 'Ses seviyesini eşitle' },
   'agent.ready.images': { en: 'Place pictures on the narration', tr: 'Görselleri seslendirmeye diz' },
+  'agent.jobs.title': { en: 'Ready jobs', tr: 'Hazır işler' },
+  'agent.jobs.note': { en: 'Done here, no agent needed. Edits wait as a draft you accept or reject.', tr: 'Burada yapılır, ajan gerekmez. Değişiklikler kabul ya da reddedeceğin bir taslakta bekler.' },
+  'agent.ready.broll': { en: 'Place B-roll beside the speaker', tr: 'B-roll’u konuşanın yanına yerleştir' },
+  'agent.ready.brollFull': { en: 'Place B-roll full screen', tr: 'B-roll’u tam ekran yerleştir' },
+  'agent.ready.broll.hint': { en: 'Puts unused pictures and videos from Media where the subtitles say their file name', tr: 'Medyadaki kullanılmamış görselleri ve videoları, altyazıda dosya adlarının geçtiği yere koyar' },
+  'agent.ready.broll.none': { en: 'No B-roll placed: make subtitles first, and name the files after words that are said (for example “helmet.jpg”).', tr: 'B-roll yerleştirilmedi: önce altyazı üret ve dosyalara söylenen sözcüklerin adını ver (örneğin “kask.jpg”).' },
   'agent.ready.none': { en: '{what}: nothing found.', tr: '{what}: bir şey bulunamadı.' },
   'agent.ready.busy': { en: "The agent's draft is waiting: accept or reject it first.", tr: 'Ajanın taslağı bekliyor: önce kabul et ya da reddet.' },
   'agent.ready.failed': { en: 'Could not do it: {error}', tr: 'Yapılamadı: {error}' },

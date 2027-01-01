@@ -4,7 +4,8 @@
 // the choices, one set per window, remembered in the profile (localStorage),
 // never in the project (writing a script is not an unsaved change). The
 // script also takes text from elsewhere in the interface: a note's "Put in
-// the script" (NotesPanel.tsx). No agent tool writes here.
+// the script" (NotesPanel.tsx). An agent's text comes in only with a
+// recording the user said yes to (agent/studio-jobs.ts).
 import { create } from 'zustand'
 import { countdownOf, scriptWith, type Countdown } from './voiceover'
 

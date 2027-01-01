@@ -8,6 +8,8 @@ import type { Caption, CaptionShape, CaptionStyle, Project, ShapeKind } from '..
 import { uid } from '../types'
 import { alignCaptionWordsToText } from '../subtitles/split'
 import { remapMarkedWords } from '../subtitles/marker'
+import { gridLooks, lookPatch } from '../subtitles/caption-looks'
+import { KEY_WORD_DEFAULT, POPUPS } from '../subtitles/key-line'
 import { clone } from './ops/base'
 import { CommandError, defineCommand, type CommandEnv } from './core'
 import { s } from './schema'
@@ -37,6 +39,24 @@ export const styleFields = s.object({
   rotate: s.optional(s.number({ min: -7, max: 7, description: 'Radians' })),
   fitWidth: s.optional(s.number({ min: 0, max: 1 }))
 }, 'Subtitle style fields to change')
+
+/** The ready looks by name, as on the Captions page. */
+const LOOKS = new Map(gridLooks([], {}).map((g) => [g.id, g.look]))
+
+/** The big word's fields an agent may set (CaptionStyle.keyWord). */
+const bigWordFields = s.object({
+  enabled: s.optional(s.boolean()),
+  pick: s.optional(s.enum(['auto', 'last', 'first'] as const)),
+  fontFamily: s.optional(s.string({ min: 1, max: 80 })),
+  fontWeight: s.optional(s.integer({ min: 100, max: 1000 })),
+  uppercase: s.optional(s.boolean()),
+  scale: s.optional(s.number({ min: 0.5, max: 4, description: 'Times the text size' })),
+  color: s.optional(s.color()),
+  colorTo: s.optional(s.color('Bottom colour: color to colorTo')),
+  glow: s.optional(s.number({ min: 0, max: 1 })),
+  glowColor: s.optional(s.color()),
+  motion: s.optional(s.enum(['same', ...POPUPS] as const))
+}, 'The big word of each line')
 
 /** The line fields an agent may change. */
 const lineFields = s.object({
@@ -78,7 +98,7 @@ function addTitle(p: Project, time: number, text: string): string {
 
 export const addText = defineCommand({
   name: 'text.add',
-  summary: 'Add a title (manual text) for 2.5 s from a time, on the first text layer free there. Returns its id.',
+  summary: 'Add a title for 2.5 s. It goes on the first text layer free there. Returns its id.',
   params: s.object({ time: s.time(), text: s.optional(s.string({ max: 2000 })), id: s.optional(s.id('An id for the new title')) }),
   check(p, { id }) {
     requireFreshId(p, id, 'text.add')
@@ -225,7 +245,7 @@ export const updateCaption = defineCommand({
 
 export const editLine = defineCommand({
   name: 'caption.editLine',
-  summary: 'Change a subtitle line\'s text and/or times (seconds); its words keep their times where they are unchanged.',
+  summary: 'Change a line\'s text or times; its words keep their times where they are unchanged.',
   params: s.object({ id: s.id(), text: s.optional(s.string({ max: 2000 })), start: s.optional(s.time()), end: s.optional(s.time()) }),
   check(p, { id }) {
     requireCaption(p, id, 'caption.editLine')
@@ -246,7 +266,7 @@ export const editLine = defineCommand({
 
 export const deleteCaptions = defineCommand({
   name: 'caption.delete',
-  summary: 'Delete subtitle lines, titles or shapes by id (nothing moves).',
+  summary: 'Delete lines, titles or shapes. Nothing moves.',
   params: s.object({ ids: s.array(s.id(), { min: 1 }) }),
   check(p, { ids }) {
     for (const id of ids) requireCaption(p, id, 'caption.delete')
@@ -258,10 +278,30 @@ export const deleteCaptions = defineCommand({
 
 export const setCaptionStyle = defineCommand({
   name: 'caption.setStyle',
-  summary: 'Change the subtitle style of the whole project (font, size, colours, position…).',
-  params: s.object({ patch: styleFields }),
-  apply(p, { patch }): void {
-    Object.assign(p.captionStyle, patch as Partial<CaptionStyle>)
+  summary: 'Change the project\'s subtitle style (font, size, colours, position…).',
+  params: s.object({
+    patch: s.optional(styleFields),
+    look: s.optional(s.enum([...LOOKS.keys()], 'A ready look, put on first')),
+    bigWord: s.optional(bigWordFields),
+    spokenColor: s.optional(s.color('The word being said'))
+  }),
+  check(_p, { patch, look, bigWord, spokenColor }) {
+    if (!patch && !look && !bigWord && !spokenColor) throw new CommandError('caption.setStyle', 'nothing to change')
+  },
+  apply(p, { patch, look, bigWord, spokenColor }): void {
+    const style = p.captionStyle
+    if (look) Object.assign(style, lookPatch(LOOKS.get(look)!))
+    if (bigWord) {
+      // (One colour given: that one, flat; two: top to bottom.)
+      const { colorTo, ...own } = bigWord
+      const now = style.keyWord ?? KEY_WORD_DEFAULT
+      const from = own.color ?? (now.gradient?.enabled ? now.gradient.from : now.color)
+      const fill = colorTo ? { color: colorTo, gradient: { enabled: true, from, to: colorTo } } : own.color ? { gradient: { enabled: false, from: own.color, to: own.color } } : {}
+      const glow = colorTo ?? own.color
+      style.keyWord = { ...now, enabled: true, ...(glow ? { glowColor: glow } : {}), ...(own as Partial<typeof now>), ...fill }
+    }
+    if (spokenColor) style.highlight = { scale: 1, ...style.highlight, enabled: true, color: spokenColor }
+    if (patch) Object.assign(style, patch as Partial<CaptionStyle>)
   }
 })
 

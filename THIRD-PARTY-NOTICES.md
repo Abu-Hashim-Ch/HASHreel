@@ -30,14 +30,24 @@ carry.
 | --- | --- | --- | --- |
 | Anton | OFL-1.1 | https://fonts.google.com/specimen/Anton | Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git) |
 | Archivo Black | OFL-1.1 | https://fonts.google.com/specimen/Archivo+Black | Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack) |
+| Archivo Expanded Black | OFL-1.1 | https://fonts.google.com/specimen/Archivo | Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) |
 | Bangers | OFL-1.1 | https://fonts.google.com/specimen/Bangers | Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers) |
 | Bebas Neue | OFL-1.1 | https://fonts.google.com/specimen/Bebas+Neue | Copyright 2019 The Bebas Neue Project Authors (https://github.com/dharmatype/Bebas-Neue) |
+| Instrument Serif | OFL-1.1 | https://fonts.google.com/specimen/Instrument+Serif | Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) |
 | Inter | OFL-1.1 | https://fonts.google.com/specimen/Inter | Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) |
 | Luckiest Guy | Apache-2.0 | https://fonts.google.com/specimen/Luckiest+Guy | Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved. |
 | Merriweather | OFL-1.1 | https://fonts.google.com/specimen/Merriweather | Copyright 2024 The Merriweather Project Authors (https://github.com/EbenSorkin/Merriweather4) with Reserved Font Name "Merriweather". |
+| Montserrat Thin | OFL-1.1 | https://fonts.google.com/specimen/Montserrat | Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat) |
 | Oswald | OFL-1.1 | https://fonts.google.com/specimen/Oswald | Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont) |
+| Pacifico | OFL-1.1 | https://fonts.google.com/specimen/Pacifico | Copyright 2018 The Pacifico Project Authors (https://github.com/googlefonts/Pacifico) |
 | Permanent Marker | Apache-2.0 | https://fonts.google.com/specimen/Permanent+Marker | Copyright (c) 2010 by Font Diner, Inc. All rights reserved. |
+| Playfair Display | OFL-1.1 | https://fonts.google.com/specimen/Playfair+Display | Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display". |
+| Poppins ExtraBold | OFL-1.1 | https://fonts.google.com/specimen/Poppins | Copyright 2014-2017 Indian Type Foundry (info@indiantypefoundry.com) |
+| Poppins SemiBold | OFL-1.1 | https://fonts.google.com/specimen/Poppins | Copyright 2014-2017 Indian Type Foundry (info@indiantypefoundry.com) |
 | Rock Salt | Apache-2.0 | https://fonts.google.com/specimen/Rock+Salt | Copyright (c) 2010 by Font Diner, Inc DBA Sideshow. All rights reserved. |
+
+"Montserrat Thin" is the name the variable Montserrat file (weights 100 to 900) declares;
+it is shown as "Montserrat".
 
 Permanent Marker and Rock Salt are shown in the font list as "Handwritten
 (marker)" and "Handwritten (pen)". The family names themselves are unchanged —
@@ -57,6 +67,12 @@ shortcuts, in JetBrains Mono:
 Note: the OFL permits redistribution and bundling, but **Reserved Font Names
 may not be reused for modified versions**. Do not rename or re-release modified
 copies of these fonts under their original names.
+
+## Subtitle animations
+
+A few of the designed subtitle animations (`src/renderer/src/playback/draw/caption-design.ts`:
+the punch, shake, bounce and block entrances, and the letter ones) take their timing from
+Pulse Captions / Capkit by Smallest AI, MIT licence (`licenses/MIT.txt`). The code is this project's own.
 
 ## Runtime dependencies
 

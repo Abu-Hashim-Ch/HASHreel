@@ -95,6 +95,13 @@ export const MARK_OF: Readonly<Record<string, readonly MarkKind[]>> = {
   'track.delete': ['track'],
   'track.move': ['track'],
   'track.setMagnet': ['track'],
+  'track.set': ['track'],
+  'studio.freeze': ['add', 'trim', 'split'],
+  'studio.extractAudio': ['add', 'set'],
+  'studio.cleanVoice': ['set', 'add'],
+  'studio.addLook': ['add'],
+  'studio.duck': ['set'],
+  'studio.tracker': ['film', 'set'],
   'template.place': ['pin'],
   'automation.placeImages': ['add'],
   'broll.place': ['add']

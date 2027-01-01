@@ -17,11 +17,12 @@ import { UndoSlider, UndoSliderNum } from './sliders'
 import { KEY_MARK_DEFAULT, keyWordPlan } from '../../subtitles/keywords'
 import { FontSelect, BoilControls, AddFontButton, weightOptions } from './fonts'
 import { ManualTextEditor } from './text-editor'
+import { BigWordSection, WholeLineSection } from './caption-design'
+import { POPUPS } from '../../subtitles/key-line'
 import { BareButton } from '../../ui/Button'
 import { fmtPct } from '../../ui/format'
 
 const PLACES = ['left', 'center', 'right'] as const
-const POPUPS = ['pop', 'fade', 'rise', 'focus', 'soft', 'lift', 'ghost', 'fluid', 'plain', 'bloom', 'wave', 'glide', 'tilt', 'drift', 'type', 'marker', 'shimmer', 'flip'] as const
 export function SubsTab(): JSX.Element {
   const t = useT()
   const captions = useStore((s) => s.project.captions)
@@ -160,6 +161,8 @@ export function SubsTab(): JSX.Element {
         )}
       </Section>
 
+      <BigWordSection style={style} setCaptionStyle={setCaptionStyle} />
+      <WholeLineSection style={style} setCaptionStyle={setCaptionStyle} />
       <KeyWordsSection style={style} setCaptionStyle={setCaptionStyle} captions={captions} />
 
       <Section id="Emoji decoration" icon="sticky-note" title={t('insp.emoji.title')}>
@@ -263,6 +266,8 @@ export function SubsTab(): JSX.Element {
           fmt={(v) => (v <= 0 ? t('f9y.offLower') : fmtPct(v))}
         />
         <UndoSlider label={t('insp.position')} testid="subs.style.position" value={style.posY} onChange={(posY) => setCaptionStyle({ posY })} min={0.05} max={0.95} />
+        <UndoSlider label={t('insp.positionX')} testid="subs.style.position-x" value={style.posX ?? 0.5} onChange={(posX) => setCaptionStyle({ posX })} min={0.05} max={0.95} />
+        <UndoSliderNum label={t('insp.clip.rotate')} testid="subs.style.rotate" value={((style.rotate ?? 0) * 180) / Math.PI} onChange={(deg) => setCaptionStyle({ rotate: (deg * Math.PI) / 180 })} min={-180} max={180} step={1} suffix="°" />
         <UndoSlider label={t('insp.lineLength')} value={style.maxLineChars} onChange={(maxLineChars) => setCaptionStyle({ maxLineChars: Math.round(maxLineChars) })} min={10} max={60} step={1} fmt={(v) => v.toFixed(0)} />
         <Toggle label={t('insp.uppercase')} checked={style.uppercase} onChange={(on) => setCaptionStyle({ uppercase: on })} />
         <UndoSlider label={t('insp.lineHeight')} testid="subs.style.line-height" value={style.lineHeight ?? 1.25} onChange={(lineHeight) => setCaptionStyle({ lineHeight })} min={0.9} max={2} step={0.01} />
@@ -290,6 +295,10 @@ export function SubsTab(): JSX.Element {
   )
 }
 
+
+/** A preset from before the designed looks has none of their fields: applied,
+ *  it takes the ones now on off too. */
+const NO_DESIGN: Partial<CaptionStyle> = { italic: undefined, keyWord: undefined, enter: undefined, unsaid: undefined, said: undefined, oneWord: undefined }
 
 export const PRESETS_KEY = 'autocut-caption-presets'
 
@@ -395,7 +404,7 @@ export function CaptionPresets({
       <div className="insp-grid">
         {BUILT_IN_LOOKS.map(([key, look, hint]) => (
           <Tooltip key={key} content={t(hint)}>
-            <Button size="sm" onClick={() => apply(look)}>{t(key)}</Button>
+            <Button size="sm" onClick={() => apply({ ...NO_DESIGN, ...look })}>{t(key)}</Button>
           </Tooltip>
         ))}
       </div>
@@ -407,7 +416,7 @@ export function CaptionPresets({
       {Object.entries(presets).map(([key, preset]) => (
         <div key={key} className="insp-kf-row">
           <span className="insp-queue-name">{key}</span>
-          <Button size="sm" variant="ghost" onClick={() => apply(preset)}>{t('insp.apply')}</Button>
+          <Button size="sm" variant="ghost" onClick={() => apply({ ...NO_DESIGN, ...preset })}>{t('insp.apply')}</Button>
           <IconButton icon="x" size="sm" variant="ghost" label={t('insp.presets.delete', { name: key })} onClick={() => remove(key)} />
         </div>
       ))}

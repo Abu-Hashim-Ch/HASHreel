@@ -43,9 +43,9 @@ Turning **Agent access** off closes the server: nothing listens.
 | `frames` | The picture at 1–12 moments, drawn as the export draws it, in one image (a grid with the times). |
 | `changes` | What changed since a version it read: cheaper than reading everything again. |
 | `analyze` | Measurements made by HASHreel on this computer: silences, filler sounds, repeated sentences, loudness and tempo, a pre-export check, picture plans for numbered images, keywords. HASHreel finds; the agent (and you) decide. |
-| `edit` | Edits: cuts, moves, titles, transitions, templates and more, in one step. |
+| `edit` | Edits: cuts, moves, titles, transitions, templates and more, in one step. Also a clip's own controls, within the sliders' limits (color and LUT, effects, mask, crop, green screen, sound effects, animation, speed curve, keyframes), and a track's hide, mute, solo and name. It can also hold a frame, take a video's sound out, add a camera look, give a clip moves and make a motion tracker. |
 | `notes` | Your work notes: it reads the ones waiting and answers them; you approve. |
-| `job` | Long work: subtitles written by HASHreel's own speech model. The language is the project's spoken language (the Subtitles tab's choice; a new project takes the interface's language), or Turkish or English when the agent names one. The `project` answer says which it is. |
+| `job` | Long work: subtitles written by HASHreel's own speech model. The language is the project's spoken language (the Subtitles tab's choice; a new project takes the interface's language), or Turkish or English when the agent names one. The `project` answer says which it is. Also cleans a voice recording and lowers the music under speech (each gives a result for `edit` to apply), and asks you to record a voice-over: the microphone opens only after you say yes, each time. |
 | `code_clip` | A code clip: makes its folder with an empty `index.html` and places it; checks a page (errors, blank or unstable frames, its length). |
 | `wait` | Waits for what you send from HASHreel: returns the moment you send (notes, a job you wrote, your answer on the draft); if nothing comes it says "nothing yet" after a few minutes and the agent calls it again. |
 
@@ -78,7 +78,7 @@ How it arrives: when the agent finishes its work it calls the `wait` tool and wa
 - The tool definitions are kept small, and `changes` saves re-reading.
 - Pictures are sent only when the agent asks for frames, at the **Default frame width** you choose (384, 512 or 768 px).
 - The **Agent** tab's meter shows how many tokens HASHreel's tools sent the agent and how they split (text, frames, definitions). The agent's own thinking and writing are not included.
-- **Ready jobs** in the command box (cut silences and others) run in HASHreel itself: nothing goes to the agent, 0 tokens. The tags over the box (selected clips, files, a range, a region drawn on the frame) show in the agent's next `project` call.
+- **Ready jobs** in the command box (cut silences, place B-roll where a file's name is said, and others) run in HASHreel itself: nothing goes to the agent, 0 tokens. The tags over the box (selected clips, files, a range, a region drawn on the frame) show in the agent's next `project` call.
 
 ## What goes to the agent, what does not
 

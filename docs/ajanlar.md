@@ -43,9 +43,9 @@ Geliştirme kopyası (HASHreel Dev) kendi adıyla (`hashreel-dev`), kendi portuy
 | `frames` | 1–12 andaki görüntü, dışa aktarmanın çizdiği gibi, tek bir resimde (zamanlarıyla bir ızgara). |
 | `changes` | Okuduğu bir sürümden beri ne değişti: her şeyi yeniden okumaktan ucuz. |
 | `analyze` | HASHreel'nun bu bilgisayarda yaptığı ölçümler: sessizlikler, dolgu sesleri, tekrarlanan cümleler, ses yüksekliği ve tempo, dışa aktarma öncesi denetim, numaralı resimler için yerleşim planı, anahtar kelimeler. HASHreel bulur; ajan (ve sen) karar verir. |
-| `edit` | Düzenlemeler: kesimler, taşımalar, başlıklar, geçişler, şablonlar ve daha fazlası, tek adımda. |
+| `edit` | Düzenlemeler: kesimler, taşımalar, başlıklar, geçişler, şablonlar ve daha fazlası, tek adımda. Klibin kendi ayarları da, kaydırıcıların sınırları içinde (renk ve LUT, efektler, maske, kırpma, yeşil ekran, ses efektleri, animasyon, hız eğrisi, anahtar kareler) ve bir izin gizleme, susturma, solo ve adı. Kareyi dondurabilir, videonun sesini ayırabilir, kamera görünümü ekleyebilir, klibe hareket verebilir ve hareket izleyici yapabilir. |
 | `notes` | İş notların: bekleyenleri okur ve yanıtlar; sen onaylarsın. |
-| `job` | Uzun işler: altyazıyı HASHreel'nun kendi konuşma modeli yazar. Dil projenin konuşulan dilidir (Altyazı sekmesindeki seçim; yeni proje arayüzün dilini alır); ajan Türkçe ya da İngilizce derse o dil. Hangisi olduğunu `project` cevabı söyler. |
+| `job` | Uzun işler: altyazıyı HASHreel'nun kendi konuşma modeli yazar. Dil projenin konuşulan dilidir (Altyazı sekmesindeki seçim; yeni proje arayüzün dilini alır); ajan Türkçe ya da İngilizce derse o dil. Hangisi olduğunu `project` cevabı söyler. Ses kaydını temizler ve konuşmanın altındaki müziği kısar (ikisi de `edit` ile uygulanan bir sonuç verir); seslendirme kaydı da ister: mikrofon her seferinde yalnız sen evet deyince açılır. |
 | `code_clip` | Kod klibi: boş bir `index.html` ile klasörünü açar ve yerleştirir; bir sayfayı denetler (hatalar, boş ya da kararsız kareler, uzunluğu). |
 | `wait` | Senin HASHreel'dan gönderdiğini bekler: gönderdiğin anda döner (notlar, yazdığın iş, taslağa cevabın); bir şey gelmezse birkaç dakika sonra "henüz yok" der, ajan yeniden çağırır. |
 
@@ -78,7 +78,7 @@ Nasıl ulaşır: ajan işini bitirince `wait` aracını çağırır ve bekler. G
 - Araç tanımları küçük tutulur; `changes` yeniden okumayı önler.
 - Resimler yalnız ajan kare isteyince, seçtiğin **Varsayılan kare genişliği**yle (384, 512 ya da 768 px) gider.
 - **Ajan** sekmesindeki sayaç, HASHreel araçlarının ajana kaç token gönderdiğini ve nasıl bölündüğünü (metin, kareler, tanımlar) gösterir. Ajanın kendi düşünme ve yazma maliyeti dahil değildir.
-- Komut kutusundaki **hazır işler** (sessizlikleri kes ve öbürleri) HASHreel'nun kendisinde çalışır: ajana hiçbir şey gitmez, 0 token. Kutunun üstündeki etiketler (seçili klipler, dosyalar, aralık, karede çizilen bölge) ajanın bir sonraki `project` çağrısında görünür.
+- Komut kutusundaki **hazır işler** (sessizlikleri kes, B-roll’u dosya adının söylendiği yere yerleştir ve öbürleri) HASHreel'nun kendisinde çalışır: ajana hiçbir şey gitmez, 0 token. Kutunun üstündeki etiketler (seçili klipler, dosyalar, aralık, karede çizilen bölge) ajanın bir sonraki `project` çağrısında görünür.
 
 ## Ajana ne gider, ne gitmez
 

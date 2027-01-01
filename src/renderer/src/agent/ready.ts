@@ -29,7 +29,7 @@ export type ReadyOutcome =
   | { kind: 'transcribe' }
   | { kind: 'failed'; error: string }
 
-const KIND: Partial<Record<ReadyId, AnalyzeKind>> = { silences: 'silences', repeats: 'repeats', fillers: 'fillers', images: 'image_plan' }
+const KIND: Partial<Record<ReadyId, AnalyzeKind>> = { silences: 'silences', repeats: 'repeats', fillers: 'fillers', images: 'image_plan', broll: 'broll_plan', brollFull: 'broll_plan' }
 
 /** Another program's draft waits: the user decides on it first. */
 const othersDraft = (): boolean => {
@@ -82,7 +82,12 @@ export async function runReady(id: ReadyId): Promise<ReadyOutcome> {
     // (Uncertain items stay out, as a plain apply leaves them: the user
     // reads them in the card's reasons, an agent reads them in its answer.)
     if (!r.apply || chosenItems(r).length === 0) return { kind: 'none', what: id }
-    const done = await runEdit({ ops: [{ op: 'apply', result: rid }], base: v.token }, ctx(new Map([[rid, r]])))
+    // (The plan lays them as cards; the full-screen job is the same plan.)
+    const ops =
+      id === 'brollFull'
+        ? r.apply(chosenItems(r)).map((call) => ({ op: call.name, ...(call.params as Record<string, unknown>), look: 'full' }))
+        : [{ op: 'apply', result: rid }]
+    const done = await runEdit({ ops, base: v.token }, ctx(new Map([[rid, r]])))
     return done.outcomes.some((o) => o.applied) ? { kind: 'drafted', what: id } : { kind: 'none', what: id }
   } catch (e) {
     return { kind: 'failed', error: e instanceof Error ? e.message : String(e) }
